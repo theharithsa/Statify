@@ -26,6 +26,9 @@ class FoundationTests(unittest.TestCase):
             output = root / name
             output.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, output)
+        # The website entrypoints are required by the active service inventory.
+        # Catalog tests do not need a copy of the PDF or video in every fixture.
+        shutil.copytree(ROOT / 'site', root / 'site', ignore=shutil.ignore_patterns('media'))
         for name in ('scripts', 'skills', '.agents', '.claude', '.github', 'schemas', 'docs'):
             shutil.copytree(ROOT / name, root / name, dirs_exist_ok=True,
                             ignore=shutil.ignore_patterns('__pycache__'))

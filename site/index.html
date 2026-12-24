@@ -1,18 +1,95 @@
-<section class="wrap hero" aria-labelledby="title">
-  <p class="eyebrow">A GitHub repository template</p>
-  <h1 id="title">Ship your first change with a clear path to release.</h1>
-  <p class="lead">App Launchpad connects an issue, the code that solves it, the checks that prove it works and the guide a new user will read.</p>
-  <div class="primary-action"><!-- primary-action --></div>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="night" viewBox="0 0 24 24"><path d="M21 13.1A9 9 0 1 1 10.9 3 7.4 7.4 0 0 0 21 13.1Z"/></symbol>
+  <symbol id="mist" viewBox="0 0 24 24"><path d="M5 7h12M2 12h19M7 17h12"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+  <symbol id="rain" viewBox="0 0 24 24"><path d="M6 15a5 5 0 1 1 1-10 6 6 0 0 1 11 2 4 4 0 0 1 0 8ZM9 18l-1 2m6-2-1 2"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="export" viewBox="0 0 24 24"><path d="M7 9H4v12h16V9h-3m-5 6V2M7 7l5-5 5 5"/></symbol>
+</svg>
+<section class="wrap edition" id="today" aria-label="Current edition">
+  <div class="row context">
+    <span>Bengaluru · Thu, 24 Dec</span>
+    <span class="weather"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#night"/></svg><span>19° Clear</span></span>
+  </div>
+  <canvas data-orbit="0" aria-hidden="true"></canvas>
+  <div aria-live="polite" aria-atomic="true">
+    <p class="period">Midnight edition</p>
+    <h1 class="thought">Some things unfold while the city sleeps.</h1>
+  </div>
+  <div class="row feedback" hidden>
+    <button aria-label="More like this" title="More like this" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.5 12A5.8 5.8 0 0 1 12 4.5 5.8 5.8 0 0 1 20.5 12Z"/></svg></button>
+    <button aria-label="Less like this" title="Less like this" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.7"/><path d="M8 12h8"/></svg></button>
+    <span class="response" role="status"></span>
+    <button class="share" aria-label="Share thought" title="Share thought"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#export"/></svg></button>
+  </div>
+  <div class="story">
+    <p class="topic">Around you · Nature · Sample</p>
+    <details><summary><span>A rooftop garden opens its gates for a night bloom</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></summary>
+      <p>A few neighbours gathered on a terrace in Basavanagudi to watch a night-flowering cactus open. The first bud had been closed when the gardeners finished their evening rounds.</p>
+      <p>They put a phone on a tripod beside the pot and took a picture every few minutes. By morning the group had a short film of the whole bloom.</p>
+    </details>
+  </div>
+  <div class="row times" hidden>
+    <button class="next">Next edition at 6 am</button>
+    <div role="group" aria-label="Preview a time of day">
+      <button aria-label="Midnight" title="Midnight" aria-pressed="true"></button>
+      <button aria-label="Morning" title="Morning" aria-pressed="false"></button>
+      <button aria-label="Noon" title="Noon" aria-pressed="false"></button>
+      <button aria-label="Evening" title="Evening" aria-pressed="false"></button>
+    </div>
+  </div>
+  <a class="earlier" href="#history">Earlier editions <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></a>
 </section>
-<section class="wrap launch" aria-labelledby="workflow">
-  <h2 id="workflow">From an idea to a working release</h2>
-  <div class="gallery">
-    <article><h3>Start a project</h3><p>Create a repository from the template, choose the first user workflow and record the services it needs.</p><a href="docs/product.html">Follow the product handbook</a></article>
-    <article><h3>Make a change</h3><p>Link a pull request to its issue. Run the foundation checks on your machine and review the results on GitHub.</p><a href="docs/technical.html">Run the local checks</a></article>
-    <article><h3>Release and verify</h3><p>Follow the deployment path for your project. Open the published site and repeat the task a visitor would try.</p><a href="docs/pipeline.html">Follow the pipeline</a></article>
+<section id="history" tabindex="-1" aria-labelledby="archive">
+  <div class="wrap">
+    <div class="row archive-heading"><h2 id="archive">History</h2>
+      <div class="row pager" hidden><span>1 / 3</span>
+        <button aria-label="Previous sample" disabled><svg viewBox="0 0 24 24" class="left" aria-hidden="true"><use href="#chevron"/></svg></button>
+        <button aria-label="Next sample"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></button>
+      </div>
+    </div>
+    <canvas data-orbit="history" data-slot="3" aria-hidden="true"></canvas>
+    <div aria-live="polite" aria-atomic="true">
+      <p class="period">Wed, 23 Dec · Evening · Sample</p>
+      <h3 class="thought">What you’ve outgrown could be someone’s first pair.</h3>
+    </div>
+    <div class="row past-weather"><span>23° Light rain</span><button hidden class="share" aria-label="Share earlier thought" title="Share earlier thought"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#export"/></svg></button></div>
+    <div class="story">
+      <p class="topic">Around you · Philanthropy · Sample</p>
+      <details><summary><span>An equipment library lends school sports kits for a season</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></summary>
+        <p>A group of parents in Bengaluru has turned a spare room into a lending library for sports equipment. Students can borrow a kit for a full school season.</p>
+        <p>Volunteers sort the donations by size and repair straps and handles before each loan. The first rack to empty held small cricket pads.</p>
+      </details>
+    </div>
+    <a class="back" href="#main">Back to today</a>
   </div>
 </section>
-<section class="wrap launch"><h2>Choose how your team works</h2>
-  <p class="lead">Set repository protections, agree who can release changes, and give each service an owner and a working test command.</p>
-  <nav class="primary-action" aria-label="Maintainer guides"><a href="docs/settings.html">Settings reference</a><a href="docs/sdlc.html">Delivery guide</a></nav>
+<section class="wrap read-more" aria-labelledby="about">
+  <h2 id="about">Inside Statify</h2>
+  <p>One local story and one thought every six hours. Try the four times above with fictional stories and weather from the Android preview.</p>
+  <nav aria-label="Explore Statify">
+    <a href="docs/product.html">Android walkthrough</a>
+    <a href="docs/technical.html">Backend design</a>
+    <a href="docs/learning.html">How Statify learns</a>
+    <a href="docs/settings.html">Settings</a>
+  </nav>
 </section>
+<dialog id="reader" aria-labelledby="headline">
+  <form method="dialog"><button autofocus><svg viewBox="0 0 24 24" class="left" aria-hidden="true"><use href="#chevron"/></svg> Back</button></form>
+  <p class="topic"></p><h2 id="headline"></h2>
+  <div></div>
+</dialog>
+<dialog id="editor" aria-labelledby="share-title">
+  <div class="row">
+    <form method="dialog"><button autofocus aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+    <h2 id="share-title">Share thought</h2><button id="invert">Invert</button>
+  </div>
+  <canvas width="1080" height="1920" role="img" aria-label="Thought preview"></canvas>
+  <div class="sizes" role="group" aria-label="Image format">
+    <button aria-pressed="true" data-height="1920">Story</button>
+    <button aria-pressed="false" data-height="1350">Portrait</button>
+    <button aria-pressed="false" data-height="1080">Square</button>
+  </div>
+  <p role="status"></p>
+  <div class="exports"><a download="Statify.png">Save image</a><button id="send" hidden>Share</button></div>
+</dialog>

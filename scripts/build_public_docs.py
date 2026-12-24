@@ -13,16 +13,17 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDES = {
-    'product': 'Product handbook',
-    'technical': 'Technical guide',
-    'settings': 'Settings reference',
-    'sdlc': 'SDLC guide',
-    'pipeline': 'CI/CD pipeline',
+    'product': 'App guide',
+    'technical': 'Backend design',
+    'learning': 'How Statify learns',
+    'settings': 'Settings',
+    'sdlc': 'Development',
+    'pipeline': 'Publishing',
     'privacy': 'Privacy',
     'terms': 'Terms',
     'security': 'Security',
 }
-MEDIA_SUFFIXES = {'.jpg', '.jpeg', '.png', '.webp', '.avif', '.mp4', '.webm', '.vtt'}
+MEDIA_SUFFIXES = {'.jpg', '.jpeg', '.png', '.webp', '.avif', '.mp4', '.webm', '.vtt', '.svg', '.ttf', '.txt', '.pdf'}
 
 
 class Page(HTMLParser):
@@ -77,7 +78,7 @@ def validate_links(output, mount, workspace_path=None):
 ERRORS = {
     404: ('Page not found', 'Check the spelling of the address or start again at the homepage.'),
     500: ('Something went wrong', 'Return home and check whether your last change was saved before trying again.'),
-    501: ('This action is unavailable', 'The service does not support this action. Open the handbook to find the available steps.'),
+    501: ('This action is unavailable', 'The service does not support this action. Open the app guide to find the available steps.'),
     503: ('Temporarily unavailable', 'Give the service a little time and then return to the page you were using.'),
 }
 
@@ -107,7 +108,7 @@ def primary_action(site, hosting):
 def shell(config, title, content, prefix, hosting, revision, error=False):
     site = config['publicSite']
     name = escape(config['project'])
-    logo = f'<span class="brand-mark" aria-hidden="true">{escape(site["mark"])}</span>'
+    logo = f'<img src="{prefix}media/Statify-black.svg" alt="" width="34" height="34">'
     stamp = f'<meta name="source-revision" content="{revision}">' if revision else ''
     docs = f'{prefix}docs/'
     footer = ' '.join(f'<a href="{docs}{key}.html">{GUIDES[key]}</a>' for key in ('privacy', 'terms', 'security'))
@@ -115,15 +116,24 @@ def shell(config, title, content, prefix, hosting, revision, error=False):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} | {name}</title>{stamp}{robot}
-<link rel="stylesheet" href="{prefix}landing.css"><link rel="stylesheet" href="{prefix}guides.css"></head>
+<meta name="description" content="One local story and one thought every six hours. Explore the Statify Android preview and read how its editions would work.">
+<link rel="icon" href="{prefix}media/Statify-black.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{prefix}landing.css"><link rel="stylesheet" href="{prefix}guides.css">
+<script src="{prefix}statify.js" defer></script>
+<script src="{prefix}orbit.js" defer></script></head>
 <body><a class="skip-link" href="#main">Skip to content</a>
 <header class="wrap header"><a class="brand" href="{prefix}index.html">{logo}{name}</a>
-<nav aria-label="Main"><a href="{docs}product.html">Handbook</a><a href="{docs}technical.html">For developers</a>{primary_action(site, hosting)}</nav></header>
+<nav aria-label="Main"><a class="docs" href="{docs}product.html">Docs</a>
+<button id="motion" hidden title="Pause motion" aria-label="Pause motion">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="m7 4 12 8-12 8Z"/></svg></button>
+<button id="theme" hidden title="Dark mode" aria-label="Dark mode">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.1A9 9 0 1 1 10.9 3 7.4 7.4 0 0 0 21 13.1Z"/>
+<g><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg></button></nav></header>
 <main id="main" tabindex="-1">{content}</main>
-<footer class="wrap footer"><a class="brand" href="{prefix}index.html">{name}</a><nav aria-label="Policies">{footer}</nav></footer></body></html>"""
+<footer class="wrap footer"><nav aria-label="Policies">{footer}</nav>{primary_action(site, hosting)}</footer></body></html>"""
 
 
-def render(slug, data, config, hosting, revision):
+def render(slug, data, config, hosting, revision, fragment):
     title = GUIDES[slug]
     menu = ' '.join(
         f'<a href="{key}.html"' + (' aria-current="page"' if key == slug else '') + f'>{label}</a>'
@@ -145,15 +155,16 @@ def render(slug, data, config, hosting, revision):
         sections += '<ul>' + ''.join(
             f'<li><a href="{escape(https_url(url))}">{escape(label)}</a></li>' for label, url in links
         ) + '</ul>'
-    content = (f'<div class="wrap guide"><h1>{title}</h1><p class="lead">{escape(data["intro"])}</p>'
-               f'{sections}<nav aria-label="Documentation">{menu}</nav></div>')
+    content = (f'<div class="wrap guide"><nav aria-label="Documentation">{menu}</nav>'
+               f'<article><h1>{title}</h1><p class="lead">{escape(data["intro"])}</p>'
+               f'{fragment}{sections}</article></div>')
     return shell(config, title, content, '../', hosting, revision)
 
 
 def build(root, output, hosting=False, publish_for=None):
     config = json.loads((root / 'docs/public-guides.json').read_text(encoding='utf-8'))
     if not config['project'].strip() or set(config['guides']) != set(GUIDES):
-        raise ValueError('Public guides must cover product, technical, settings, SDLC and pipeline.')
+        raise ValueError('Public guides must match the list of published pages.')
     site = config['publicSite']
     mount = '/' if hosting else site['pagesBase']
     if not re.fullmatch(r'/(?:[A-Za-z0-9_.-]+/)*', mount) or any(part in ('.', '..') for part in mount.split('/')):
@@ -166,7 +177,7 @@ def build(root, output, hosting=False, publish_for=None):
     output = output.resolve()
     with tempfile.TemporaryDirectory(prefix='app-launchpad-docs-') as scratch:
         staged = Path(scratch).resolve()
-        for asset in ('landing.css', 'guides.css'):
+        for asset in ('landing.css', 'guides.css', 'statify.js', 'orbit.js'):
             source = root / 'site' / asset
             if not source.is_file() or source.is_symlink():
                 raise ValueError(f'Expected a regular site file at {asset}')
@@ -185,16 +196,16 @@ def build(root, output, hosting=False, publish_for=None):
 
         home = (root / 'site/index.html').read_text(encoding='utf-8')
         home = home.replace('<!-- primary-action -->', primary_action(site, hosting))
-        write('index.html', shell(config, 'Home', home, './', hosting, revision))
+        write('index.html', shell(config, 'One story and one thought', home, './', hosting, revision))
         for code, (title, explanation) in ERRORS.items():
             files = [(f'errors/{code}.html', '../')]
             if code == 404:
                 files.append(('404.html', mount))
             for filename, prefix in files:
-                content = (f'<section class="wrap hero recovery"><span class="recovery-mark" aria-hidden="true">{escape(site["mark"])}</span>'
+                content = (f'<section class="wrap hero recovery">'
                            f'<p class="eyebrow">Error {code}</p><h1>{title}</h1><p class="lead">{explanation}</p>'
                            f'<nav class="primary-action" aria-label="Recovery"><a href="{prefix}index.html">Go home</a>'
-                           f'<a href="{prefix}docs/product.html">Open the handbook</a></nav></section>')
+                           f'<a href="{prefix}docs/product.html">Open the app guide</a></nav></section>')
                 write(filename, shell(config, title, content, prefix, hosting, revision, error=True))
         guides = staged / 'docs'
         guides.mkdir()
@@ -209,7 +220,13 @@ def build(root, output, hosting=False, publish_for=None):
                     for entry in entries
                 ):
                     raise ValueError(f'{slug}: {field} must contain title and text pairs')
-            write('docs/' + slug + '.html', render(slug, data, config, hosting, revision))
+            fragment = ''
+            if slug in ('product', 'technical', 'learning'):
+                source = root / 'site/guides' / (slug + '.html')
+                if source.is_symlink() or not source.is_file():
+                    raise ValueError(f'{slug}: expected a guide fragment')
+                fragment = source.read_text(encoding='utf-8')
+            write('docs/' + slug + '.html', render(slug, data, config, hosting, revision, fragment))
         validate_links(staged, mount, site.get('signInPath') if hosting else None)
         if output.exists() and (not output.is_dir() or any(output.iterdir())):
             raise ValueError(f'Use an empty build output directory: {output}')

@@ -1,0 +1,13 @@
+# Statify website continuation
+
+[Website issue 1](https://github.com/theharithsa/statify/issues/1) tracks the landing page and guides on the [Statify Project](https://github.com/users/theharithsa/projects/10). [Android PR 3](https://github.com/theharithsa/statify-mobile-android/pull/3) belongs to the separate Android repository.
+
+The initial website base is `fca7e52d609a9543ee4d370920f160336867873b`. The design source is [Android revision ebf98bd](https://github.com/theharithsa/statify-mobile-android/tree/ebf98bd8b01eb391a3dc686c4bc99d24652b5598). Local Git object comparisons matched both C3 marks, both fonts and the PDF to that source. The site includes a smaller web copy of the walkthrough. The canvas reproduces the Android contours and history ribbon. The product guide distinguishes the Android preview from the proposed backend and optional training data collection.
+
+The local working tree passed `python3.12 scripts/build_public_docs.py --publish-for theharithsa/statify` and local link validation. Local headless Chromium checks at 320, 396 and 1366 pixels covered the four editions, motion, reduced motion, themes, article reader, archive, PNG formats and guide layouts. A separate JavaScript-disabled run opened the sample article and guide. A guide heading originally collided with the demo selector. The fixed selector now requires the edition section. Live publication needs separate evidence.
+
+## Review and next checks
+
+- Verify the [website skill](SKILL.md) browser journeys on the candidate package. Check mobile and desktop layouts, keyboard behavior, article and sharing controls, theme, motion and recovery links.
+- Confirm the website PR, package, merge and Pages deployment from their own GitHub records. Compare the live homepage and nested guide revision with the deployed commit. Track remaining intake and protection checks in [issue 2](https://github.com/theharithsa/statify/issues/2).
+- No runtime telemetry, cloud model or user data ingestion is enabled by this website. Any app data processing, retention periods and provider selection in the guides remain design decisions for future review.

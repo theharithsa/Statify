@@ -1,41 +1,30 @@
 ---
 name: service-foundation-tooling
-description: Maintain template validators, service registration and opt-in ruleset tooling. Use when changing or diagnosing the App Launchpad foundation scripts or CI. Do not use for product features.
+description: Maintain Statify repository checks, service registration, public site builder and GitHub Actions. Use for changes to the tooling or delivery pipeline.
 ---
 
-# Foundation tooling
+# Statify foundation tooling
 
-Owner: theharithsa. Scope: Python standard-library repository tooling; no application runtime/cloud deployment. Read [catalog](../catalog.json), [continuation](continuation.md) and the [service contract](../../.agents/skills/app-launchpad/references/services.md).
+The repository owner `theharithsa` maintains the Python standard-library scripts and GitHub Actions workflows. Read the [catalog](../catalog.json), [continuation](continuation.md) and [service contract](../../.agents/skills/app-launchpad/references/services.md). For preview content and visual acceptance, use the [website skill](../service-website/SKILL.md).
 
-| Entry/module | Contract and extension point |
+## Contracts
+
+| Component | Responsibility |
 | --- | --- |
-| `scripts/check_foundation.py` | Structure, SemVer/provenance and optional discovery gate; text or JSON diagnostics; nonzero on failure |
-| `scripts/schema_validation.py`, `contracts.py` | [Schemas](../../schemas/README.md) and required/status constants; synchronize schema/validator/test changes |
-| `scripts/skill_catalog.py` | Accumulated sorted path, inventory and graph diagnostics; reads metadata without executing commands |
-| `scripts/check_links.py` | Local Markdown links in regular/hidden docs; no network; fenced examples excluded |
-| `scripts/check_docs_impact.py` | PR event/body documentation decision; visible Updated/No change explanation required |
-| `scripts/build_public_docs.py` | Curated site build, safe output and local HTML link/anchor validation |
-| `scripts/add_service_skill.py` | Planned skill/continuation/catalog registration; no application source creation |
-| `scripts/repository_ruleset.py` | Local preview by default; explicit authorized apply and read-back verification |
-| `scripts/check.sh` | Shared CI/local entrypoint: foundation, links, docs decision/build and tests; `PYTHON` selects one executable; stops at first error |
-| `.github/workflows/foundation.yml` | Linux/Windows checks with strict encoding; required `foundation` aggregate fails unless both succeed |
-| `.github/workflows/product-pages.yml` | Read-only curated docs packaging, followed by default-branch Pages publication when enabled |
-| `.github/workflows/project-issue-types.yml` | Metadata-only issue type reconciliation; personal-repo label fallback |
-| `.github/workflows/project-milestones.yml` | Metadata-only milestone assignment/reconciliation for issues and PRs |
+| `scripts/check_foundation.py` | Validate project and service metadata, template provenance and the registered skill change on a pull request. Use `--ready` for the discovery check. |
+| `scripts/schema_validation.py`, `scripts/contracts.py`, `scripts/skill_catalog.py` | Keep [schema definitions](../../schemas/README.md), paths, dependency graphs, skill descriptions and diagnostics consistent. Catalog commands are metadata. |
+| `scripts/check_links.py`, `scripts/check_docs_impact.py` | Check local Markdown links and the PR’s documentation decision. |
+| `scripts/build_public_docs.py` | Build the public site from the guide manifest, selected HTML fragments, styles, scripts and media. Validate local links and anchors before copying to an empty output directory. |
+| `scripts/add_service_skill.py` | Register planned services with a catalog entry, service skill and continuation. Activate only after checking ownership, paths and test commands. |
+| `scripts/repository_ruleset.py` | Preview repository protections locally. Apply only with authority and verify the result on GitHub. |
+| `.github/workflows/project-*.yml` | Reconcile issue types, milestones and project sprint metadata. Check actual board state before claiming completion. |
 
-## Registration and recovery
+Use UTF-8 and LF output. Keep POSIX and Windows path validation aligned. If service registration stops, inspect processes and changes before recovering a stale `.catalog.lock` or `.catalog.next` file. Keep the catalog’s last reviewed revision tied to an inspected commit. Missing history can generate a warning. Follow [template versioning](../../docs/versioning.md) for upgrades.
 
-- Generator preflight rejects unsafe paths, duplicate identities, symlinks and existing output. Exclusive catalog lock coordinates generators; final replacement is atomic; failed generation removes only its newly created directory.
-- Avoid concurrent manual catalog edits. After process interruption, inspect active processes, catalog and generated files before removing a stale `.catalog.lock` or `.catalog.next`; never discard external work blindly.
-- Planned source directories may be absent. Active-service schema/domain checks require owner, real source/entrypoint paths and test commands. CI cannot infer undeclared services or semantic freshness.
-- Path guards reject POSIX and Windows roots/drives on either OS. Text I/O is UTF-8 with LF output. Missing `lastReviewedRevision` commits warn in a Git checkout; fetch missing history or refresh the record after review. Archives without history still validate.
+## Checks and delivery
 
-## Verification and delivery
-
-- Run `sh scripts/check.sh`. Tests use synthetic temporary repositories, metadata failures, schema parity, generator failure paths, links, entrypoint behavior and ruleset previews/mocked apply.
-- Follow [delivery](../../docs/delivery.md) for source changes and [ruleset procedure](../../docs/repository-ruleset.md) for settings. Consumer upgrades arrive through reviewed PRs; there is no runtime deployment/database rollback for these local commands.
-- Template version/provenance follows [versioning](../../docs/versioning.md); app and upstream skill versions are separate. The partial bootstrap was removed in this baseline.
-- Documentation routing anchors are exercised by the contract suite. Illustration provenance and the owner-approved upstream-only calibration policy are recorded in [the notice](../ian-xiaohei-illustrations/NOTICE.md); removed PNGs are not part of generated repositories.
-- Runtime RUM/OTel/business events are inapplicable. GitHub Actions supplies check execution; no live Dynatrace observer/tenant integration is configured. Apply the [evidence contract](../../.agents/skills/app-launchpad/references/evidence.md) to handoff and reporting.
-
-Verify PR skill maintenance against the base in Foundation. Validate active sprint intake, the Pipeline onboarding comparison and the Android check example using the corresponding regression fixtures.
+- With Git, Python 3.12 and a POSIX shell, run `PYTHON=python3.12 sh scripts/check.sh`. Run `python3.12 scripts/check_foundation.py --ready` when changing project decisions. The [foundation fixture](../../tests/test_foundation.py) copies the website entrypoints for active service validation and skips large media. Public package tests copy the media separately.
+- [Foundation](../../.github/workflows/foundation.yml) lints Python and workflows, then checks the supported Python floor and latest Python 3 on Linux and Windows with strict encoding warnings. Confirm the aggregate result on the actual PR.
+- The [Pages workflow](../../.github/workflows/product-pages.yml) uses Python 3.12 and `python3 scripts/build_public_docs.py --output dist/public-docs --publish-for "$GITHUB_REPOSITORY"`. Keep the repository identity `theharithsa/statify` and mount `/statify/` aligned in [public site metadata](../../docs/public-guides.json). Check the Pages artifact for unintended files.
+- Packaging reads source with the built-in token. Default-branch deployment needs Pages enabled and grants `pages: write` and `id-token: write` to the deployment job. Inspect the Actions run and the deployed source revision separately. After a bad deployment, revert the change through review, republish and verify the restored behavior.
+- These scripts have no application database or runtime monitoring integration. Use check logs and publication records under the [evidence policy](../../.agents/skills/app-launchpad/references/evidence.md). Keep synthetic examples and public-safe evidence only.

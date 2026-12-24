@@ -1,0 +1,26 @@
+---
+name: service-website
+description: Maintain the Statify preview, guides and approved Android design assets. Use for changes to site content, browser behavior and Pages verification.
+---
+
+# Statify website
+
+The repository owner `theharithsa` maintains this static GitHub Pages site. Read the [catalog](../catalog.json), [continuation](continuation.md) and [service contract](../../.agents/skills/app-launchpad/references/services.md). The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own release process.
+
+## Change the preview
+
+- Edit `site/index.html`, `site/landing.css` and `site/statify.js` together when changing the preview. Each selected time has a single fictional story, one thought and corresponding weather. Keep the article readable in both themes.
+- Use the [Android design source](https://github.com/theharithsa/statify-mobile-android/tree/ebf98bd8b01eb391a3dc686c4bc99d24652b5598) for the black and white C3 butterfly, Plus Jakarta Sans fonts, PDF and walkthrough in `site/media/`. Preserve the [font license](../../site/media/OFL-PlusJakartaSans.txt). Keep new files out of the public media directory until reviewed.
+- Match `site/orbit.js` to Android’s `Orbit.java`. Set CSS dimensions and text color on a decorative canvas. Set `data-orbit` to 0 through 3 for the four editions or use `data-orbit="history"` with `data-slot` for a ribbon. Respect reduced motion and the document’s `data-motion="off"` setting. Offscreen artwork should stop drawing.
+- Use only sample data. Keep reading choices and feedback in page memory. Limit session storage to theme and motion preferences. The website has no sign-in, geolocation request, model endpoint, analytics SDK, account store or migration. Keep proposed app permissions and retention rules clearly labeled in the guides.
+
+## Change the guides
+
+Edit [the manifest](../../docs/public-guides.json) for navigation, metadata, sections and links. The product, technical and learning guides also use trusted HTML fragments in `site/guides/`. Review these as public HTML. Use `site/guides.css` for guide styles. Keep links relative to their pages so they work under `/statify/`. Check changes to packaging against the [tooling skill](../service-foundation-tooling/SKILL.md).
+
+## Verify and publish
+
+1. Use Python 3.12 and a POSIX shell. Run `PYTHON=python3.12 sh scripts/check.sh` and `python3.12 scripts/build_public_docs.py --publish-for theharithsa/statify`. The [public site tests](../../tests/test_public_docs.py) exercise package contents and broken links. Use the [README](../../README.md) to serve a fresh build locally.
+2. At desktop and phone widths, change editions, open a story, check feedback and sharing with fictional content, switch themes and pause motion. Check keyboard focus and reduced motion. Open the guides, PDF, video and recovery page. Confirm the network panel shows no request to a learning service.
+3. Review the package on the issue-linked PR. The [Pages workflow](../../.github/workflows/product-pages.yml) deploys the default-branch artifact through the `github-pages` environment. No product secrets are needed.
+4. Verify the deployed revision in the `source-revision` metadata on the [homepage](https://theharithsa.github.io/statify/) and [a nested guide](https://theharithsa.github.io/statify/docs/technical.html). Repeat the affected browser checks. If a published change breaks the site, revert it through review, rebuild and recheck the deployed revision. Use the workflow run and browser observations for evidence.
