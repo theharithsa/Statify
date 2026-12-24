@@ -277,7 +277,7 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
 .atmosphere{position:absolute;inset:calc(-1 * var(--mast)) 0 0;overflow:hidden;pointer-events:none;z-index:-1;background:linear-gradient(#cfe4f2,#fbe3cf 55%,#ffc29b)}
 .atmosphere>*{position:absolute;inset:0}
 .twilight{background:linear-gradient(#0a1430,#1c2f55 55%,#a04e3c);opacity:var(--night)}
-.mist{overflow:hidden}
+.mist{overflow:hidden;top:-40px}
 .mist i{display:block;position:absolute;width:82vmax;aspect-ratio:1;top:-10vmax;left:-30vmax;background:radial-gradient(closest-side,#ff9f7a,transparent);opacity:var(--peach);animation:west 19s ease-in-out infinite alternate paused}
 .mist i+i{inset:-26vmax -34vmax auto auto;background:radial-gradient(closest-side,#fff3c9,transparent);opacity:var(--honey);animation-name:east;animation-duration:23s}
 .moving .mist i{animation-play-state:running}

@@ -36,3 +36,5 @@ Keep the privacy guide reachable directly without sign-in. Preserve `privacy.htm
 - Keep the two 19 and 23 second drifting layers under one stationary 180 px grain tile at 17% opacity. The masthead shares the sky. Use the original C3 paths, a 2× pixel ratio ceiling and the slower resting phase. Check the finished still on interruption.
 
 - In the private editor, clear the value before showing the letter release. Use visible grapheme clusters only, up to 220. Complete the release immediately on close, pause, reduced motion, loss of visibility or missing browser support. Never persist or transmit the text. Keep the removal confirmation for previously kept writing.
+
+- Keep native scroll input. Translate the mist by at most 36 px, wings by 13 px and ripples by 5 px. Reveal each spread once at 4% visibility. Complete entrances on focus, pause, hidden tabs and exit. Avoid observing scroll-driven style mutations in the orbit painter.

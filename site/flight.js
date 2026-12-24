@@ -28,7 +28,23 @@
   field.querySelector('.grain').style.backgroundImage = 'url(' + tile.toDataURL() + ')';
 
   let inView = false;
+  // No scroll interception. Use the latest scroll position on the next paint only.
+  const mist = field.querySelector('.mist');
+  let depth = 0, pending = 0;
+  function positionLayers() {
+    pending = 0;
+    const canMove = !paused && !reduced.matches && root.dataset.motion !== 'off';
+    if (canMove && (!inView || document.hidden)) return;
+    depth = canMove ? Math.max(0, Math.min(1, scrollY / Math.max(innerHeight, 1))) : 0;
+    mist.style.transform = depth ? 'translateY(' + depth * 36 + 'px)' : '';
+  }
+  addEventListener('scroll', () => {
+    if (!pending && inView && !document.hidden && !paused && !reduced.matches &&
+        root.dataset.motion !== 'off') pending = requestAnimationFrame(positionLayers);
+  }, {passive:true});
   function drift() {
+    if (pending) cancelAnimationFrame(pending);
+    positionLayers();
     field.classList.toggle('moving', inView && !document.hidden && !paused &&
       !reduced.matches && root.dataset.motion !== 'off');
   }
@@ -168,13 +184,14 @@
     ctx.lineJoin = 'round';
     ctx.lineWidth = 1.23;
     ctx.save();
-    ctx.translate(310 + 5*sin(time*.62), 181 - 6*sin(time*.95-.7) + 4*dusk);
+    const unit = 350 / Math.max(1, canvas.clientHeight);
+    ctx.translate(310 + 5*sin(time*.62), 181 - 6*sin(time*.95-.7) + 4*dusk + 13*depth*unit);
     ctx.rotate(-.02 + .022*sin(time*.66));
     wings(-1);
     wings(1);
     ctx.restore();
     ctx.save();
-    ctx.translate(310, 313);
+    ctx.translate(310, 313 + 5*depth*unit);
     water();
     ctx.restore();
   }

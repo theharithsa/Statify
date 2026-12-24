@@ -51,3 +51,7 @@ Checked the opening in Chromium at 390 px. The title starts after the trace and 
 ## Release writing · #23
 
 Chromium tests at 320, 390 and 1200 px included emoji, multiple paragraphs, a scrolled 11,408-character draft, cancel, confirm, Escape and switching to reduced motion. The 360 px check interrupted the animation by pausing, moving offscreen and simulating a hidden tab. No editor text was stored in browser storage or sent over the network. Test mobile keyboard positioning on a physical device.
+
+## Scroll depth · #24
+
+Tested four touch swipes at 393 × 850 in Chromium with a 4× CPU slowdown. No horizontal overflow or long tasks were observed. Median requestAnimationFrame interval was 16.7 ms. The 95th percentile was 33.4 ms. Simulated document hiding stopped canvas draws and background animation. The page resumed when shown. This browser proxy does not establish device presentation timing. Check on a midrange physical Android device before approval.

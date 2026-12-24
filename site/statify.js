@@ -298,7 +298,7 @@
   // Stagger the artwork and thought only on an intentional switch.
   // Reversal replaces the preceding gesture. Content is always present in the DOM.
   const step = 42;
-  const settle = {duration:340, easing:'cubic-bezier(.23,1,.32,1)', fill:'backwards'};
+  const settle = {duration:620, easing:'cubic-bezier(.23,1,.32,1)', fill:'backwards'};
   const motionGroup = new Set();
   const canMove = () => !reduced.matches && root.dataset.motion !== 'off';
   function stopTransitions() {
@@ -320,6 +320,19 @@
       animation.onfinish = () => motionGroup.delete(animation);
     });
   }
+  const observeSwitches = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) continue;
+      for (const effect of motionGroup) {
+        if (entry.target.contains(effect.effect.target)) {
+          effect.cancel();
+          motionGroup.delete(effect);
+        }
+      }
+    }
+  });
+  observeSwitches.observe(today);
+  observeSwitches.observe(history);
   reduced.addEventListener('change', stopTransitions);
   motion.addEventListener('click', stopTransitions);
   window.addEventListener('pagehide', stopTransitions);
@@ -378,6 +391,37 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { finishSky(); stopTransitions(); }
   });
+  // Never set a hidden initial style. An interrupted entrance stays complete.
+  const seen = new WeakSet();
+  const incoming = new Map();
+  function arriveOnce(node, inside) {
+    if (!inside) {
+      incoming.get(node)?.cancel();
+      incoming.delete(node);
+      return;
+    }
+    if (seen.has(node)) return;
+    seen.add(node);
+    if (!canMove() || document.hidden || !node.animate || location.hash || node.matches(':focus-within')) return;
+    const rise = node.animate([
+      {transform:'translateY(18px)', opacity:.62}, {transform:'translateY(0)', opacity:1}
+    ], {duration:850, easing:'cubic-bezier(.16,1,.3,1)'});
+    incoming.set(node, rise);
+    rise.onfinish = () => incoming.delete(node);
+  }
+  function finishEntries() {
+    for (const node of incoming.keys()) arriveOnce(node, false);
+  }
+  const arrivals = new IntersectionObserver(entries => {
+    for (const entry of entries) arriveOnce(entry.target, entry.isIntersecting && entry.intersectionRatio >= .04);
+  }, {threshold:[0,.04]});
+  for (const node of document.querySelectorAll('.spread,.read-more')) {
+    arrivals.observe(node);
+    node.addEventListener('focusin', () => arriveOnce(node, false));
+  }
+  reduced.addEventListener('change', finishEntries);
+  motion.addEventListener('click', finishEntries);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) finishEntries(); });
   const clock = document.querySelectorAll('.clock');
   const switcher = get('#switcher');
   switcher.hidden = false;
