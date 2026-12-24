@@ -11,7 +11,7 @@
   },
   "guides": {
     "product": {
-      "intro": "A thought for the morning and one for the evening. Sometimes a nearby story belongs alongside it. Either way, a moment is enough.",
+      "intro": "One thought each morning and evening. A quiet minute to read, write or simply be here.",
       "sections": [
         [
           "Share a thought",
@@ -20,15 +20,19 @@
         [
           "If something looks wrong",
           "Check the city and interests in Settings, then reopen the app when connected. If a story or thought concerns you, use Report a story or thought in Settings within 24 hours of the edition being created."
+        ],
+        [
+          "A question for testers",
+          "After your pause, did you feel a little lighter? You can share feedback through Contact Statify in Settings. Keep your private writing to yourself."
         ]
       ]
     },
     "technical": {
-      "intro": "How the Android beta and backend 0.2.0 prepare two editions a day, reuse article summaries and keep your own words on your phone.",
+      "intro": "How the Android 0.4.1 beta delivers two daily editions and what the 0.5.0 preview changes.",
       "sections": [
         [
           "What the public site does",
-          "Firebase Hosting serves the preview at statify.today. The samples run in your browser without contacting the account or news services. The website does not collect location or send your feedback to the app. Its original video shows an earlier design."
+          "Firebase Hosting serves the sample editions at statify.today. The preview does not ask for your location or sign-in. It stores no account records and never submits your text or feedback. The original walkthrough shows an earlier prototype."
         ]
       ]
     },
@@ -42,7 +46,7 @@
       ]
     },
     "settings": {
-      "intro": "On Today, tap Settings. These controls describe Android 0.4.0 (8). If an option is missing, check your installed version and whether the update is available to your testing account.",
+      "intro": "From Today, open Settings to check your version. These steps cover Android 0.4.1 (9). The changes planned for 0.5.0 (10) are listed at the end.",
       "sections": [
         [
           "City",
@@ -58,11 +62,11 @@
         ],
         [
           "Remember editions",
-          "Under Privacy & history, this switch starts on. Turning it off clears the recent editions kept on your phone. Clear history clears this archive without switching it off. Neither control removes bookmarks, private lines or cloud history."
+          "Under Privacy & history, this switch starts on. Turning it off clears the recent editions kept on your phone. Clear history clears this archive without switching it off. Neither control removes bookmarks, private writing or cloud history."
         ],
         [
-          "Bookmarks and private lines",
-          "Open Profile → Saved thoughts to find your bookmarks and written lines. To remove all local copies, choose Settings → Privacy & history → Delete device saves. A bookmark stored in the cloud may still appear."
+          "Bookmarks and private writing",
+          "Open Profile → Saved thoughts to find your bookmarks and private writing. To remove all local copies, choose Settings → Privacy & history → Delete device saves. A bookmark stored in the cloud may still appear."
         ],
         [
           "Cloud history",
@@ -74,7 +78,11 @@
         ],
         [
           "Account",
-          "Sign out from Profile to stop reminders and erase this phone’s recent editions, bookmarks and private lines. Cloud history stays on your account. To remove the account, use Delete account in Profile or Privacy & history. The Privacy page explains how to request removal without the app."
+          "Sign out from Profile to stop reminders and erase this phone’s recent editions, bookmarks and private writing. Cloud history stays on your account. To remove the account, use Delete account in Profile or Privacy & history. The Privacy page explains how to request removal without the app."
+        ],
+        [
+          "Planned for Android 0.5.0",
+          "Sync categories will replace Sync interests. Choose thought categories and an optional style, then tap Save preferences. Turning sync off and saving will remove those choices. To clear earlier activity scores, use Privacy & history → Remove past learned preferences."
         ]
       ]
     },
@@ -118,7 +126,7 @@
         ],
         [
           "After publication",
-          "Check the public homepage and a nested guide against the source revision in their HTML. Verify the recovery page, font files, theme control and article reader. To roll back, revert the change through review and publish the corrected build."
+          "Check the public homepage and a nested guide against the source revision in their HTML. Verify the recovery page, font files, theme control and private writing controls. To roll back, revert the change through review and publish the corrected build."
         ]
       ],
       "stages": [
@@ -143,7 +151,7 @@
       ]
     },
     "privacy": {
-      "intro": "Effective 25 December 2026. This policy covers the Statify Android app and public website, operated by theharithsa. The cloud history and private line controls apply from Android 0.4.0 (8).",
+      "intro": "Effective 25 December 2026. This policy covers the Statify Android 0.4.1 beta and public website, operated by theharithsa. Changes marked 0.5.0 are planned. The website uses samples only.",
       "sections": [
         [
           "Google sign-in",
@@ -190,8 +198,12 @@
           "Images are saved or shared only when you choose. Your selected destination handles the exported file. Use Report a story or thought in Statify to report a problem. We keep your chosen reason with the edition until it expires."
         ],
         [
+          "Planned for Android 0.5.0",
+          "New editions will use reviewed thoughts without news, weather or AI generation. Sync categories will store your chosen categories and optional style in Firestore until you turn off sync and save. Activity learning will stop. You’ll be able to clear existing scores and queue activity records for deletion under Privacy & history → Remove past learned preferences."
+        ],
+        [
           "While you browse",
-          "Feedback, selected times and sharing previews stay in this page’s memory. Reloading clears them. The light or dark theme and pause setting use session storage in this tab. Fonts and artwork load from this site. There are no Statify analytics or advertising scripts."
+          "The preview keeps your writing, reactions and sample selections only in page memory. Leaving or reloading the page clears them. Session storage remembers your theme, motion preference and whether the welcome animation has played in this tab. The preview does not submit your writing or add you to a real count. There are no Statify analytics or advertising scripts."
         ],
         [
           "Hosting and sharing",
@@ -220,33 +232,25 @@
           "https://www.geonames.org/"
         ],
         [
-          "GDELT Project",
-          "https://www.gdeltproject.org/"
-        ],
-        [
-          "Open-Meteo weather",
-          "https://open-meteo.com/"
-        ],
-        [
           "Creative Commons Attribution 4.0",
           "https://creativecommons.org/licenses/by/4.0/"
         ]
       ]
     },
     "terms": {
-      "intro": "Statify offers short reflections and occasional local reporting in the Android beta. The public website uses fictional stories and weather.",
+      "intro": "Statify offers short reflections and a space to write privately. The public website is a preview.",
       "sections": [
         [
           "Using the preview",
-          "For current events, weather warnings or emergency instructions, consult official sources. The reflections are creative writing."
+          "Your writing disappears when you leave the page or reload it. Use the Android app to keep writing on your phone."
         ],
         [
           "Sharing and reuse",
-          "A shared thought image omits the article and location. The repository contains the code licence. Plus Jakarta Sans is distributed with its SIL Open Font License."
+          "A shared thought image omits private writing and location. The repository contains the code licence. Plus Jakarta Sans is distributed with its SIL Open Font License."
         ],
         [
-          "Using Statify",
-          "Automated choices and AI-assisted briefs can contain mistakes. Check the original publisher before relying on a report. Statify does not provide emergency alerts. News and source materials belong to their publishers."
+          "Support",
+          "Statify does not provide counselling, assess what you write or monitor for emergencies. Choosing an external support link opens a separate service with its own privacy terms."
         ]
       ],
       "links": [

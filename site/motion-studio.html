@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Studio | Statify</title>
+<meta name="description" content="Watch the butterfly, change the sky and try letting a few words go.">
+<!-- revision -->
+<link rel="canonical" href="https://statify.today/motion-studio">
+<meta property="og:url" content="https://statify.today/motion-studio">
+<link rel="icon" type="image/svg+xml" href="{{root}}media/Statify-black.svg">
+<link rel="preload" href="{{root}}media/display.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="{{root}}landing.css">
+<link rel="stylesheet" href="{{root}}motion-studio.css">
+<script src="{{root}}flight.js" defer></script>
+<script src="{{root}}letter-release.js" defer></script>
+<script src="{{root}}motion-studio.js" defer></script>
+</head>
+<body class="studio">
+<a href="#main" class="skip-link">Skip to the butterfly</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="day" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="night" viewBox="0 0 24 24"><path d="M20.5 15a9 9 0 0 1-11.5-11.5A9 9 0 1 0 20.5 15Z"/><path d="M17 3v5m-2.5-2.5h5"/></symbol>
+  <symbol id="replay" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7.3M3 5v6h6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+</svg>
+<header class="mast">
+  <a class="brand" href="{{root}}index.html" aria-label="Statify home"><img src="{{root}}media/Statify-black.svg" alt="" width="32" height="32">Statify</a>
+  <span class="studio-name">Motion Studio</span>
+  <div class="tools" hidden>
+    <div class="skies" role="group" aria-label="Sky">
+      <button type="button" id="morning" aria-label="Morning" aria-pressed="true"><svg aria-hidden="true"><use href="#day"/></svg><span>Morning</span></button>
+      <button type="button" id="evening" aria-label="Evening" aria-pressed="false"><svg aria-hidden="true"><use href="#night"/></svg><span>Evening</span></button>
+    </div>
+    <button type="button" id="motion" aria-label="Pause motion" title="Pause motion">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M6 4l13 8-13 8Z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="welcome" aria-labelledby="promise">
+    <div class="atmosphere" aria-hidden="true">
+      <div class="twilight"></div><div class="mist"><i></i><i></i></div>
+      <div class="sunbeam"></div><div class="grain"></div>
+    </div>
+    <div class="centre">
+      <canvas id="flight" width="1240" height="700" aria-hidden="true"></canvas>
+      <noscript><img src="{{root}}media/Statify-black.svg" width="150" height="150" alt=""></noscript>
+      <h1 id="promise">A moment to pause.</h1>
+    </div>
+    <div class="dock" hidden>
+      <div class="effects" role="group" aria-label="Butterfly and sky">
+        <button data-effect="wings" aria-pressed="true">Breathing</button>
+        <button data-effect="drift" aria-pressed="true">Drift</button>
+        <button data-effect="paper" aria-pressed="true">Grain</button>
+        <button data-effect="beam" aria-pressed="true">Light</button>
+        <button id="again"><svg aria-hidden="true"><use href="#replay"/></svg>Replay entrance</button>
+      </div>
+      <a href="#let-go">Try letting go <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+  <section id="let-go" aria-labelledby="release-title" hidden>
+    <div class="workbench">
+      <div>
+        <h2 id="release-title">Let it go.</h2>
+        <p>Write a few words and watch them lift away.</p>
+        <p class="privacy" id="privacy">Your words stay on this page. Nothing is saved or sent.</p>
+      </div>
+      <div class="sheet">
+        <label for="words">Your words</label>
+        <textarea id="words" rows="5" maxlength="200" placeholder="What’s on your mind?" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="privacy"></textarea>
+        <div class="row">
+          <span role="status" id="state"></span>
+          <button type="button" id="release" disabled>Let it go <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <noscript><p class="still">Turn on JavaScript to try the motion controls and the writing space.</p></noscript>
+</main>
+<footer><a href="{{root}}index.html">Back to Statify</a><a href="{{root}}docs/privacy.html">Privacy</a><a href="#main">Back to top</a></footer>
+</body></html>

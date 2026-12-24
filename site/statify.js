@@ -1,4 +1,4 @@
-// Fictional samples. The first two are today's editions. Earlier entries carry their own date.
+// Reviewed samples. The first two are today's editions. Earlier entries carry their own date.
 (() => {
   'use strict';
 
@@ -16,35 +16,23 @@
 
   const samples = [
     {
-      "topic": "Nature",
-      "headline": "A new walking trail winds beneath Cubbon Park’s rain trees",
-      "thought": "Take the long way if it gives you room to think.",
-      "lead": "A short walking loop through Cubbon Park follows a line of old rain trees. The path bends around their exposed roots and passes two benches in the shade."
+      "thought": "The first thing on your mind needn’t set the pace for the day."
     },
     {
-      "topic": "Nature",
-      "headline": "Rain brings a chorus of frogs back to the lake",
-      "thought": "Let the rain have the last word today.",
-      "lead": "After an evening shower, walkers heard a low chorus near the shallow end of a neighbourhood lake. The sound came from several patches of reeds just beyond the path."
+      "thought": "A thought can visit tonight without moving in."
     },
     {
-      "topic": "Philanthropy",
-      "headline": "An equipment library lends school sports kits for a season",
-      "thought": "What you’ve outgrown could be someone’s first pair.",
-      "lead": "A group of parents in Bengaluru has turned a spare room into a lending library for sports equipment. Students can borrow a kit for a full school season.",
+      "thought": "Two feelings can share a room without agreeing.",
       "date": "Wed, 23 Dec",
       "period": 1
     },
     {
-      "topic": "Sports",
-      "headline": "Runners add a walking group to a popular lake loop",
-      "thought": "There’s a pace that lets you keep going.",
-      "lead": "A running club in south Bengaluru has added a walking group to its lake circuit. The new group starts a little earlier, so everyone finishes at the same tea stall.",
+      "thought": "A familiar morning can still surprise you in a small way.",
       "date": "Wed, 23 Dec",
       "period": 0
     },
     {
-      "thought": "Even a familiar street has something left to show you.",
+      "thought": "Love often sounds like someone asking if you’ve eaten.",
       "date": "Tue, 22 Dec",
       "period": 1
     }
@@ -88,7 +76,9 @@
     label(motion, root.dataset.motion === 'off' ? 'Play motion' : 'Pause motion');
   }
   theme.onclick = () => {
-    save('theme', isDark() ? 'light' : 'dark');
+    const next = isDark() ? 'light' : 'dark';
+    if (today) turnSky(next);
+    save('theme', next);
     displaySettings();
   };
   motion.onclick = () => {
@@ -102,27 +92,130 @@
 
   // Keep the Android art codes even though there are only two editions.
   const periods = [
-    {name:'Morning', time:'6 am', orbit:1, icon:'mist', weather:'21° Mist'},
-    {name:'Evening', time:'6 pm', orbit:3, icon:'rain', weather:'23° Light rain'}
+    {name:'Morning', time:'6 am', orbit:1},
+    {name:'Evening', time:'6 pm', orbit:3}
   ];
   const archive = samples.slice(periods.length);
   const buttons = [...document.querySelectorAll('.times [role=group] button')];
-  const votes = [...document.querySelectorAll('.feedback [aria-pressed]')];
+  const votes = [...document.querySelectorAll('.feedback [aria-pressed]:not(#bookmark)')];
   const responses = new Map();
   const pager = [...document.querySelectorAll('.pager button')];
   let current = 0;
   let past = 0;
 
-  function updateStory(section, item) {
-    section.querySelector('.thought').textContent = item.thought;
-    const story = section.querySelector('.story');
-    story.hidden = !item.headline;
-    section.querySelector('details').open = false;
-    if (story.hidden) return;
-    section.querySelector('.topic').textContent = 'Around you · ' + item.topic + ' · Sample';
-    section.querySelector('summary span').textContent = item.headline;
-    section.querySelector('details p').textContent = item.lead;
+  const writing = get('#writing');
+  const words = writing.querySelector('textarea');
+  const kept = new Map();
+  const saved = new Set();
+  const bookmark = get('#bookmark');
+  bookmark.onclick = () => {
+    if (saved.has(current)) saved.delete(current);
+    else saved.add(current);
+    updatePause();
+    note.textContent = saved.has(current) ? 'Bookmarked for this preview.' : 'Bookmark removed.';
+  };
+  const joined = new Set();
+  const join = get('#join');
+  const note = get('#note');
+  const initialNote = note.textContent;
+  let air, releaseTimer;
+  function updatePause() {
+    bookmark.setAttribute('aria-pressed', saved.has(current));
+    label(bookmark, saved.has(current) ? 'Remove saved thought' : 'Save thought');
+    get('#write span').textContent = kept.has(current) ? 'Edit writing' : 'Write privately';
+    join.setAttribute('aria-pressed', joined.has(current));
+    join.textContent = joined.has(current) ? 'I’m here  ✓' : 'I’m here';
+    note.textContent = initialNote;
   }
+  join.onclick = () => {
+    joined.add(current);
+    updatePause();
+  };
+  function ready() {
+    get('#keep').disabled = words.readOnly || !words.value.trim();
+    get('#release').disabled = words.readOnly || !words.value.trim();
+  }
+  words.oninput = ready;
+  get('#write').onclick = () => {
+    clearEditor();
+    words.value = kept.get(current) || '';
+    get('#prompt').textContent = samples[current].thought;
+    ready();
+    writing.showModal();
+    writing.scrollTop = 0;
+  };
+  function clearEditor() {
+    clearTimeout(releaseTimer);
+    air?.remove();
+    air = undefined;
+    get('#erase').disabled = get('#cancel').disabled = false;
+    words.value = '';
+    words.readOnly = false;
+    get('#confirm').hidden = true;
+    get('#choices').hidden = false;
+  }
+  writing.onclose = () => { if (!writing.open) clearEditor(); };
+  get('#close-writing').onclick = () => writing.close();
+  get('#keep').onclick = () => {
+    kept.set(current, words.value);
+    writing.close();
+    updatePause();
+    note.textContent = 'Kept until you leave or reload this page.';
+  };
+  function finishRelease() {
+    clearEditor();
+    writing.close();
+    updatePause();
+    note.textContent = 'Your words have been cleared.';
+  }
+  get('#release').onclick = () => {
+    if (!kept.has(current)) return releaseWriting();
+    get('#choices').hidden = true;
+    get('#confirm').hidden = false;
+    get('#cancel').focus();
+  };
+  get('#cancel').onclick = () => {
+    get('#confirm').hidden = true;
+    get('#choices').hidden = false;
+    words.focus();
+  };
+  get('#erase').onclick = releaseWriting;
+  function releaseWriting() {
+    if (words.readOnly) return;
+    kept.delete(current);
+    updatePause();
+    if (!canMove() || document.hidden || !words.animate || !Intl.Segmenter) return finishRelease();
+    words.readOnly = true;
+    get('#erase').disabled = get('#cancel').disabled = true;
+    ready();
+    try {
+      air = document.createElement('div');
+      const duration = window.statifyRelease(words, writing, air);
+      if (duration) releaseTimer = setTimeout(finishRelease, duration);
+      else finishRelease();
+    }
+    catch { finishRelease(); }
+    finally { words.value = ''; }
+  }
+  function stopRelease() { if (air) finishRelease(); }
+  reduced.addEventListener('change', stopRelease);
+  motion.addEventListener('click', stopRelease);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopRelease(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      if (!entries[entries.length - 1].isIntersecting) stopRelease();
+    }).observe(words);
+  }
+  window.addEventListener('pagehide', () => {
+    clearEditor();
+    writing.close();
+    kept.clear();
+    saved.clear();
+    joined.clear();
+    responses.clear();
+    updatePause();
+    updateVotes();
+  });
 
   function updateVotes() {
     const choice = responses.get(current);
@@ -141,10 +234,10 @@
     };
   });
 
-  // Stagger the artwork, line and optional article only on an intentional switch.
+  // Stagger the artwork and thought only on an intentional switch.
   // Reversal replaces the preceding gesture. Content is always present in the DOM.
   const step = 42;
-  const settle = {duration:340, easing:'cubic-bezier(.23,1,.32,1)', fill:'backwards'};
+  const settle = {duration:620, easing:'cubic-bezier(.23,1,.32,1)', fill:'backwards'};
   const motionGroup = new Set();
   const canMove = () => !reduced.matches && root.dataset.motion !== 'off';
   function stopTransitions() {
@@ -153,8 +246,10 @@
   }
   function reveal(section, direction, event) {
     stopTransitions();
-    if (!canMove() || !event?.detail || !section.animate) return;
-    const nodes = section.querySelectorAll('canvas, .thought, .story:not([hidden])');
+    if (!canMove() || !event?.detail || !section.animate || document.hidden) return;
+    const box = section.getBoundingClientRect();
+    if (box.bottom <= 0 || box.top >= innerHeight) return;
+    const nodes = section.querySelectorAll('canvas, .thought');
     nodes.forEach((node, n) => {
       const animation = node.animate([
         {opacity:.18, transform:'translateY(' + direction * (n ? 10 : 5) + 'px)'},
@@ -164,24 +259,127 @@
       animation.onfinish = () => motionGroup.delete(animation);
     });
   }
+  const observeSwitches = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) continue;
+      for (const effect of motionGroup) {
+        if (entry.target.contains(effect.effect.target)) {
+          effect.cancel();
+          motionGroup.delete(effect);
+        }
+      }
+    }
+  });
+  observeSwitches.observe(today);
+  observeSwitches.observe(history);
   reduced.addEventListener('change', stopTransitions);
   motion.addEventListener('click', stopTransitions);
   window.addEventListener('pagehide', stopTransitions);
+  // Fade only decorative surfaces. Never duplicate the controls, canvas or writing.
+  const surfaces = new Set();
+  const observed = new Set();
+  const inFrame = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (isIntersecting) observed.add(target);
+      else {
+        observed.delete(target);
+        endBlend(target);
+      }
+    }
+  });
+  for (const el of document.querySelectorAll('.atmosphere,.demo,#history,.read-more')) {
+    inFrame.observe(el);
+  }
+  function endBlend(el) {
+    el.querySelector(':scope > .afterglow')?.remove();
+    el.classList.remove('blending');
+    surfaces.delete(el);
+  }
+  function finishSky() {
+    for (const el of surfaces) endBlend(el);
+  }
+  function turnSky(next) {
+    finishSky();
+    if (isDark() === (next === 'dark')) return;
+    if (canMove() && !document.hidden && Element.prototype.animate) {
+      for (const el of observed) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top >= innerHeight || rect.bottom <= 0) continue;
+        const layer = document.createElement('div');
+        layer.className = 'afterglow';
+        layer.setAttribute('aria-hidden', 'true');
+        if (el.matches('.atmosphere')) {
+          layer.style.background = isDark()
+            ? 'linear-gradient(#0a1430,#1c2f55 55%,#a04e3c)'
+            : 'linear-gradient(#cfe4f2,#fbe3cf 55%,#ffc29b)';
+        } else layer.style.background = getComputedStyle(el).backgroundColor;
+        el.append(layer);
+        el.classList.add('blending');
+        surfaces.add(el);
+        const fade = layer.animate([{opacity:1},{opacity:0}], {
+          duration:2400, easing:'cubic-bezier(.3,0,.2,1)'
+        });
+        fade.onfinish = () => { if (layer.isConnected) endBlend(el); };
+      }
+    }
+    root.dataset.theme = next;
+    displaySettings();
+  }
+  reduced.addEventListener('change', finishSky);
+  motion.addEventListener('click', finishSky);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { finishSky(); stopTransitions(); }
+  });
+  // Never set a hidden initial style. An interrupted entrance stays complete.
+  const seen = new WeakSet();
+  const incoming = new Map();
+  function arriveOnce(node, inside) {
+    if (!inside) {
+      incoming.get(node)?.cancel();
+      incoming.delete(node);
+      return;
+    }
+    if (seen.has(node)) return;
+    seen.add(node);
+    if (!canMove() || document.hidden || !node.animate || location.hash || node.matches(':focus-within')) return;
+    const rise = node.animate([
+      {transform:'translateY(18px)', opacity:.62}, {transform:'translateY(0)', opacity:1}
+    ], {duration:850, easing:'cubic-bezier(.16,1,.3,1)'});
+    incoming.set(node, rise);
+    rise.onfinish = () => incoming.delete(node);
+  }
+  function finishEntries() {
+    for (const node of incoming.keys()) arriveOnce(node, false);
+  }
+  const arrivals = new IntersectionObserver(entries => {
+    for (const entry of entries) arriveOnce(entry.target, entry.isIntersecting && entry.intersectionRatio >= .04);
+  }, {threshold:[0,.04]});
+  for (const node of document.querySelectorAll('.spread,.read-more,.closing')) {
+    arrivals.observe(node);
+    node.addEventListener('focusin', () => arriveOnce(node, false));
+  }
+  reduced.addEventListener('change', finishEntries);
+  motion.addEventListener('click', finishEntries);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) finishEntries(); });
   const clock = document.querySelectorAll('.clock');
   const switcher = get('#switcher');
   switcher.hidden = false;
   function showEdition(index, event) {
     const previous = current;
     current = index;
+    if (event) turnSky(index === 1 ? 'dark' : 'light');
+    clock.forEach((link, n) => {
+      if (index === n) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
     today.dataset.time = index;
     window.statifyFlight?.setEvening(index === 1);
     switcher.querySelectorAll('button').forEach((button, n) =>
       button.setAttribute('aria-pressed', n === index));
-    updateStory(today, samples[current]);
+    get('#today .thought').textContent = samples[current].thought;
+    updatePause();
     const edition = periods[index];
     get('#today canvas').dataset.orbit = edition.orbit;
-    get('.weather use').setAttribute('href', '#' + edition.icon);
-    get('.weather span').textContent = edition.weather;
     get('#today .period').textContent = edition.name + ' edition · ' + edition.time + ' · Sample';
     get('.next').textContent = 'Next edition at ' + periods[(index + 1) % periods.length].time;
     buttons.forEach((button, n) => button.setAttribute('aria-pressed', n === index));
@@ -194,9 +392,8 @@
     past = index;
     const item = archive[index];
     const edition = periods[item.period];
-    updateStory(history, item);
+    get('#history .thought').textContent = item.thought;
     get('#history canvas').dataset.slot = edition.orbit;
-    get('.past-weather span').textContent = edition.weather;
     get('#history .period').textContent = item.date + ' · ' + edition.name + ' · Sample';
     get('.pager span').textContent = (index + 1) + ' / ' + archive.length;
     pager[0].disabled = index === 0;
@@ -204,11 +401,19 @@
     if (direction) reveal(history, direction, event);
   }
 
-  showEdition(0);
+  const hour = new Date().getHours();
+  const first = hour >= 6 && hour < 18 ? 0 : 1;
+  if (!root.dataset.theme) root.dataset.theme = first ? 'dark' : 'light';
+  displaySettings();
+  showEdition(first);
   showHistory(0);
-  for (const control of document.querySelectorAll('.feedback,.times,.pager,.share')) control.hidden = false;
+  for (const control of document.querySelectorAll('.feedback,.times,.pager,.share,#today .pause-options')) control.hidden = false;
   clock.forEach((link, index) => {
-    link.onclick = () => showEdition(index);
+    link.onclick = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      showEdition(index, event);
+    };
     link.onpointerenter = () => { if (canMove()) window.statifyFlight?.setEvening(index === 1); };
     link.onpointerleave = () => window.statifyFlight?.setEvening(current === 1);
   });
@@ -219,21 +424,6 @@
   get('.next').onclick = event => showEdition((current + 1) % periods.length, event);
   pager[0].onclick = event => showHistory(past - 1, event);
   pager[1].onclick = event => showHistory(past + 1, event);
-
-  const reader = get('#reader');
-  for (const section of [today, history]) {
-    const summary = section.querySelector('summary');
-    if (!reader.showModal) continue;
-    summary.setAttribute('aria-haspopup', 'dialog');
-    summary.onclick = event => {
-      event.preventDefault();
-      get('#headline').textContent = summary.textContent;
-      get('#reader .topic').textContent = section.querySelector('.topic').textContent + ' · Fictional story';
-      get('#reader div').replaceChildren(...[...section.querySelectorAll('details p')].map(p => p.cloneNode(true)));
-      reader.showModal();
-      reader.scrollTop = 0;
-    };
-  }
 
   const editor = get('#editor');
   const card = get('#editor canvas');

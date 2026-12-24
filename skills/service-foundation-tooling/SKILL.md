@@ -35,8 +35,12 @@ Use UTF-8 and LF output. Keep POSIX and Windows path validation aligned. If serv
 
 ## Confirm a Hosting release
 
-A successful upload can still fail during finalisation. Compare the Cloud Run service named in the error with the explicit route list. Grant only the documented service lookup on that destination. Run the [verification script](../../scripts/verify_hosting.py) against the certificate-validated origin. Check every guide’s revision and the unknown-route response. Exercise all 13 unsigned denials during a domain migration. The ordinary workflow probes one endpoint.
+A successful upload can still fail during finalisation. Compare the Cloud Run service named in the error with the explicit route list. Grant only the documented service lookup on that destination. Run the [verification script](../../scripts/verify_hosting.py) against the certificate-validated origin. Check every guide’s revision and the unknown-route response. Exercise all 13 unsigned denials during a domain migration. Keep pausePresence out of the website release. Before adding its rewrite in a later change, verify the deployed function, both expiry policies and service lookup permission. Update the allowlist and regression test together. Keep readArticle and recordEvent for older clients. Verify the demo never calls the presence route. The ordinary workflow probes one endpoint.
 
 ## Service ownership in pull requests
 
 Check the committed pull request against its base with `python3 scripts/check_foundation.py --pr-base origin/main`. Every matching service in either inventory needs a substantive change to both its skill and its continuation. A rename touches both sides. Unmapped work still requires a registered skill. Reject spacing or line ending changes alone. Run `python3 -m unittest discover -s tests -p test_service_gate.py` in a Git checkout for regression coverage.
+
+## Motion Studio packaging
+
+Build [Motion Studio](../../site/motion-studio.html) from the dedicated template and explicit asset list. The Firebase alias `/motion-studio` serves the standalone HTML. Redirect its trailing slash to the alias. Keep the 13 API rewrites exact and reject unknown paths. On Pages, package `motion-studio/index.html` under the repository mount. The legacy redirect must keep only the hash. Verify the deployed alias with the same SHA as the home page using [the Hosting checker](../../scripts/verify_hosting.py). Test both builds and the missing-page failure before approval.

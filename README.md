@@ -1,20 +1,20 @@
 # Statify
 
-Statify offers a thought each morning and evening. A nearby story appears when one fits. Explore the [interactive preview](https://statify.today/) or [start with the app guide](https://statify.today/docs/product.html). This repository owns the public website and documentation. The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own releases.
+Statify offers a thought each morning and evening. You can write privately and choose whether to join a shared pause. Explore the [interactive preview](https://statify.today/) or [start with the app guide](https://statify.today/docs/product.html). This repository owns the public website and documentation. The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own releases.
 
 ## Android internal beta
 
-The guides cover build 8 with the 0.2.0 service update. Build 7 already includes summaries and a publisher link. Check your installed version before looking for private lines or cloud history.
+The guides preview Android 0.5.0 (10) and the accompanying service update. Check your installed version before looking for the new controls.
 
 | Guide | What you can explore |
 | --- | --- |
-| [Product](https://statify.today/docs/product.html) | Choose a city and interests, save a thought or write a private line |
-| [Backend design](https://statify.today/docs/technical.html) | Follow the 6 am and 6 pm schedule, source checks and shared summaries |
+| [Product](https://statify.today/docs/product.html) | Choose a city and categories, save a thought or write privately |
+| [Backend design](https://statify.today/docs/technical.html) | Follow the 6 am and 6 pm schedule, category selection and optional participation |
 | [Learning and data](https://statify.today/docs/learning.html) | Understand optional personalisation and delete learned preferences |
-| [Settings](https://statify.today/docs/settings.html) | Change notifications, the on-device archive, cloud history and learning independently |
+| [Settings](https://statify.today/docs/settings.html) | Change notifications, the on-device archive, cloud history and prior preferences independently |
 | [Privacy](https://statify.today/docs/privacy.html) | See retention periods, [erase cloud history](https://statify.today/docs/privacy.html#cloud-history) or [delete an account](https://statify.today/docs/privacy.html#delete-account) |
 
-The preview uses fictional stories and weather. Feedback stays in memory until you reload. Theme and motion preferences last for the browser tab’s session. You can try it without an account, location access or an API key. Publishing these pages creates no Firebase resources and collects no training examples.
+The preview uses reviewed sample thoughts. Writing and reactions last only until you leave or reload the page. Theme and motion preferences last for the browser tab’s session. You can try it without an account, location access or an API key. Publishing these pages creates no Firebase resources and collects no training examples.
 
 The historical [design PDF](site/media/Statify.pdf) and [web copy of the walkthrough](site/media/Statify.mp4) come from the [Android design revision](https://github.com/theharithsa/statify-mobile-android/tree/ebf98bd8b01eb391a3dc686c4bc99d24652b5598). These prototype screens predate the beta. The site reuses its C3 butterfly, Plus Jakarta Sans and animated linework.
 
@@ -31,7 +31,7 @@ python3.12 scripts/build_public_docs.py --hosting --publish-for theharithsa/stat
 python3.12 -m http.server 8000 --bind 127.0.0.1 --directory "$preview/public"
 ```
 
-Open [the local preview](http://127.0.0.1:8000/). Visit each guide from the landing page and try both themes at a phone width. Switch Morning to Evening, open a sample brief and check the third History sample has a thought on its own. The site is published by source revision. Inspect the source-revision metadata on the deployed home and privacy pages before recording a rollout. Stop the server with Ctrl+C. For another build, start with a fresh preview directory. The builder refuses to overwrite an existing site.
+Open [the local preview](http://127.0.0.1:8000/). Visit each guide from the landing page and try both themes at a phone width. Switch Morning to Evening, try both writing actions and verify that leaving clears the preview. The site is published by source revision. Inspect the source-revision metadata on the deployed home and privacy pages before recording a rollout. Stop the server with Ctrl+C. For another build, start with a fresh preview directory. The builder refuses to overwrite an existing site.
 
 ## Make a change
 

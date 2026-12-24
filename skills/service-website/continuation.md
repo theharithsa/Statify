@@ -29,3 +29,41 @@ Before rollout verify the PR, workflow, published home and nested privacy page s
 ## Firebase Hosting and the new home
 
 [Issue 12](https://github.com/theharithsa/statify/issues/12) starts from `074e1d6`. The root build packages nine guides, the C3 flight and the sample reader. Local Chromium checks passed at 320, 396 and 1366 pixels, with a separate no-script path. Validate the root and legacy builds independently. Use [the runbook](../../docs/firebase-hosting.md) for live checks, deployment identity and rollback. Track TLS, all 13 unsigned requests and the Android rollout separately. The [Android change](https://github.com/theharithsa/statify-mobile-android/issues/18) keeps Google and publisher traffic separate.
+
+## Private pause preview for issue #16
+
+Starting from fa0d0fb, the 0.5.0 guide and preview use reviewed examples, device-only writing in the app and temporary samples on the page. The website has no account, presence submission, private writing storage or client analytics. The privacy guide distinguishes the anonymous total from the temporary account marker. Earlier clients retain their deletion instructions.
+
+Local Chromium at 320, 390, 768 and 1366 pixels passed both edition switches, keyboard reversal, theme and motion, two paragraphs, edit and cancel, confirmed discard, history, all export sizes, navigation cleanup, and all nine guide pages. The no-script route reached support. No API requests occurred. Checked the published India service and the country directory without calling. See [the walkthrough](../../docs/preview-checks.md). Repeat after approved deployment.
+
+## Dawn and dusk · #20
+
+Built the root-mounted preview and inspected 320, 390 and 1280 px Chromium renders in the two themes. The masthead shares the sky above the existing C3 flight. Motion Studio controls are excluded. Confirm mobile performance on hardware before publishing with #19.
+
+## Local edition and crossfade · #21
+
+Tested the initial sky at 05:00, 06:00, 17:00 and 18:00 in fresh Chromium tabs. Changing the clock fades the visible sky and adjacent sections. Pause removed the transition immediately. Inspected both changes of direction at 390 px. Verify the ink during the transition and with an explicit theme override on device.
+
+## First visit · #22
+
+Checked the opening in Chromium at 390 px. The title starts after the trace and has four 130 ms steps. Pausing made the title visible immediately and reloading the tab skipped the entrance. Added a later arrival for the two accompanying elements to prevent a gap between the butterfly and button. Focusing a control completes the arrival. No persistent reader identifier.
+
+## Release writing · #23
+
+Chromium tests at 320, 390 and 1200 px included emoji, multiple paragraphs, a scrolled 11,408-character draft, cancel, confirm, Escape and switching to reduced motion. The 360 px check interrupted the animation by pausing, moving offscreen and simulating a hidden tab. No editor text was stored in browser storage or sent over the network. Test mobile keyboard positioning on a physical device.
+
+## Scroll depth · #24
+
+Tested four touch swipes at 393 × 850 in Chromium with a 4× CPU slowdown. No horizontal overflow or long tasks were observed. Median requestAnimationFrame interval was 16.7 ms. The 95th percentile was 33.4 ms. Simulated document hiding stopped canvas draws and background animation. The page resumed when shown. This browser proxy does not establish device presentation timing. Check on a midrange physical Android device before approval.
+
+## Evening close · #25
+
+Checked the final screen in Chromium at 390 px. The closing section has one Android link and no number. The masthead sky stopped while the ending was visible. The 393 px throttled scroll test again had no horizontal overflow, no long tasks and a 33.4 ms p95 callback interval. Simulated document hiding stopped all animation. The Android releases link describes the testing status without promising open enrolment. Verify hardware, approval of each preview and the coordinated release before promotion.
+
+## Studio and letter release · #32
+
+The studio shares the C3 flight and a bounded letter animation with the homepage editor. Only the studio exposes controls for individual effects. Checked 390 and 1280 px in the local Hosting emulator with keyboard switching, replay, pause, private release and reload. The first pass showed the letter particles crossing the label. The label now fades during release. Recheck the candidate, reduced motion and real Android performance. The studio has no analytics, storage or API integration.
+
+## Combined website release (#32)
+
+The owner approved the website and studio together. The 0.4.1 beta still supports nearby stories. Preserve its privacy and retention information alongside the 0.5.0 preview. Check that the studio and home editors never send text, the presence example stays local and the guide anchors still work on the deployed revision.

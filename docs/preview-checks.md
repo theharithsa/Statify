@@ -1,0 +1,25 @@
+# Private pause preview checks
+
+Tested the root-mounted local Firebase package for issue #16 using synthetic text in headless Chromium. These observations refer to the review build. They do not establish live service availability.
+
+## First visit
+
+At 320, 390, 768 and 1366 pixels the first screen led to Today. Activating the 6 pm clock from the keyboard selected Evening. The Morning button switched the sample and the artwork together. Twenty rapid reversals settled on the expected edition. The motion toggle stopped drawing and a browser with reduced motion stayed still. Light and dark themes kept the controls legible.
+
+The bookmark toggled. Repeated taps on I’m here added no fake total. Write privately accepted two paragraphs. Closing an unsaved edit retained the last kept version. Evening had a separate writing space. The removal prompt supported cancelling and confirming. Clearing removed the words. Story, Portrait and Square each produced a downloadable PNG. Returning from the support guide erased the temporary writing. No request went to a service or an external site during these interactions.
+
+The guide linked from Talk to someone was available with JavaScript disabled. We checked the [India number against the Ministry’s publication](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2321522&lang=1&reg=1) and opened [Find A Helpline](https://findahelpline.com/) separately. No call was placed.
+
+## Developer path
+
+Follow the [local build](firebase-hosting.md#check-a-change). All nine guides fit the tested viewports. Checked the links to support, privacy, earlier activity removal and the service route explanation. Automated package tests cover deletion links and the allowlist. Before release, confirm the new route and expiry policies in the service project, then check the published origin as described in [delivery](firebase-hosting.md#verify-separately).
+
+## Motion Studio
+
+From **Inside Statify**, open **Motion Studio** and check the sky against the local time. At 6 am it should open on Morning and at 6 pm on Evening. Switch with the keyboard or a tap. Try Breathing, Drift, Grain and Light, then replay the entrance. Pause and resume. With reduced motion, the finished scene stays still and both skies remain available.
+
+Select **Try letting go** and type two lines of test text, including an emoji. Choose **Let it go**. Confirm the input clears immediately, the letters rise and the status appears. Try the same in reduced motion. Leave with an unfinished draft and return. The field should be empty. Check the network and browser storage for any sign of the test text.
+
+For a release check, verify both the exact Hosting alias and the Pages subdirectory with their own local asset paths. Visit Privacy and return to Statify. Verify the homepage still confirms release of a previously kept entry. Check phone widths and the static page without scripts. Test the actual hardware separately.
+
+The local Hosting run for #32 passed at 320, 390 and 1280 px. The two wider layouts exercised the appearance controls and both skies. The narrow layout used reduced motion. A no-script run showed a still butterfly with the editor hidden. The test used only local reads and found no sample writing in browser storage after release. The original label interfered with the moving letters during inspection and now fades away.

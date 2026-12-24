@@ -24,6 +24,17 @@ Issue #10 starts from website base 4524485. Updated the generated title and meta
 
 [Issue 14](https://github.com/theharithsa/statify/issues/14) follows the [first Firebase deployment](https://github.com/theharithsa/statify/actions/runs/51649091986) at `65dd7c1`. Finalising the release needed the service-specific lookup documented in [the deployment guide](../../docs/firebase-hosting.md). The second attempt published that revision. All 13 unsigned requests returned the expected denial on the default Firebase origin. The revised smoke test now checks every guide and switches to the custom domain when forwarding is enabled.
 
+## Routing for issue #16
+
+The Hosting configuration adds pausePresence beside pauseHistory and retains legacy routes. Compared 12 app calls with 14 allowed routes. Local Python 3.12 passed 73 cases, including typed route tests and public guide packaging. Main requires foundation. The new function, expiry policies and publisher lookup must be verified before a merge deploys the new site. No service IAM or runtime changes were made by this PR.
 ## Ownership check for #17
 
 Applied App Launchpad candidate f074435 to the service check and Git fixtures. Local Python 3.12 checks passed with encoding warnings treated as errors. Verified the website main rule requires foundation. Read back CI on the current PR before merging. Existing app builds and deployment targets are unchanged.
+
+## Standalone studio · #32
+
+Reviewed the 97466f2 site package, the deployment workflow and the 14-callable contract. Added a static alias, a Pages subdirectory and source revision verification. The isolated demo Hosting emulator served the clean URL and redirected the trailing slash. All eight targeted Hosting tests passed, including a simulated missing studio. The full local suite passed 79 tests. Ruff and Node syntax checks passed. No Firebase resource was changed. Require the approved predecessor and its backend prerequisites before promotion.
+
+## Website release boundary (#32)
+
+The proposed pausePresence endpoint returned 404 before website publication. The site has no dependency on it. The combined change retains all 13 installed-client rewrites and adds only the studio alias and redirect. The earlier presence prerequisites apply when that API is added. Verify the published merge revision across the custom domain and all unsigned route denials using the [Hosting runbook](../../docs/firebase-hosting.md).

@@ -196,7 +196,7 @@
 
     new MutationObserver(sync).observe(document.documentElement, {
       subtree: true, childList: true, attributes: true,
-      attributeFilter: ['data-orbit', 'data-slot', 'class', 'style', 'hidden', 'data-theme', 'data-motion']
+      attributeFilter: ['data-orbit', 'data-slot', 'class', 'hidden', 'data-theme', 'data-motion']
     });
     document.addEventListener('visibilitychange', () => {
       cancelAnimationFrame(frame);

@@ -38,16 +38,61 @@ class FirebaseHostingTests(unittest.TestCase):
         hosting = config['hosting']
         self.assertEqual(hosting['site'], 'statify-meet')
         self.assertEqual(hosting['public'], 'dist/public-docs')
-        self.assertEqual(hosting['rewrites'], [
+        self.assertEqual(hosting['rewrites'][0],
+                         {'source': '/motion-studio', 'destination': '/motion-studio.html'})
+        self.assertEqual(hosting['rewrites'][1:], [
             {'source': '/api/' + name, 'run': {'serviceId': name.lower(), 'region': 'us-central1'}}
             for name in smoke.CALLABLES
         ])
         self.assertEqual(len(set(smoke.CALLABLES)), 13)
+        self.assertNotIn('pausePresence', smoke.CALLABLES)
         self.assertTrue({'prepareEditions', 'deliverEdition', 'processLearning'}.isdisjoint(smoke.CALLABLES))
         self.assertCountEqual(hosting['redirects'], [
             {'source': path, 'destination': '/docs/product.html', 'type': 302}
             for path in ('/docs', '/docs/')
-        ])
+        ] + [{'source': '/motion-studio/', 'destination': '/motion-studio', 'type': 302}])
+
+    def test_studio_is_separate_and_uses_local_assets_on_both_mounts(self):
+        with tempfile.TemporaryDirectory() as scratch, patch.dict(
+                'os.environ', GITHUB_SHA='a' * 40, STATIFY_FORWARD_PAGES='true'):
+            for hosting in (True, False):
+                output = Path(scratch) / str(hosting)
+                build(ROOT, output, hosting=hosting)
+                home = (output / 'index.html').read_text(encoding='utf-8')
+                path = 'motion-studio.html' if hosting else 'motion-studio/index.html'
+                link = './motion-studio' if hosting else './motion-studio/index.html'
+                studio = (output / path).read_text(encoding='utf-8')
+                self.assertIn('href="' + link + '"', home)
+                self.assertNotIn('data-effect=', home)
+                self.assertNotIn('motion-studio.js', home)
+                self.assertEqual('name="statify-forward"' in studio, not hosting)
+                self.assertIn('name="source-revision" content="' + 'a' * 40 + '"', studio)
+                self.assertIn('href="https://statify.today/motion-studio"', studio)
+                for asset in ('flight.js', 'letter-release.js', 'motion-studio.js', 'motion-studio.css'):
+                    self.assertIn(('./' if hosting else '../') + asset, studio)
+                    self.assertTrue((output / asset).is_file())
+                for term in ('{{root}}', 'claude:search', 'The brief to give Vero',
+                             'Copy the brief', 'fonts.googleapis.com', 'contenteditable'):
+                    self.assertNotIn(term, studio)
+                for name in ('motion-studio.js', 'letter-release.js'):
+                    script = (output / name).read_text(encoding='utf-8')
+                    for term in ('fetch(', 'XMLHttpRequest', 'sendBeacon', 'localStorage',
+                                 'sessionStorage', 'indexedDB', 'innerHTML', 'clipboard'):
+                        self.assertNotIn(term, script)
+                self.assertIn('autocomplete="off"', studio)
+                self.assertIn('spellcheck="false"', studio)
+                self.assertNotIn('<form', studio)
+
+    def test_missing_studio_blocks_verification(self):
+        revision = 'a' * 40
+        marker = f'name="source-revision" content="{revision}"'.encode()
+
+        def deployed(host, path):
+            return (404 if path == '/motion-studio' or path.startswith('/api/') else 200), marker
+
+        with patch.object(smoke, 'request', side_effect=deployed):
+            with self.assertRaisesRegex(ValueError, '/motion-studio'):
+                smoke.verify_pages('example.invalid', revision)
 
     def test_root_package_does_not_shadow_api_or_expose_private_inputs(self):
         with tempfile.TemporaryDirectory() as temp:
