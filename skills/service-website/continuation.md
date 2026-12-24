@@ -39,3 +39,7 @@ Local Chromium at 320, 390, 768 and 1366 pixels passed both edition switches, ke
 ## Dawn and dusk · #20
 
 Built the root-mounted preview and inspected 320, 390 and 1280 px Chromium renders in the two themes. The masthead shares the sky above the existing C3 flight. Motion Studio controls are excluded. Confirm mobile performance on hardware before publishing with #19.
+
+## Local edition and crossfade · #21
+
+Tested the initial sky at 05:00, 06:00, 17:00 and 18:00 in fresh Chromium tabs. Changing the clock fades the visible sky and adjacent sections. Pause removed the transition immediately. Inspected both changes of direction at 390 px. Verify the ink during the transition and with an explicit theme override on device.

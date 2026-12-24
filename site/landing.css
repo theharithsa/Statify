@@ -235,11 +235,6 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
 #preview:focus{outline:none}
 #preview:focus-visible .kicker,#history:focus-visible .kicker{text-decoration:underline;text-underline-offset:5px}
 @media (prefers-reduced-motion:no-preference) {
-  html:not([data-motion=off]) :is(body,.demo,#today,#history,#history .previous,#flight,.header button){
-    transition:background-color var(--turn) var(--settle),color var(--turn) var(--settle)
-  }
-  html:not([data-motion=off]) #switcher:not(:has(:focus-visible))::before{transition:transform .34s var(--settle)}
-  html:not([data-motion=off]) #switcher button:not(:focus-visible){transition:color .25s ease}
   html:not([data-motion=off]) :is(.enter svg,.clock svg,.learn svg,.read-more nav a::after){transition:transform .3s var(--settle)}
   .clock:hover svg{transform:translateY(-4px) rotate(-9deg)}
   .enter:hover svg{transform:translateY(3px)}
@@ -300,3 +295,27 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
 }
 @media(max-height:760px) and (min-width:800px){#flight{width:clamp(295px,54svh,420px)}}
 @media(scripting:none){.welcome{min-height:calc(100svh - var(--mast))}}
+
+
+/* Change the surfaces together. The app sample keeps its own monochrome ink. */
+.home :is(.demo,#history,.read-more,.footer){position:relative;isolation:isolate}
+.home :is(.read-more,.footer){background:var(--paper)}
+.afterglow{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.atmosphere .afterglow{z-index:0}
+.atmosphere :is(.mist,.grain){z-index:1}
+.home .clock[aria-current] svg{stroke-width:2}
+.home .clock[aria-current]{text-decoration:underline;text-underline-offset:5px}
+/* A contrasting edge keeps the new ink legible while the old surface fades. */
+.welcome:has(.blending) :is(h1,p,.clock),.home:has(.atmosphere.blending) .header,
+.blending :is(.aside h2,.aside p,.learn),.read-more.blending,.footer.blending{
+  -webkit-text-stroke:2.5px var(--paper);paint-order:stroke fill;
+  text-shadow:0 0 2px var(--paper)
+}
+.welcome:has(.blending) .enter,.blending #switcher{outline:1px solid var(--paper)}
+.blending .aside #switcher,.blending .cta{text-shadow:none;-webkit-text-stroke:0}
+:root[data-theme=dark] .home{--ink:#fff6ea;--paper:#0b1220;--history:#14203a;--soft:#ccd0dc;--line:#313a51}
+:root[data-theme=light] .home{--ink:#1b1830;--paper:#fffcf8;--history:#fff1e5;--soft:#4c4a5e;--line:#e5dad3}
+.home .header,.home .welcome{--paper:var(--sky-paper);--ink:var(--sky-ink);--soft:var(--ink)}
+.home .clock svg,.home .header svg{paint-order:normal}
+.atmosphere::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(transparent 35%,#0a143044);opacity:var(--night)}
+.home :is(.aside,.read-more,.footer) a:hover{opacity:1;text-decoration:underline}

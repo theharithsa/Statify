@@ -76,7 +76,9 @@
     label(motion, root.dataset.motion === 'off' ? 'Play motion' : 'Pause motion');
   }
   theme.onclick = () => {
-    save('theme', isDark() ? 'light' : 'dark');
+    const next = isDark() ? 'light' : 'dark';
+    if (today) turnSky(next);
+    save('theme', next);
     displaySettings();
   };
   motion.onclick = () => {
@@ -228,7 +230,9 @@
   }
   function reveal(section, direction, event) {
     stopTransitions();
-    if (!canMove() || !event?.detail || !section.animate) return;
+    if (!canMove() || !event?.detail || !section.animate || document.hidden) return;
+    const box = section.getBoundingClientRect();
+    if (box.bottom <= 0 || box.top >= innerHeight) return;
     const nodes = section.querySelectorAll('canvas, .thought');
     nodes.forEach((node, n) => {
       const animation = node.animate([
@@ -242,12 +246,72 @@
   reduced.addEventListener('change', stopTransitions);
   motion.addEventListener('click', stopTransitions);
   window.addEventListener('pagehide', stopTransitions);
+  // Fade only decorative surfaces. Never duplicate the controls, canvas or writing.
+  const surfaces = new Set();
+  const observed = new Set();
+  const inFrame = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (isIntersecting) observed.add(target);
+      else {
+        observed.delete(target);
+        endBlend(target);
+      }
+    }
+  });
+  for (const el of document.querySelectorAll('.atmosphere,.demo,#history,.read-more,.home .footer')) {
+    inFrame.observe(el);
+  }
+  function endBlend(el) {
+    el.querySelector(':scope > .afterglow')?.remove();
+    el.classList.remove('blending');
+    surfaces.delete(el);
+  }
+  function finishSky() {
+    for (const el of surfaces) endBlend(el);
+  }
+  function turnSky(next) {
+    finishSky();
+    if (isDark() === (next === 'dark')) return;
+    if (canMove() && !document.hidden && Element.prototype.animate) {
+      for (const el of observed) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top >= innerHeight || rect.bottom <= 0) continue;
+        const layer = document.createElement('div');
+        layer.className = 'afterglow';
+        layer.setAttribute('aria-hidden', 'true');
+        if (el.matches('.atmosphere')) {
+          layer.style.background = isDark()
+            ? 'linear-gradient(#0a1430,#1c2f55 55%,#a04e3c)'
+            : 'linear-gradient(#cfe4f2,#fbe3cf 55%,#ffc29b)';
+        } else layer.style.background = getComputedStyle(el).backgroundColor;
+        el.append(layer);
+        el.classList.add('blending');
+        surfaces.add(el);
+        const fade = layer.animate([{opacity:1},{opacity:0}], {
+          duration:2400, easing:'cubic-bezier(.3,0,.2,1)'
+        });
+        fade.onfinish = () => { if (layer.isConnected) endBlend(el); };
+      }
+    }
+    root.dataset.theme = next;
+    displaySettings();
+  }
+  reduced.addEventListener('change', finishSky);
+  motion.addEventListener('click', finishSky);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { finishSky(); stopTransitions(); }
+  });
   const clock = document.querySelectorAll('.clock');
   const switcher = get('#switcher');
   switcher.hidden = false;
   function showEdition(index, event) {
     const previous = current;
     current = index;
+    if (event) turnSky(index === 1 ? 'dark' : 'light');
+    clock.forEach((link, n) => {
+      if (index === n) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
     today.dataset.time = index;
     window.statifyFlight?.setEvening(index === 1);
     switcher.querySelectorAll('button').forEach((button, n) =>
@@ -277,11 +341,19 @@
     if (direction) reveal(history, direction, event);
   }
 
-  showEdition(0);
+  const hour = new Date().getHours();
+  const first = hour >= 6 && hour < 18 ? 0 : 1;
+  if (!root.dataset.theme) root.dataset.theme = first ? 'dark' : 'light';
+  displaySettings();
+  showEdition(first);
   showHistory(0);
   for (const control of document.querySelectorAll('.feedback,.times,.pager,.share,#today .pause-options')) control.hidden = false;
   clock.forEach((link, index) => {
-    link.onclick = () => showEdition(index);
+    link.onclick = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      showEdition(index, event);
+    };
     link.onpointerenter = () => { if (canMove()) window.statifyFlight?.setEvening(index === 1); };
     link.onpointerleave = () => window.statifyFlight?.setEvening(current === 1);
   });
