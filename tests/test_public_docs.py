@@ -71,12 +71,32 @@ class PublicDocsTests(unittest.TestCase):
             policy = (output / 'docs/privacy.html').read_text(encoding='utf-8')
             self.assertIn('id="delete-account"', policy)
             self.assertIn('id="support"', policy)
+            support = policy.split('<section id="support">', 1)[1].split('</section>', 1)[0]
+            self.assertIn('<h2 id="contact">Contact Statify</h2>', support)
             self.assertIn('Delete your Statify account', policy)
             self.assertIn('What deletion removes', policy)
             email = 'harithsaofficial@gmail.com'
             self.assertIn(f'href="mailto:{email}?subject=Delete%20my%20Statify%20account">{email}</a>', policy)
-            self.assertIn(f'href="mailto:{email}">{email}</a>', policy)
+            self.assertIn(f'href="mailto:{email}">{email}</a>', support)
             self.assertNotIn('under App support', policy)
+
+    def test_learning_data_removal_is_separate_from_account_deletion(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            output = Path(scratch) / 'out'
+            build(ROOT, output, publish_for='theharithsa/statify')
+            learning = (output / 'docs/learning.html').read_text(encoding='utf-8')
+            controls = learning.split('<h2 id="control">', 1)[1].split('<h2', 1)[0]
+            self.assertIn('Delete your Statify learning data', controls)
+            self.assertIn('Settings → Personalisation', controls)
+            self.assertIn('Learn from my activity', controls)
+            self.assertIn('Retry removing learned preferences', controls)
+            self.assertIn('30 days', controls)
+            self.assertIn('What you keep', controls)
+            email = 'harithsaofficial@gmail.com'
+            subject = 'Delete%20my%20Statify%20learning%20data'
+            self.assertIn(f'href="mailto:{email}?subject={subject}">{email}</a>', controls)
+            self.assertNotIn('Delete%20my%20Statify%20account', controls)
+            self.assertIn('href="privacy.html#delete-account"', controls)
 
     def test_build_rejects_missing_anchor_without_touching_output(self):
         with tempfile.TemporaryDirectory() as scratch:
