@@ -64,6 +64,45 @@ class PublicDocsTests(unittest.TestCase):
             self.assertIn('id="storage"', learning)
             self.assertIn('BigQuery', learning)
 
+    def test_beta_offers_two_edition_samples_and_labels_the_prototype(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            output = Path(scratch) / 'site'
+            build(ROOT, output, publish_for='theharithsa/statify')
+            home = (output / 'index.html').read_text(encoding='utf-8')
+            script = (output / 'statify.js').read_text(encoding='utf-8')
+            for label in ('Morning', 'Evening'):
+                self.assertIn(f'aria-label="{label}"', home)
+            self.assertIn('data-orbit="1"', home)
+            self.assertIn('data-slot="3"', home)
+            self.assertIn('Next edition at 6 pm', home)
+            self.assertIn('statify-mobile-android/releases', home)
+            self.assertNotRegex((home + script).lower(), r'\b(midnight|midday|noon|six hours)\b')
+            self.assertFalse(any(output.rglob('thoughts.json')))
+            guide = (output / 'docs/product.html').read_text(encoding='utf-8')
+            for phrase in ('0.4.0 (8)', '0.3.4 (7)', '6 am and 6 pm', 'Saved thoughts',
+                           'Write a line', 'Delete line', 'Original design preview', 'historical'):
+                self.assertIn(phrase, guide)
+
+    def test_cloud_history_and_device_saves_have_separate_controls(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            output = Path(scratch) / 'site'
+            build(ROOT, output, publish_for='theharithsa/statify')
+            policy = (output / 'docs/privacy.html').read_text(encoding='utf-8')
+            settings = (output / 'docs/settings.html').read_text(encoding='utf-8')
+            for phrase in ('id="cloud-history"', 'id="on-device"', 'Cloud history starts off',
+                           '365 days', '31 recorded days', 'We never upload your words',
+                           '24 hours', 'seven days', '30 days', 'lock screen',
+                           'Delete%20my%20Statify%20cloud%20history'):
+                self.assertIn(phrase, policy)
+            for control in ('Retry removing cloud history', 'Clear cloud history',
+                            'Delete device saves', 'Remember editions'):
+                self.assertIn(control, policy)
+                self.assertIn(control, settings)
+            technical = (output / 'docs/technical.html').read_text(encoding='utf-8')
+            for phrase in ('200 km', 'Politics', '6 am', '6 pm', 'reviewed line',
+                           'shared summary', 'two reminders', '24 hours'):
+                self.assertIn(phrase, technical)
+
     def test_deletion_and_support_are_accessible_without_the_app(self):
         with tempfile.TemporaryDirectory() as scratch:
             output = Path(scratch) / 'out'
@@ -95,6 +134,9 @@ class PublicDocsTests(unittest.TestCase):
             email = 'harithsaofficial@gmail.com'
             subject = 'Delete%20my%20Statify%20learning%20data'
             self.assertIn(f'href="mailto:{email}?subject={subject}">{email}</a>', controls)
+            self.assertIn('Delete%20my%20Statify%20cloud%20history', controls)
+            self.assertIn('learning choice and scores unchanged', controls)
+            self.assertIn('href="privacy.html#cloud-history"', controls)
             self.assertNotIn('Delete%20my%20Statify%20account', controls)
             self.assertIn('href="privacy.html#delete-account"', controls)
 
