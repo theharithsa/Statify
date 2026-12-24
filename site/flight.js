@@ -25,7 +25,7 @@
     noise.data[i + 3] = Math.random() * 150;
   }
   pen.putImageData(noise, 0, 0);
-  field.querySelector('.grain').style.backgroundImage = 'url(' + tile.toDataURL() + ')';
+  document.body.style.setProperty('--grain', 'url(' + tile.toDataURL() + ')');
 
   let inView = false;
   // No scroll interception. Use the latest scroll position on the next paint only.

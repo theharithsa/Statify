@@ -38,3 +38,5 @@ Keep the privacy guide reachable directly without sign-in. Preserve `privacy.htm
 - In the private editor, clear the value before showing the letter release. Use visible grapheme clusters only, up to 220. Complete the release immediately on close, pause, reduced motion, loss of visibility or missing browser support. Never persist or transmit the text. Keep the removal confirmation for previously kept writing.
 
 - Keep native scroll input. Translate the mist by at most 36 px, wings by 13 px and ripples by 5 px. Reveal each spread once at 4% visibility. Complete entrances on focus, pause, hidden tabs and exit. Avoid observing scroll-driven style mutations in the orbit painter.
+
+- Use the static dusk horizon, grain and a single Android releases link at the end. A signed-out sample cannot supply a real public daily total. Omit numbers and simulated lights until there is a separately reviewed public count. Keep the aggregate separate from edition-level participation in the Android app.

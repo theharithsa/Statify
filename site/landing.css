@@ -334,3 +334,16 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
   html:not([data-motion=off]) #writing:has(.release-air) #prompt{animation:makeRoom .6s ease-out forwards}
 }
 @keyframes makeRoom{to{opacity:0}}
+
+/* The last light belongs to evening in either edition. */
+.grain,.nightfall::before{background-image:var(--grain)}
+.nightfall{display:grid;place-items:center;min-height:78svh;isolation:isolate;position:relative;padding:88px var(--gap);text-align:center;background:radial-gradient(ellipse at 50% 110%,#a04e3c 0%,transparent 58%),linear-gradient(#0a1430,#1c2f55 55%,#593648);color:#fff6ea}
+.nightfall::before{content:"";position:absolute;inset:0;opacity:.17;z-index:-1}
+.last-light{width:min(220px,55vw);height:auto;stroke-width:1.35;color:#ffc29b}
+.nightfall h2{margin:32px 0 21px;font-size:clamp(46px,6.25vw,90px);line-height:1.04;letter-spacing:-.057em}
+.nightfall p{font-size:clamp(15px,1.35vw,20px)}
+.android-link{margin-top:34px;display:inline-flex;align-items:center;gap:16px;min-height:54px;padding:0 25px;border-radius:50px;background:#fff6ea;color:#0a1430;font-weight:700}
+.android-link svg{width:19px;height:19px}
+.android-link:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.home>.footer{max-width:none;justify-content:center;--paper:#0a1430;background:var(--paper);color:#fff6ea;border:0}
+.home>.footer .cta{display:none}

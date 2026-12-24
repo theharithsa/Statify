@@ -55,3 +55,7 @@ Chromium tests at 320, 390 and 1200 px included emoji, multiple paragraphs, a sc
 ## Scroll depth · #24
 
 Tested four touch swipes at 393 × 850 in Chromium with a 4× CPU slowdown. No horizontal overflow or long tasks were observed. Median requestAnimationFrame interval was 16.7 ms. The 95th percentile was 33.4 ms. Simulated document hiding stopped canvas draws and background animation. The page resumed when shown. This browser proxy does not establish device presentation timing. Check on a midrange physical Android device before approval.
+
+## Evening close · #25
+
+Checked the final screen in Chromium at 390 px. The closing section has one Android link and no number. The masthead sky stopped while the ending was visible. The 393 px throttled scroll test again had no horizontal overflow, no long tasks and a 33.4 ms p95 callback interval. Simulated document hiding stopped all animation. The Android releases link describes the testing status without promising open enrolment. Verify hardware, approval of each preview and the coordinated release before promotion.

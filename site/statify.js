@@ -348,7 +348,7 @@
       }
     }
   });
-  for (const el of document.querySelectorAll('.atmosphere,.demo,#history,.read-more,.home .footer')) {
+  for (const el of document.querySelectorAll('.atmosphere,.demo,#history,.read-more')) {
     inFrame.observe(el);
   }
   function endBlend(el) {
@@ -415,7 +415,7 @@
   const arrivals = new IntersectionObserver(entries => {
     for (const entry of entries) arriveOnce(entry.target, entry.isIntersecting && entry.intersectionRatio >= .04);
   }, {threshold:[0,.04]});
-  for (const node of document.querySelectorAll('.spread,.read-more')) {
+  for (const node of document.querySelectorAll('.spread,.read-more,.closing')) {
     arrivals.observe(node);
     node.addEventListener('focusin', () => arriveOnce(node, false));
   }
