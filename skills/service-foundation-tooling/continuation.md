@@ -38,3 +38,7 @@ Reviewed the 97466f2 site package, the deployment workflow and the 14-callable c
 ## Website release boundary (#32)
 
 The proposed pausePresence endpoint returned 404 before website publication. The site has no dependency on it. The combined change retains all 13 installed-client rewrites and adds only the studio alias and redirect. The earlier presence prerequisites apply when that API is added. Verify the published merge revision across the custom domain and all unsigned route denials using the [Hosting runbook](../../docs/firebase-hosting.md).
+
+## Homepage tour · #34
+
+Starting from `48528d11d918a98b6f628ffcb62d74bedfc73f1c`, the builder includes two local tour assets for the landing shell and a mount-specific Studio link in desktop navigation. The Studio, guides and recovery pages retain their own shells. Both site packages are covered by the tour isolation test in [the public docs suite](../../tests/test_public_docs.py). No change to Hosting rewrites, credentials, deployments or data access. Follow the [local review path](../../docs/preview-checks.md#homepage-tour) before promotion. The owner decides whether to merge the website PR, which would publish through the existing workflow.

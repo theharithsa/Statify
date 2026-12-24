@@ -14,7 +14,7 @@ The repository owner `theharithsa` maintains the public site at statify.today. R
 - Edit `site/index.html`, `site/landing.css` and `site/statify.js` together when changing the preview. Use one thought at 6 am and 6 pm. Use reviewed copy for each edition and archive sample. Pair the voluntary presence control with a preview notice. Do not display a simulated total. Keep and discard writing separately for each window, confirm erasing earlier text and clear drafts on dialog exit. A page exit clears saved examples and writing, including during back/forward navigation. Preserve the static morning sample when JavaScript is unavailable.
 - Use the [Android design source](https://github.com/theharithsa/statify-mobile-android/tree/ebf98bd8b01eb391a3dc686c4bc99d24652b5598) for the black and white C3 butterfly, Plus Jakarta Sans fonts, PDF and walkthrough in `site/media/`. Preserve the [font license](../../site/media/OFL-PlusJakartaSans.txt). Keep new files out of the public media directory until reviewed.
 - Match `site/orbit.js` to Android’s `Orbit.java`. Set CSS dimensions and text color on a decorative canvas. Use art code 1 for morning and 3 for evening in Today, the History ribbon and the image export. The sample array index is not an art code. Respect reduced motion and the document’s `data-motion="off"` setting. Offscreen artwork should stop drawing.
-- Use only sample data. Keep reading choices and feedback in page memory. Limit session storage to theme, motion and one boolean arrival marker. Keep the headline visible in the HTML. Once per tab, trace the existing butterfly for 1.2 s before the four words rise with 130 ms between starts. On interruption, show the finished art and words. The website has no sign-in, geolocation request, model endpoint, analytics SDK, account store or migration. Label the Android version and separate the original video from the current guide. Never ship the private thought library in the website package.
+- Use only sample data. Keep reading choices and feedback in page memory. Limit session storage to theme, motion and one boolean arrival marker. Keep the headline visible in the HTML. Once per tab, start with partially traced wings and reveal the headline in parallel, with 130 ms between words. Preserve the full trace followed by the headline for Studio replay. On interruption, show the finished art and words. The website has no sign-in, geolocation request, model endpoint, analytics SDK, account store or migration. Label the Android version and separate the original video from the current guide. Never ship the private thought library in the website package.
 
 ## Change the guides
 
@@ -39,7 +39,7 @@ Keep the privacy guide reachable directly without sign-in. Preserve `privacy.htm
 
 - Keep native scroll input. Translate the mist by at most 36 px, wings by 13 px and ripples by 5 px. Reveal each spread once at 4% visibility. Complete entrances on focus, pause, hidden tabs and exit. Avoid observing scroll-driven style mutations in the orbit painter.
 
-- Use the static dusk horizon, grain and a single Android releases link at the end. A signed-out sample cannot supply a real public daily total. Omit numbers and simulated lights until there is a separately reviewed public count. Keep the aggregate separate from edition-level participation in the Android app.
+- Use the slowly setting sun, reflected lines, grain and a single Android releases link at the end. A signed-out sample cannot supply a real public daily total. Omit numbers and simulated lights until there is a separately reviewed public count. Keep the aggregate separate from edition-level participation in the Android app.
 
 ## Motion Studio
 
@@ -50,3 +50,10 @@ The studio editor has no Keep action. Clear text on release, exit and restoratio
 ## Website and Android release boundaries
 
 Check the [privacy guide](../../site/guides/privacy.html) and [guide copy](../../docs/public-guides.json) against the beta that people can install. Keep city weather, news providers, Gemini, interest sync, learning and deletion disclosures while 0.4.1 is in use. Label 0.5.0 features as previews. Exercise the homepage and studio without credentials and verify no requests to app services.
+
+
+## Homepage tour
+
+Keep [the tour](../../site/journey.js) and [its responsive layout](../../site/journey.css) separate from Studio controls. The day arc follows the selected edition. The light responds to the pointer and the moving contours pause outside the viewport. Verify both clocks, motion interruption and the completed still. Keep the six reviewed theme examples in control order and independent of the current edition. Test the longest thought at 320 px.
+
+Both writing buttons open the same dialog. The ambient letters come from the fixed words “let it go”. Keep the editor value out of the scenery, exported art and browser storage. Draw the fan with the same renderer as the export dialog. Check rapid changes between the three formats, including closing and immediately reopening the dialog, as described in the [tour checks](../../docs/preview-checks.md#homepage-tour).

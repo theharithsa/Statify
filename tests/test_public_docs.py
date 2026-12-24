@@ -88,6 +88,32 @@ class PublicDocsTests(unittest.TestCase):
                            'Write privately', 'Keep it', 'Let it go', 'tel:14416', 'https://findahelpline.com/', 'Original design preview', 'historical'):
                 self.assertIn(phrase, guide)
 
+    def test_landing_tour_is_isolated_and_export_formats_match(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            for hosting in (False, True):
+                output = Path(scratch) / str(hosting)
+                build(ROOT, output, hosting=hosting, publish_for='theharithsa/statify')
+                home = (output / 'index.html').read_text(encoding='utf-8')
+                studio = 'motion-studio.html' if hosting else 'motion-studio/index.html'
+                for asset in ('journey.css', 'journey.js'):
+                    self.assertIn('./' + asset, home)
+                    self.assertTrue((output / asset).is_file())
+                    for page in (studio, '404.html', 'docs/product.html'):
+                        self.assertNotIn(asset, (output / page).read_text(encoding='utf-8'))
+                for section in ('preview', 'personal', 'journal', 'history', 'sharing', 'about'):
+                    self.assertEqual(home.count(f'id="{section}"'), 1)
+                for height in (1080, 1350, 1920):
+                    self.assertEqual(home.count(f'data-format="{height}"'), 1)
+                    self.assertEqual(home.count(f'data-height="{height}"'), 1)
+                self.assertIn('id="themes"', home)
+                self.assertIn('id="try-writing"', home)
+                self.assertIn('Category preview', home)
+                self.assertEqual(home.count('<textarea'), 1)
+                decoration = (output / 'journey.js').read_text(encoding='utf-8')
+                for term in ('textarea', '#writing', 'fetch(', 'sendBeacon', 'localStorage',
+                             'sessionStorage', '/api/', 'innerHTML', 'geolocation'):
+                    self.assertNotIn(term, decoration)
+
     def test_cloud_history_and_device_saves_have_separate_controls(self):
         with tempfile.TemporaryDirectory() as scratch:
             output = Path(scratch) / 'site'

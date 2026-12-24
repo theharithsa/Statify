@@ -67,3 +67,9 @@ The studio shares the C3 flight and a bounded letter animation with the homepage
 ## Combined website release (#32)
 
 The owner approved the website and studio together. The 0.4.1 beta still supports nearby stories. Preserve its privacy and retention information alongside the 0.5.0 preview. Check that the studio and home editors never send text, the presence example stays local and the guide anchors still work on the deployed revision.
+
+## A day in Statify · #34
+
+Reviewed main at `48528d11d918a98b6f628ffcb62d74bedfc73f1c`. The homepage adds a dawn-to-dusk arc, waves, pointer light, six interactive sample themes, a private writing scene, exported artwork and questions about the app. Only fixed decorative letters enter the background. The website has no new storage, network calls or telemetry. The interactive samples do not change Android settings.
+
+Local Chromium checks at 320, 390, 768 and 1366 px covered all six samples, pause and reduced motion, offscreen canvases, the shared editor and three PNG dimensions. A rapid format change exposed a queued close event that cancelled the new export. The editor now ignores close events while reopened. Repeat the [tour checks](../../docs/preview-checks.md#homepage-tour) on the reviewed build. Physical phone performance and publication need separate verification. The owner requested previews before release.

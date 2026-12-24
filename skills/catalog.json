@@ -145,7 +145,7 @@
         "sh scripts/check.sh"
       ],
       "continuation": "skills/service-foundation-tooling/continuation.md",
-      "lastReviewedRevision": "f8d4a87960d105f7e4ef81d2e551209a8a9dff28"
+      "lastReviewedRevision": "48528d11d918a98b6f628ffcb62d74bedfc73f1c"
     },
     {
       "id": "website",
@@ -155,6 +155,8 @@
       ],
       "entrypoints": [
         "site/index.html",
+        "site/journey.css",
+        "site/journey.js",
         "site/statify.js",
         "site/orbit.js",
         "site/flight.js",
@@ -176,7 +178,7 @@
         "PYTHON=python3.12 sh scripts/check.sh"
       ],
       "continuation": "skills/service-website/continuation.md",
-      "lastReviewedRevision": "f8d4a87960d105f7e4ef81d2e551209a8a9dff28"
+      "lastReviewedRevision": "48528d11d918a98b6f628ffcb62d74bedfc73f1c"
     }
   ]
 }

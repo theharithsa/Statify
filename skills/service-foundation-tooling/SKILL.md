@@ -44,3 +44,7 @@ Check the committed pull request against its base with `python3 scripts/check_fo
 ## Motion Studio packaging
 
 Build [Motion Studio](../../site/motion-studio.html) from the dedicated template and explicit asset list. The Firebase alias `/motion-studio` serves the standalone HTML. Redirect its trailing slash to the alias. Keep the 13 API rewrites exact and reject unknown paths. On Pages, package `motion-studio/index.html` under the repository mount. The legacy redirect must keep only the hash. Verify the deployed alias with the same SHA as the home page using [the Hosting checker](../../scripts/verify_hosting.py). Test both builds and the missing-page failure before approval.
+
+## Landing page assets
+
+Keep `journey.css` and `journey.js` in the [static allowlist](../../scripts/build_public_docs.py). Load them only for the homepage. The primary navigation uses the clean Studio path on Hosting and the directory index on Pages. Check both builds, the guide and recovery shells, all six section IDs and the three matching print sizes in [public site tests](../../tests/test_public_docs.py). Never ship browser recordings or the source study through the site package.
