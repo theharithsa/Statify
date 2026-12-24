@@ -30,7 +30,7 @@ def request(host, path, *, post=False):
 
 def verify_pages(host, revision):
     marker = f'name="source-revision" content="{revision}"'.encode()
-    pages = [('/', 200), *((f'/docs/{slug}.html', 200) for slug in GUIDES),
+    pages = [('/', 200), ('/motion-studio', 200), *((f'/docs/{slug}.html', 200) for slug in GUIDES),
              (f'/api/unknown-{revision}', 404)]
     for path, expected in pages:
         status, body = request(host, path)

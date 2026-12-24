@@ -10,6 +10,8 @@
   const turn = PI * 2;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
+  const studio = document.body.classList.contains('studio');
+  let breathing = true;
   let visible = false, paused = false, evening = false;
   let frame = 0, time = 0, last = null, dusk = 0;
 
@@ -51,13 +53,12 @@
   new IntersectionObserver(entries => {
     inView = entries[entries.length - 1].isIntersecting;
     drift();
-    if (started && (document.hidden || !visible || paused || reduced.matches ||
-        root.dataset.motion === 'off')) complete();
+    if (!inView && started) complete();
   }).observe(field);
 
   const heading = document.querySelector('#promise');
   let firstVisit = true, started = false;
-  try { firstVisit = !sessionStorage.getItem('statify-arrived'); } catch { /* Page lifetime only. */ }
+  try { firstVisit = studio || !sessionStorage.getItem('statify-arrived'); } catch { /* Page lifetime only. */ }
   const entrances = new Set();
   let trace = 1;
   function complete() {
@@ -65,10 +66,10 @@
     for (const animation of entrances) animation.cancel();
     entrances.clear();
   }
-  function arrive(moving) {
+  function arrive(moving, replay = false) {
     started = true;
-    try { sessionStorage.setItem('statify-arrived', '1'); } catch { /* Optional. */ }
-    if (!moving || !firstVisit || !heading?.animate || location.hash || scrollY > 0) return;
+    try { if (!studio) sessionStorage.setItem('statify-arrived', '1'); } catch { /* Optional. */ }
+    if (!moving || !heading?.animate || (!replay && (!firstVisit || location.hash || scrollY > 0))) return;
     const words = heading.textContent.trim().split(' ');
     const fragment = document.createDocumentFragment();
     words.forEach((word, i) => {
@@ -203,9 +204,9 @@
     if (!started) arrive(moving);
     if (!moving) complete();
     const delta = last === null ? 0 : Math.min((now - last) / 1000, .05);
-    if (moving) {
+    if (moving && (breathing || trace < 1)) {
       trace = Math.min(1, trace + delta / 1.2);
-      time += delta;
+      if (breathing) time += delta;
       // Ease from the current pose even if the reader reverses direction.
       dusk += (Number(evening) - dusk) * (1 - Math.exp(-delta * 6));
     } else {
@@ -213,7 +214,7 @@
     }
     last = moving ? now : null;
     draw();
-    if (moving) frame = requestAnimationFrame(paint);
+    if (moving && (breathing || trace < 1)) frame = requestAnimationFrame(paint);
   }
 
   function sync() {
@@ -256,6 +257,13 @@
 
   window.statifyFlight = {
     setEvening(value) { if (started) complete(); evening = Boolean(value); sync(); },
-    setPaused(value) { paused = Boolean(value); sync(); }
+    setPaused(value) { paused = Boolean(value); sync(); },
+    setBreathing(value) { breathing = Boolean(value); sync(); },
+    replay() {
+      if (!visible || paused || reduced.matches || root.dataset.motion === 'off' || document.hidden) return;
+      complete();
+      arrive(true, true);
+      sync();
+    }
   };
 })();

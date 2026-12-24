@@ -145,7 +145,7 @@
         "sh scripts/check.sh"
       ],
       "continuation": "skills/service-foundation-tooling/continuation.md",
-      "lastReviewedRevision": "fa0d0fbab268dc83ea2f73cf53afc393762ebd16"
+      "lastReviewedRevision": "97466f27485d1b0ddf4f0e78f9ae4492978e2ee9"
     },
     {
       "id": "website",
@@ -157,7 +157,11 @@
         "site/index.html",
         "site/statify.js",
         "site/orbit.js",
-        "site/flight.js"
+        "site/flight.js",
+        "site/letter-release.js",
+        "site/motion-studio.html",
+        "site/motion-studio.js",
+        "site/motion-studio.css"
       ],
       "owner": "theharithsa",
       "status": "active",
@@ -172,7 +176,7 @@
         "PYTHON=python3.12 sh scripts/check.sh"
       ],
       "continuation": "skills/service-website/continuation.md",
-      "lastReviewedRevision": "fa0d0fbab268dc83ea2f73cf53afc393762ebd16"
+      "lastReviewedRevision": "97466f27485d1b0ddf4f0e78f9ae4492978e2ee9"
     }
   ]
 }

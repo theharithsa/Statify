@@ -59,3 +59,7 @@ Tested four touch swipes at 393 × 850 in Chromium with a 4× CPU slowdown. No h
 ## Evening close · #25
 
 Checked the final screen in Chromium at 390 px. The closing section has one Android link and no number. The masthead sky stopped while the ending was visible. The 393 px throttled scroll test again had no horizontal overflow, no long tasks and a 33.4 ms p95 callback interval. Simulated document hiding stopped all animation. The Android releases link describes the testing status without promising open enrolment. Verify hardware, approval of each preview and the coordinated release before promotion.
+
+## Studio and letter release · #32
+
+The studio shares the C3 flight and a bounded letter animation with the homepage editor. Only the studio exposes controls for individual effects. Checked 390 and 1280 px in the local Hosting emulator with keyboard switching, replay, pause, private release and reload. The first pass showed the letter particles crossing the label. The label now fades during release. Recheck the candidate, reduced motion and real Android performance. The studio has no analytics, storage or API integration.

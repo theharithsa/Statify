@@ -40,3 +40,9 @@ Keep the privacy guide reachable directly without sign-in. Preserve `privacy.htm
 - Keep native scroll input. Translate the mist by at most 36 px, wings by 13 px and ripples by 5 px. Reveal each spread once at 4% visibility. Complete entrances on focus, pause, hidden tabs and exit. Avoid observing scroll-driven style mutations in the orbit painter.
 
 - Use the static dusk horizon, grain and a single Android releases link at the end. A signed-out sample cannot supply a real public daily total. Omit numbers and simulated lights until there is a separately reviewed public count. Keep the aggregate separate from edition-level participation in the Android app.
+
+## Motion Studio
+
+[The studio](../../site/motion-studio.html) is a separate page reached from Inside Statify. Keep study controls off the home page. Use the shared [flight](../../site/flight.js) and [letter release](../../site/letter-release.js), local fonts and one texture. Do not publish authoring instructions, external font requests, generated example writing or the study file. Keep the clock local, replay deliberate and state ephemeral. A visit to the studio never consumes the homepage entrance.
+
+The studio editor has no Keep action. Clear text on release, exit and restoration. Cancel transient glyphs on motion changes, hide and scroll away. Test the [browser paths](../../docs/preview-checks.md#motion-studio) with synthetic text, then check the homepage confirmation flow after a change to either shared script.

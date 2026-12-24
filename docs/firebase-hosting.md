@@ -29,6 +29,12 @@ The deployment uses [Google Workload Identity Federation](https://github.com/goo
 
 Restrict the provider to this owner and repository using numeric IDs, the workflow on `refs/heads/main`, and push or manual events. Grant that principal Workload Identity User on the deployment account. Give the account Firebase Hosting Admin in the target project. The only additional permission required for these Cloud Run rewrites is `run.services.get`, granted on each of the 14 public services using the custom role `statifyHostingRouteReader`. Reconcile the service-level bindings whenever the route list changes. Exclude both scheduled workers and the task handler. The publisher does not need permission to deploy functions or read user records. Keep credentials out of Git and the build. For an access incident, disable the provider or remove its impersonation grant. Inspect IAM and release history before reenabling deployment.
 
+## Motion Studio
+
+The [standalone page](../site/motion-studio.html) uses a static rewrite at `/motion-studio`. The slash form redirects to it. Check `/motion-studio.html` when using the simple HTTP server above. Use the Firebase Hosting emulator to check the actual alias, cache headers and the return to the homepage. The Pages build serves `/statify/motion-studio/index.html` with relative links. Neither studio path is a Cloud Run service.
+
+After an approved release, verify that `https://statify.today/motion-studio` serves the exact revision alongside the home page and guides. Test the [browser paths](preview-checks.md#motion-studio) without real writing. Keep the original design study and review notes outside the site.
+
 ## New presence route
 
 Before publishing this revision, deploy the approved backend change, verify both expiry policies, then verify the publisher’s service-level lookup on `pausepresence`. Confirm an unsigned POST to `/api/pausePresence` is rejected before distributing Android 0.5.0. Keep earlier routes for installed clients. Never use a live join to test Hosting.
@@ -41,7 +47,7 @@ Check the [workflow run](https://github.com/theharithsa/statify/actions/workflow
 python3.12 scripts/verify_hosting.py --host statify.today --revision "$(git rev-parse HEAD)" --all-routes
 ```
 
-The [verification script](../scripts/verify_hosting.py) requires a valid TLS certificate, matching source revisions on the home, guide, privacy and recovery pages, and an HTTP 401 with the callable error code for unsigned POSTs. It sends no credentials or user IDs. These probes can incur invocation costs. Check signed-in Android behaviour separately before releasing a client which depends on the domain.
+The [verification script](../scripts/verify_hosting.py) requires a valid TLS certificate, matching source revisions on the home, Motion Studio, guide, privacy and recovery pages, and an HTTP 401 with the callable error code for unsigned POSTs. It sends no credentials or user IDs. These probes can incur invocation costs. Check signed-in Android behaviour separately before releasing a client which depends on the domain.
 
 ## Routing and recovery
 

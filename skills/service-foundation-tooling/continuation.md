@@ -30,3 +30,7 @@ The Hosting configuration adds pausePresence beside pauseHistory and retains leg
 ## Ownership check for #17
 
 Applied App Launchpad candidate f074435 to the service check and Git fixtures. Local Python 3.12 checks passed with encoding warnings treated as errors. Verified the website main rule requires foundation. Read back CI on the current PR before merging. Existing app builds and deployment targets are unchanged.
+
+## Standalone studio · #32
+
+Reviewed the 97466f2 site package, the deployment workflow and the 14-callable contract. Added a static alias, a Pages subdirectory and source revision verification. The isolated demo Hosting emulator served the clean URL and redirected the trailing slash. All eight targeted Hosting tests passed, including a simulated missing studio. The full local suite passed 79 tests. Ruff and Node syntax checks passed. No Firebase resource was changed. Require the approved predecessor and its backend prerequisites before promotion.

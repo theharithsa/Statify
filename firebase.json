@@ -4,6 +4,7 @@
     "public": "dist/public-docs",
     "ignore": ["**/.*", "**/node_modules/**", "firebase.json", "**/gha-creds-*.json"],
     "redirects": [
+      { "source": "/motion-studio/", "destination": "/motion-studio", "type": 302 },
       { "source": "/docs", "destination": "/docs/product.html", "type": 302 },
       { "source": "/docs/", "destination": "/docs/product.html", "type": 302 }
     ],
@@ -22,6 +23,10 @@
         "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
       },
       {
+        "source": "/motion-studio",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      },
+      {
         "source": "**/*.@(html|css|js)",
         "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
       },
@@ -35,6 +40,7 @@
       }
     ],
     "rewrites": [
+      { "source": "/motion-studio", "destination": "/motion-studio.html" },
       { "source": "/api/searchCities", "run": { "serviceId": "searchcities", "region": "us-central1" } },
       { "source": "/api/reportEdition", "run": { "serviceId": "reportedition", "region": "us-central1" } },
       { "source": "/api/pausePresence", "run": { "serviceId": "pausepresence", "region": "us-central1" } },

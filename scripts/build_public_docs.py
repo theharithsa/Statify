@@ -67,6 +67,9 @@ def validate_links(output, mount, workspace_path=None):
                 target = (file.parent / path).resolve() if path else file
             if not target.is_relative_to(output):
                 raise ValueError(f'{file.relative_to(output)}: use a relative site link for {link}')
+            # Hosting serves this exact extensionless alias via a static rewrite.
+            if mount == '/' and target == output / 'motion-studio':
+                target = output / 'motion-studio.html'
             if target.is_dir():
                 target /= 'index.html'
             if not target.is_file():
@@ -119,7 +122,8 @@ def shell(config, title, content, prefix, hosting, revision, error=False, slug=N
         robot += f'<link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}">'
     if not hosting and not error and os.getenv('STATIFY_FORWARD_PAGES') == 'true':
         robot += '<meta name="statify-forward" content="enabled">'
-    animation = f'<script src="{prefix}flight.js" defer></script>' if home else ''
+    animation = (f'<script src="{prefix}flight.js" defer></script>'
+                 f'<script src="{prefix}letter-release.js" defer></script>') if home else ''
     nav = f'<a class="nav-privacy" href="{docs}privacy.html">Privacy</a>' if home else ''
     page = 'home' if home else 'document'
     return f"""<!doctype html>
@@ -187,7 +191,8 @@ def build(root, output, hosting=False, publish_for=None):
     output = output.resolve()
     with tempfile.TemporaryDirectory(prefix='app-launchpad-docs-') as scratch:
         staged = Path(scratch).resolve()
-        for asset in ('landing.css', 'guides.css', 'statify.js', 'orbit.js', 'flight.js'):
+        for asset in ('landing.css', 'guides.css', 'statify.js', 'orbit.js', 'flight.js',
+                      'letter-release.js', 'motion-studio.js', 'motion-studio.css'):
             source = root / 'site' / asset
             if not source.is_file() or source.is_symlink():
                 raise ValueError(f'Expected a regular site file at {asset}')
@@ -204,7 +209,17 @@ def build(root, output, hosting=False, publish_for=None):
             target.parent.mkdir(exist_ok=True, parents=True)
             target.write_text(page, encoding='utf-8', newline='\n')
 
+        studio_file = root / 'site/motion-studio.html'
+        if not studio_file.is_file() or studio_file.is_symlink():
+            raise ValueError('Expected a regular Motion Studio page.')
+        studio = studio_file.read_text(encoding='utf-8')
+        stamp = f'<meta name="source-revision" content="{revision}">' if revision else ''
+        if not hosting and os.getenv('STATIFY_FORWARD_PAGES') == 'true':
+            stamp += '<meta name="statify-forward" content="enabled">'
+        studio = studio.replace('<!-- revision -->', stamp).replace('{{root}}', './' if hosting else '../')
+        write('motion-studio.html' if hosting else 'motion-studio/index.html', studio)
         home = (root / 'site/index.html').read_text(encoding='utf-8')
+        home = home.replace('{{studio}}', './motion-studio' if hosting else './motion-studio/index.html')
         home = home.replace('<!-- primary-action -->', primary_action(site, hosting))
         write('index.html', shell(config, 'A thought each morning and evening', home, './', hosting, revision))
         for code, (title, explanation) in ERRORS.items():
