@@ -23,3 +23,14 @@ Select **Try letting go** and type two lines of test text, including an emoji. C
 For a release check, verify both the exact Hosting alias and the Pages subdirectory with their own local asset paths. Visit Privacy and return to Statify. Verify the homepage still confirms release of a previously kept entry. Check phone widths and the static page without scripts. Test the actual hardware separately.
 
 The local Hosting run for #32 passed at 320, 390 and 1280 px. The two wider layouts exercised the appearance controls and both skies. The narrow layout used reduced motion. A no-script run showed a still butterfly with the editor hidden. The test used only local reads and found no sample writing in browser storage after release. The original label interfered with the moving letters during inspection and now fades away.
+
+## Homepage tour
+
+For [issue 34](https://github.com/theharithsa/statify/issues/34), use fixture text and a fresh tab for each clock boundary.
+
+1. Check 06:00 and 18:00 with the browser clock. The first edition and sky follow the clock. Select the opposite time on the arc, then reverse it quickly. The marker, artwork and edition should agree. The separate theme control changes appearance only. The heading must remain visible after keyboard focus, pause and reduced motion.
+2. Move a mouse over the sky and leave it. Verify the light fades, the outline still moves and touch scrolling stays native. Pause the animation, then check the hero, lower waves and category contours. Check offscreen canvases with two bitmap samples 200 ms apart.
+3. Try all six themes at 320, 390, 768 and 1366 px. Each choice has a distinct sample and exactly one pressed button. Confirm the text fits inside the new outline and the two daily examples stay unchanged.
+4. From the writing scene, type a synthetic phrase and keep it. Check focus returns to the invoking button. Confirm the same draft opens from Today, the background letters are unchanged and the draft never appears in storage, requests or exported images. Test both cancellation and confirmed removal.
+5. Open Portrait, Story and Square in rapid succession, using Escape and Enter. Check the PNGs decode to 1080 × 1350, 1080 × 1920 and 1080 × 1080 respectively. A delayed close event from the previous dialog must not invalidate the next format. Repeat after switching editions.
+6. Open each question from the keyboard. Follow the guide and Studio paths from both builds. Disable scripts and verify that the first thought, explanations, questions and links remain usable. Recheck the standalone Studio after changing the shared butterfly.

@@ -124,7 +124,14 @@ def shell(config, title, content, prefix, hosting, revision, error=False, slug=N
         robot += '<meta name="statify-forward" content="enabled">'
     animation = (f'<script src="{prefix}flight.js" defer></script>'
                  f'<script src="{prefix}letter-release.js" defer></script>') if home else ''
-    nav = f'<a class="nav-privacy" href="{docs}privacy.html">Privacy</a>' if home else ''
+    tour = ''
+    if home:
+        studio = './motion-studio' if hosting else './motion-studio/index.html'
+        tour = ('<nav class="tour" aria-label="Explore">'
+                '<a href="#preview">The app</a><a href="#personal">Personalisation</a>'
+                f'<a href="{studio}">Motion Studio <span aria-hidden="true">↗</span></a></nav>')
+        animation = ('<link rel="stylesheet" href="./journey.css">' + animation
+                     + '<script src="./journey.js" defer></script>')
     page = 'home' if home else 'document'
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -136,8 +143,8 @@ def shell(config, title, content, prefix, hosting, revision, error=False, slug=N
 {animation}<script src="{prefix}statify.js" defer></script>
 <script src="{prefix}orbit.js" defer></script></head>
 <body class="{page}"><a class="skip-link" href="#main">Skip to content</a>
-<header class="wrap header"><a class="brand" href="{prefix}index.html">{logo}{name}</a>
-<nav aria-label="Main"><a class="docs" href="{docs}product.html">App guide</a>{nav}
+<header class="wrap header"><a class="brand" href="{prefix}index.html">{logo}{name}</a>{tour}
+<nav aria-label="Main"><a class="docs" href="{docs}product.html">App guide</a>
 <button id="motion" hidden title="Pause motion" aria-label="Pause motion">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="m7 4 12 8-12 8Z"/></svg></button>
 <button id="theme" hidden title="Dark mode" aria-label="Dark mode">
@@ -192,7 +199,7 @@ def build(root, output, hosting=False, publish_for=None):
     with tempfile.TemporaryDirectory(prefix='app-launchpad-docs-') as scratch:
         staged = Path(scratch).resolve()
         for asset in ('landing.css', 'guides.css', 'statify.js', 'orbit.js', 'flight.js',
-                      'letter-release.js', 'motion-studio.js', 'motion-studio.css'):
+                      'journey.css', 'journey.js', 'letter-release.js', 'motion-studio.js', 'motion-studio.css'):
             source = root / 'site' / asset
             if not source.is_file() or source.is_symlink():
                 raise ValueError(f'Expected a regular site file at {asset}')

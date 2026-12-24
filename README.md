@@ -1,6 +1,6 @@
 # Statify
 
-Statify offers a thought each morning and evening. You can write privately and choose whether to join a shared pause. Explore the [interactive preview](https://statify.today/) or [start with the app guide](https://statify.today/docs/product.html). This repository owns the public website and documentation. The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own releases.
+Statify offers a thought each morning and evening. The Android beta includes private notes and saved thoughts. The website also previews a shared pause. Explore the [interactive preview](https://statify.today/) or [start with the app guide](https://statify.today/docs/product.html). This repository owns the public website and documentation. The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own releases.
 
 ## Android internal beta
 
@@ -13,6 +13,8 @@ The guides preview Android 0.5.0 (10) and the accompanying service update. Check
 | [Learning and data](https://statify.today/docs/learning.html) | Understand optional personalisation and delete learned preferences |
 | [Settings](https://statify.today/docs/settings.html) | Change notifications, the on-device archive, cloud history and prior preferences independently |
 | [Privacy](https://statify.today/docs/privacy.html) | See retention periods, [erase cloud history](https://statify.today/docs/privacy.html#cloud-history) or [delete an account](https://statify.today/docs/privacy.html#delete-account) |
+
+The homepage lets you switch editions, try six thought categories, write privately and preview Story, Portrait and Square exports. The [Motion Studio](https://statify.today/motion-studio) has separate controls for the light, wings, sky and grain.
 
 The preview uses reviewed sample thoughts. Writing and reactions last only until you leave or reload the page. Theme and motion preferences last for the browser tab’s session. You can try it without an account, location access or an API key. Publishing these pages creates no Firebase resources and collects no training examples.
 

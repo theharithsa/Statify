@@ -136,7 +136,8 @@
     get('#release').disabled = words.readOnly || !words.value.trim();
   }
   words.oninput = ready;
-  get('#write').onclick = () => {
+  get('#try-writing').hidden = false;
+  get('#try-writing').onclick = get('#write').onclick = () => {
     clearEditor();
     words.value = kept.get(current) || '';
     get('#prompt').textContent = samples[current].thought;
@@ -287,7 +288,7 @@
       }
     }
   });
-  for (const el of document.querySelectorAll('.atmosphere,.demo,#history,.read-more')) {
+  for (const el of document.querySelectorAll('.atmosphere,.demo,#personal,#history,#sharing,.read-more')) {
     inFrame.observe(el);
   }
   function endBlend(el) {
@@ -341,7 +342,7 @@
     }
     if (seen.has(node)) return;
     seen.add(node);
-    if (!canMove() || document.hidden || !node.animate || location.hash || node.matches(':focus-within')) return;
+    if (!canMove() || document.hidden || !node.animate || node.closest(':target') || node.matches(':focus-within')) return;
     const rise = node.animate([
       {transform:'translateY(18px)', opacity:.62}, {transform:'translateY(0)', opacity:1}
     ], {duration:850, easing:'cubic-bezier(.16,1,.3,1)'});
@@ -354,7 +355,7 @@
   const arrivals = new IntersectionObserver(entries => {
     for (const entry of entries) arriveOnce(entry.target, entry.isIntersecting && entry.intersectionRatio >= .04);
   }, {threshold:[0,.04]});
-  for (const node of document.querySelectorAll('.spread,.read-more,.closing')) {
+  for (const node of document.querySelectorAll('.spread,.journal-copy,.read-more,.closing')) {
     arrivals.observe(node);
     node.addEventListener('focusin', () => arriveOnce(node, false));
   }
@@ -384,7 +385,10 @@
     get('.next').textContent = 'Next edition at ' + periods[(index + 1) % periods.length].time;
     buttons.forEach((button, n) => button.setAttribute('aria-pressed', n === index));
     updateVotes();
-    if (index !== previous) reveal(today, index - previous, event);
+    if (event && index !== previous) {
+      reveal(today, index - previous, event);
+      updateSharing();
+    }
   }
 
   function showHistory(index, event) {
@@ -455,44 +459,56 @@
     return [...lines, line];
   }
 
+  // The website prints and exported PNGs share a layout. Only the scale changes.
+  async function imageAssets(inverted) {
+    const logo = new Image();
+    logo.src = inverted ? 'media/Statify-white.svg' : 'media/Statify-black.svg';
+    await Promise.all([document.fonts.load('700 84px Jakarta'), logo.decode()]);
+    return logo;
+  }
+  function drawPrint(target, thought, slot, inverted, logo) {
+    const ctx = target.getContext('2d');
+    const ratio = target.width / 1080;
+    const height = target.height / ratio;
+    const ink = inverted ? '#fff' : '#000';
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.fillStyle = inverted ? '#000' : '#fff';
+    ctx.fillRect(0, 0, 1080, height);
+    const image = document.createElement('canvas');
+    image.height = Math.round(height * .262);
+    image.width = Math.round(image.height * 1.35);
+    window.drawStatifyOrbit(image, slot, ink);
+    ctx.drawImage(image, 540 - image.width / 2, height * .294 - image.height / 2);
+    ctx.fillStyle = ink;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    let size = height === 1080 ? 75 : 84;
+    let lines;
+    do {
+      ctx.font = '700 ' + size + 'px Jakarta';
+      ctx.letterSpacing = (-.04 * size) + 'px';
+      lines = wrapText(ctx, thought);
+      if (lines.length * size * 1.26 <= height * .33) break;
+      size -= 3;
+    } while (size > 15);
+    lines.forEach((line, n) => ctx.fillText(line, 540, height * .61 + (n - (lines.length - 1) / 2) * size * 1.26));
+    ctx.font = '700 48px Jakarta';
+    ctx.letterSpacing = '-1.92px';
+    const start = (1080 - ctx.measureText('Statify').width - 62) / 2;
+    ctx.drawImage(logo, start, height * .851 - 24, 48, 48);
+    ctx.textAlign = 'left';
+    ctx.fillText('Statify', start + 62, height * .851);
+  }
+
   async function renderImage() {
     resetDownload();
     const version = generation;
     const height = card.height;
-    const ink = inverted ? '#fff' : '#000';
-    const logo = new Image();
-    logo.src = inverted ? 'media/Statify-white.svg' : 'media/Statify-black.svg';
     get('#editor p').textContent = 'Preparing image…';
     try {
-      await Promise.all([document.fonts.load('700 84px Jakarta'), logo.decode()]);
+      const logo = await imageAssets(inverted);
       if (version !== generation) return;
-      const ctx = card.getContext('2d');
-      ctx.fillStyle = inverted ? '#000' : '#fff';
-      ctx.fillRect(0, 0, 1080, height);
-      const image = document.createElement('canvas');
-      image.height = Math.round(height * .262);
-      image.width = Math.round(image.height * 1.35);
-      window.drawStatifyOrbit(image, slot, ink);
-      ctx.drawImage(image, 540 - image.width / 2, height * .294 - image.height / 2);
-      ctx.fillStyle = ink;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      let size = height === 1080 ? 75 : 84;
-      let lines;
-      do {
-        ctx.font = '700 ' + size + 'px Jakarta';
-        ctx.letterSpacing = (-.04 * size) + 'px';
-        lines = wrapText(ctx, thought);
-        if (lines.length * size * 1.26 <= height * .33) break;
-        size -= 3;
-      } while (size > 15);
-      lines.forEach((line, n) => ctx.fillText(line, 540, height * .61 + (n - (lines.length - 1) / 2) * size * 1.26));
-      ctx.font = '700 48px Jakarta';
-      ctx.letterSpacing = '-1.92px';
-      const start = (1080 - ctx.measureText('Statify').width - 62) / 2;
-      ctx.drawImage(logo, start, height * .851 - 24, 48, 48);
-      ctx.textAlign = 'left';
-      ctx.fillText('Statify', start + 62, height * .851);
+      drawPrint(card, thought, slot, inverted, logo);
       const blob = await new Promise(resolve => card.toBlob(resolve, 'image/png'));
       if (version !== generation) return;
       saveLink.href = URL.createObjectURL(blob);
@@ -508,17 +524,55 @@
     card.height = Number(button.dataset.height);
     renderImage();
   }
-  for (const section of [today, history]) {
-    section.querySelector('.share').onclick = () => {
-      slot = periods[section === today ? current : archive[past].period].orbit;
-      thought = section.querySelector('.thought').textContent;
-      card.setAttribute('aria-label', thought + ' — Statify');
-      inverted = section === today ? current === 1 : isDark();
-      editor.showModal();
-      setFormat(formats[0]);
-    };
+  function openShare(section, format, negative) {
+    slot = periods[section === today ? current : archive[past].period].orbit;
+    thought = section.querySelector('.thought').textContent;
+    card.setAttribute('aria-label', thought + ' — Statify');
+    inverted = negative;
+    editor.showModal();
+    setFormat(format);
   }
-  editor.onclose = resetDownload;
+  for (const section of [today, history]) {
+    section.querySelector('.share').onclick = () =>
+      openShare(section, formats[0], section === today ? current === 1 : isDark());
+  }
+
+  const fan = get('#sharing .print-fan');
+  const prints = [...fan.querySelectorAll('[data-format]')];
+  const isNegative = button => button.dataset.format === '1920' ? current === 1 : current === 0;
+  let logos, printed;
+  function updateSharing() {
+    if (!logos || printed === current) return;
+    for (const button of prints) {
+      const negative = isNegative(button);
+      drawPrint(button.querySelector('canvas'), samples[current].thought, periods[current].orbit,
+        negative, logos[Number(negative)]);
+    }
+    printed = current;
+  }
+  function initializeSharing() {
+    fan.hidden = false;
+    for (const button of prints) {
+      const format = formats.find(item => item.dataset.height === button.dataset.format);
+      button.onclick = () => openShare(today, format, isNegative(button));
+    }
+    // Load the two marks and paint only when the reader approaches the prints.
+    const nearby = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      nearby.disconnect();
+      Promise.all([imageAssets(false), imageAssets(true)]).then(images => {
+        logos = images;
+        updateSharing();
+      }).catch(() => {
+        for (const button of prints) button.querySelector('canvas').hidden = true;
+        fan.style.paddingTop = '0';
+      });
+    }, {rootMargin:'520px 0px'});
+    nearby.observe(fan);
+  }
+  initializeSharing();
+  // Close events are queued. A fast switch can already have opened another format.
+  editor.onclose = () => { if (!editor.open) resetDownload(); };
   formats.forEach(button => { button.onclick = () => setFormat(button); });
   get('#invert').onclick = () => {
     inverted = !inverted;
