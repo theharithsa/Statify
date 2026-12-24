@@ -35,3 +35,7 @@ Before rollout verify the PR, workflow, published home and nested privacy page s
 Starting from fa0d0fb, the 0.5.0 guide and preview use reviewed examples, device-only writing in the app and temporary samples on the page. The website has no account, presence submission, private writing storage or client analytics. The privacy guide distinguishes the anonymous total from the temporary account marker. Earlier clients retain their deletion instructions.
 
 Local Chromium at 320, 390, 768 and 1366 pixels passed both edition switches, keyboard reversal, theme and motion, two paragraphs, edit and cancel, confirmed discard, history, all export sizes, navigation cleanup, and all nine guide pages. The no-script route reached support. No API requests occurred. Checked the published India service and the country directory without calling. See [the walkthrough](../../docs/preview-checks.md). Repeat after approved deployment.
+
+## Dawn and dusk · #20
+
+Built the root-mounted preview and inspected 320, 390 and 1280 px Chromium renders in the two themes. The masthead shares the sky above the existing C3 flight. Motion Studio controls are excluded. Confirm mobile performance on hardware before publishing with #19.

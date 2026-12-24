@@ -30,3 +30,7 @@ For each app rollout, compare the product steps, history switches, private writi
 4. Verify the deployed revision in the `source-revision` metadata on the [homepage](https://statify.today/) and [a nested guide](https://statify.today/docs/technical.html). Repeat the affected browser checks. If a published change breaks the site, revert it through review, rebuild and recheck the deployed revision. Use the workflow run and browser observations for evidence.
 
 Keep the privacy guide reachable directly without sign-in. Preserve `privacy.html#delete-account` for full removal and both `#support` and Android’s `#contact` for support. Keep `learning.html#control` available for people who want to erase learned preferences and keep their account. Check the Android settings path, retry button, retained data and cleanup timing against the current app and service. Verify both visible addresses and email links against the authorized Play contact. Keep separate subjects for the two deletion requests. Check these pages without an app or website login. Separate fictional website behaviour from the Google-authenticated Android client. Check active collection, retention, sharing, prior learning removal, GeoNames credit and support links against the deployed version at each rollout.
+
+## Landing page motion
+
+- Keep the two 19 and 23 second drifting layers under one stationary 180 px grain tile at 17% opacity. The masthead shares the sky. Use the original C3 paths, a 2× pixel ratio ceiling and the slower resting phase. Check the finished still on interruption.

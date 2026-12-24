@@ -13,12 +13,36 @@
   let visible = false, paused = false, evening = false;
   let frame = 0, time = 0, last = null, dusk = 0;
 
+  // Generate one reusable paper texture. Its pixels never animate.
+  const field = document.querySelector('.atmosphere');
+  const tile = document.createElement('canvas');
+  tile.width = tile.height = 180;
+  const pen = tile.getContext('2d');
+  const noise = pen.createImageData(180, 180);
+  for (let i = 0; i < noise.data.length; i += 4) {
+    const grey = Math.random() < .5 ? 0 : 255;
+    noise.data.fill(grey, i, i + 3);
+    noise.data[i + 3] = Math.random() * 150;
+  }
+  pen.putImageData(noise, 0, 0);
+  field.querySelector('.grain').style.backgroundImage = 'url(' + tile.toDataURL() + ')';
+
+  let inView = false;
+  function drift() {
+    field.classList.toggle('moving', inView && !document.hidden && !paused &&
+      !reduced.matches && root.dataset.motion !== 'off');
+  }
+  new IntersectionObserver(entries => {
+    inView = entries[entries.length - 1].isIntersecting;
+    drift();
+  }).observe(field);
+
   // A single edge is a family of cubic curves. The trailing edge flexes
   // after the leading edge, with the largest change at the far tip.
   function wings(side) {
     ctx.save();
     ctx.scale(side, 1);
-    const phase = time * 1.28 + side * .16;
+    const phase = time * .95 + side * .16;
     const lift = sin(phase);
     const beat = lift + .28 * sin(2 * phase - .55);
     const flex = sin(phase - .95) * 8;
@@ -80,7 +104,7 @@
 
   // Offset expanding rings. Each goes transparent before restarting.
   function water() {
-    const pulse = (time * .24) % 1;
+    const pulse = (time * .17) % 1;
     for (let i = 0; i < 3; ++i) {
       const p = (pulse + i/3 + .1) % 1;
       ctx.globalAlpha = .53 * sin(PI * p);
@@ -98,7 +122,7 @@
     ctx.lineJoin = 'round';
     ctx.lineWidth = 1.23;
     ctx.save();
-    ctx.translate(310 + 5*sin(time*.62), 181 - 6*sin(time*1.28-.7) + 4*dusk);
+    ctx.translate(310 + 5*sin(time*.62), 181 - 6*sin(time*.95-.7) + 4*dusk);
     ctx.rotate(-.02 + .022*sin(time*.66));
     wings(-1);
     wings(1);
@@ -127,6 +151,7 @@
   }
 
   function sync() {
+    drift();
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
     last = null;
@@ -138,7 +163,7 @@
     sync();
   }).observe(canvas);
   new ResizeObserver(([entry]) => {
-    const ratio = Math.min(devicePixelRatio, 3);
+    const ratio = Math.min(devicePixelRatio, 2);
     const width = Math.round(entry.contentRect.width * ratio);
     const height = Math.round(entry.contentRect.height * ratio);
     if (!width || !height) return;

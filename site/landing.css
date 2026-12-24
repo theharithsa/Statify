@@ -268,3 +268,35 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
   .pause-options button{font-size:14px;padding-inline:12px}
   #writing{padding-inline:18px}
 }
+
+/* The sky spans the masthead and the first screen. Ink sits above the grain. */
+.home{--mast:clamp(76px,10svh,102px);--night:0;--sky-ink:#1b1830;--sky-paper:#fff6ea;--peach:.75;--honey:.75}
+:root[data-theme=dark] .home{--night:1;--sky-ink:#fff6ea;--sky-paper:#0a1430;--peach:.34;--honey:.12}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme]) .home{--night:1;--sky-ink:#fff6ea;--sky-paper:#0a1430;--peach:.34;--honey:.12}
+}
+.home .header,.welcome{--ink:var(--sky-ink);--soft:var(--ink);--paper:var(--sky-paper);--muted:currentColor;color:var(--ink);position:relative}
+.home .header{height:var(--mast);z-index:1}
+.home .skip-link{z-index:2}
+.welcome{isolation:isolate;min-height:max(540px,calc(100svh - var(--mast)))}
+.atmosphere{position:absolute;inset:calc(-1 * var(--mast)) 0 0;overflow:hidden;pointer-events:none;z-index:-1;background:linear-gradient(#cfe4f2,#fbe3cf 55%,#ffc29b)}
+.atmosphere>*{position:absolute;inset:0}
+.twilight{background:linear-gradient(#0a1430,#1c2f55 55%,#a04e3c);opacity:var(--night)}
+.mist{overflow:hidden}
+.mist i{display:block;position:absolute;width:82vmax;aspect-ratio:1;top:-10vmax;left:-30vmax;background:radial-gradient(closest-side,#ff9f7a,transparent);opacity:var(--peach);animation:west 19s ease-in-out infinite alternate paused}
+.mist i+i{inset:-26vmax -34vmax auto auto;background:radial-gradient(closest-side,#fff3c9,transparent);opacity:var(--honey);animation-name:east;animation-duration:23s}
+.moving .mist i{animation-play-state:running}
+@keyframes west{to{transform:translate(39%,14%) scale(1.12)}}
+@keyframes east{to{transform:translate(-38%,27%) scale(.89)}}
+.grain{opacity:.17}
+.home #motion::before{background:currentColor;opacity:.25}
+.clock::before{opacity:.48}
+.home :is(.header,.welcome) :is(a,button):hover{opacity:1}
+.welcome p{line-height:1.52}
+#flight{width:min(68%,60svh,585px)}
+@media(max-width:590px){
+  .home{--mast:76px}
+  #flight{width:100%}
+}
+@media(max-height:760px) and (min-width:800px){#flight{width:clamp(295px,54svh,420px)}}
+@media(scripting:none){.welcome{min-height:calc(100svh - var(--mast))}}
