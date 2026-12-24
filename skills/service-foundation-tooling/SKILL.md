@@ -32,3 +32,7 @@ Use UTF-8 and LF output. Keep POSIX and Windows path validation aligned. If serv
 - The [Pages workflow](../../.github/workflows/product-pages.yml) uses Python 3.12 and `python3 scripts/build_public_docs.py --output dist/public-docs --publish-for "$GITHUB_REPOSITORY"`. Keep the repository identity `theharithsa/statify` and mount `/statify/` aligned in [public site metadata](../../docs/public-guides.json). Check the Pages artifact for unintended files.
 - Packaging reads source with the built-in token. Default-branch deployment needs Pages enabled and grants `pages: write` and `id-token: write` to the deployment job. Inspect the Actions run and the deployed source revision separately. After a bad deployment, revert the change through review, republish and verify the restored behavior.
 - These scripts have no application database or runtime monitoring integration. Use check logs and publication records under the [evidence policy](../../.agents/skills/app-launchpad/references/evidence.md). Keep synthetic examples and public-safe evidence only.
+
+## Confirm a Hosting release
+
+A successful upload can still fail during finalisation. Compare the Cloud Run service named in the error with the explicit route list. Grant only the documented service lookup on that destination. Run the [verification script](../../scripts/verify_hosting.py) against the certificate-validated origin. Check every guide’s revision and the unknown-route response. Exercise all 13 unsigned denials during a domain migration. The ordinary workflow probes one endpoint.

@@ -145,7 +145,7 @@
         "sh scripts/check.sh"
       ],
       "continuation": "skills/service-foundation-tooling/continuation.md",
-      "lastReviewedRevision": "074e1d6b39bbfbd002a1d07087efce7a148e5c05"
+      "lastReviewedRevision": "65dd7c1ffbdd2b4a16868ee9c07191348084129f"
     },
     {
       "id": "website",
@@ -172,7 +172,7 @@
         "PYTHON=python3.12 sh scripts/check.sh"
       ],
       "continuation": "skills/service-website/continuation.md",
-      "lastReviewedRevision": "074e1d6b39bbfbd002a1d07087efce7a148e5c05"
+      "lastReviewedRevision": "65dd7c1ffbdd2b4a16868ee9c07191348084129f"
     }
   ]
 }

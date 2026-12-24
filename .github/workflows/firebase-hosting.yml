@@ -78,5 +78,7 @@ jobs:
         run: |
           "$RUNNER_TEMP/firebase" deploy --only hosting --non-interactive --project statify-meet \
             --message "statify@$GITHUB_SHA"
-      - name: Verify released HTML, recovery page and unsigned access denial
-        run: python3 scripts/verify_hosting.py --host statify-meet.web.app --revision "$GITHUB_SHA"
+      - name: Verify the home page, all guides, recovery page and unsigned denial
+        env:
+          SITE_HOST: ${{ vars.STATIFY_FORWARD_PAGES == 'true' && 'statify.today' || 'statify-meet.web.app' }}
+        run: python3 scripts/verify_hosting.py --host "$SITE_HOST" --revision "$GITHUB_SHA"
