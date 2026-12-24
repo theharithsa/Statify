@@ -1,39 +1,13 @@
-<p>Statify can learn what you like on your phone. Learning what works across many readers would require a separate decision. Our proposal is to ask separately before anyone contributes examples to a shared model.</p>
-<p><strong>Today</strong>, the Android preview uses fictional stories and local preferences. It sends no reading or feedback events to a training service. The cloud data flows and retention periods below are proposals.</p>
-
-<h2 id="local">What the phone remembers</h2>
-<p>Choose Nature, Sports and Philanthropy. If you tap the heart on a Nature edition, the app gives Nature more weight next time. The minus button lowers it. Each topic starts with one positive and one negative vote for balance. After one heart, Nature scores 2 out of 3, while the others stay at 1 out of 2. These scores help choose an edition. They say nothing about your emotional state.</p>
-<p>The preview accepts one vote per local six-hour window. Skipping an edition leaves your preferences unchanged. In <strong>Settings → Privacy &amp; history</strong>, you can pause learning, clear feedback or clear the archive. The archive covers up to 28 previous windows. Clearing history leaves the topic counters intact, so use <strong>Clear feedback</strong> to reset them.</p>
-
-<h2 id="storage">Where future data would live</h2>
-<table class="storage">
-<thead><tr><th scope="col">Location</th><th scope="col">Purpose</th><th scope="col">Proposed lifetime</th></tr></thead>
-<tbody>
-<tr><th scope="row">On your phone</th><td>Chosen interests, recent editions and separate preferences for stories and writing styles.</td><td>Seven days of history. Keep preferences until reset and give older feedback less weight.</td></tr>
-<tr><th scope="row">Cloud Firestore</th><td>Deliver editions using a confirmed city, time zone, notification settings and device token. Sync a summary of preferences only if requested.</td><td>Keep active settings while needed, editions for 24 hours and delivery outcomes for seven days. Remove obsolete tokens.</td></tr>
-<tr><th scope="row">Restricted BigQuery dataset</th><td>Study patterns across readers who opt in. Separate training examples from delivery records.</td><td>Start with 90 days for examples. Derived training copies inherit the original expiry.</td></tr>
-</tbody>
-</table>
-
-<h2 id="examples">What makes a useful training example?</h2>
-<p>Imagine you open a sports article and save its short, reflective thought. The article open is weak evidence for sports. The save is stronger evidence for that writing style. Statify should learn those preferences separately. Opening a share sheet does not establish that you shared anything.</p>
-<p>With permission, the app would send a small record when an edition actually appears and another when you respond. A sample pair might look like this.</p>
-<pre tabindex="0" aria-label="Example event rows"><code>example  reader   day         slot     topic   style       action
-E41      R72      2026-06-10  morning  sports  reflective  shown
-E41      R72      2026-06-10  morning  sports  reflective  thought_saved</code></pre>
-<p>Each record would also carry a unique event ID to discard retries, the consent version and the version of the ranking rules. A random reader code lets us group examples and honour deletion requests. A separate, access-controlled Firestore collection would hold the account link and consent record. The training job would never see that mapping. Treat these records as personal data even without names.</p>
-<p>Exclude sensitive editions and sensitive interests such as politics from shared training. Leave out names, email addresses, device tokens, precise locations, city names, article text, images, recipients and inferred moods. Keep skipped editions unlabelled. Never count an undelivered notification as a dislike.</p>
-
-<h2 id="pipeline">From an impression to a training row</h2>
-<p>Record a view only when the story and thought actually appear. Join later actions to that view using the random example ID. Count a heart or minus as explicit topic feedback. Treat an article open and a confirmed image save as weaker, separate signals. Leave a missing response unknown.</p>
-<p>For opted-in readers, store the number of eligible candidates, the chosen item’s coarse, non-sensitive ranking signals and the selection probability when the app deliberately varies its choices. A model trained only on clicks could keep picking the topics the old rules showed most often. Test a small amount of variation within the reader’s chosen topics, after all safety checks.</p>
-<p>A scheduled job would remove duplicate event IDs, join outcomes, check consent again and create a versioned set of examples. Start with two prediction tasks. Estimate whether a reader will find a topic helpful and which writing style they prefer. This training would improve ranking. Gemini would receive only the approved public context and requested style.</p>
-
-<h2 id="control">Consent and deletion</h2>
-<p>Shared training would be off by default. A <a href="https://firebase.google.com/docs/functions/callable">Firebase callable function</a> would verify authentication, enforce App Check, check the current permission and reject unexpected fields. The training job would read only approved columns through a <a href="https://docs.cloud.google.com/bigquery/docs/authorized-views">restricted BigQuery view</a>.</p>
-<p>Withdrawing permission would stop uploads, discard queued events and exclude prior examples from new training. A deletion job would remove linked rows and derived copies, verify completion, then remove the lookup link. Deleting examples cannot undo a model already trained on them. We would track which model used each dataset and assess retraining or withdrawal.</p>
-<p>Use <a href="https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables">partition expiry</a> for routine cleanup. Enforce expiry on reads because <a href="https://firebase.google.com/docs/firestore/ttl">Firestore cleanup can lag</a>. Account for <a href="https://docs.cloud.google.com/bigquery/docs/time-travel">BigQuery recovery windows</a> when reporting deletion.</p>
-
-<h2 id="evaluation">When a new model earns a place</h2>
-<p>First compare the existing topic scores with a model that considers the time slot and writing style. Test on later dates and readers held out of training. Measure helpful votes, negative feedback, repetition and topic variety. Check performance for new readers and each supported language.</p>
-<p>Only after a limited trial shows improvement would we consider <a href="https://firebase.google.com/docs/ml/android/use-custom-models">delivering a model through Firebase ML</a> for ranking on the phone with LiteRT. Keep the simple scorer available for offline use and rollback. Editorial safety checks always take priority.</p>
+<h2 id="local">Your first edition</h2>
+<p>Choose topics such as sports, culture or philanthropy. You can also ask for a practical, reflective or motivational thought. You can read local editions with learning turned off.</p>
+<h2 id="storage">Where your data lives</h2>
+<p>Cloud Firestore stores your selected city and time zone, optional interests, writing preference and delivery settings. A device token lets Firebase send a generic reminder. The Android app can keep unexpired editions on your phone.</p>
+<p>If you enable learning, Firestore also holds your personal model and eligible activity examples. No new reader activity is exported to BigQuery for shared training.</p>
+<h2 id="examples">Why the next story might change</h2>
+<p>A helpful vote gives the subject more weight. An article open is a weaker signal. A minus lowers the score. Skipping an edition is neutral. Stories flagged as sensitive, politics and wellness are excluded from learning.</p>
+<h2 id="pipeline">A changing routine</h2>
+<p>Statify updates a small statistical model for your topics, writing styles and the time of day. Each observation loses half its weight after 30 days. If morning readers choose differently from evening readers, each person’s own activity determines the adjustment.</p>
+<h2 id="control">Your controls</h2>
+<p>Turn off learning to clear learned scores and schedule deletion of the activity examples. This leaves your selected interests alone. You can also clear your local history or <a href="privacy.html">delete your account</a>.</p>
+<h2 id="evaluation">What the score means</h2>
+<p>The score is a prediction about reading preferences. It cannot tell how you feel. Serious local events can override your chosen writing style or hold a reminder.</p>

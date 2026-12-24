@@ -1,58 +1,18 @@
-<h2 id="pilot">What works today</h2>
-<p>The Android preview picks a fictional story and a matching thought on the phone. Its heart and minus controls adjust local topic scores. The city and weather are examples.</p>
-<p>A separate, undeployed Firebase pilot supports up to 50 test subscriptions. It checks every 15 minutes and considers a reader during the first 30 minutes of each edition. It takes the first approved story matching a selected topic, falling back to the first eligible item. A sensitive story or local event triggers a reviewed gentle thought. The pilot relies on manually prepared stories and weather. Its Firestore rules block direct client access.</p>
-
-<h2 id="flow">From a local report to your phone</h2>
-<ol class="flow">
-<li><a href="#sources">City research</a><span>Cloud Functions gather weather, licensed news and civic bulletins.</span></li>
-<li><a href="#decisions">Editorial checks</a><span>Gemini Decisions assesses local relevance and sensitivity.</span></li>
-<li><a href="#ranking">Story selection</a><span>Private topic scores help choose one eligible story.</span></li>
-<li><a href="#thought">Writing</a><span>Gemini drafts the thought or Statify uses a reviewed line.</span></li>
-<li><a href="#delivery">Delivery</a><span>Firestore records the edition. Firebase Cloud Messaging sends a reminder.</span></li>
-<li><a href="learning.html">Feedback</a><span>The phone updates its preferences. Shared training requires separate permission.</span></li>
-</ol>
-
-<h2 id="schedule">Four editions on the local clock</h2>
-<p>Statify would prepare one edition at midnight, 6 am, noon and 6 pm. The reader could choose a city manually or allow a one-time approximate location check. The phone would suggest a city, discard the coordinates and ask for confirmation. The service would receive a city identifier and a time zone such as <code>Asia/Kolkata</code>.</p>
-<p>Each window follows the local clock, so the elapsed hours may vary when clocks change. After travel, the app would confirm the new city and update its time zone. Quiet hours and a rolling cap of four reminders in 24 hours would prevent extra alerts.</p>
-<p>With permission, <a href="https://firebase.google.com/docs/functions/callable">Firebase callable functions</a> would verify the reader through Firebase Authentication, enforce App Check, register each device and save delivery settings in Firestore. The reader could turn off notifications independently of personalisation.</p>
-
-<h2 id="sources">Gather once for each city</h2>
-<p>Before each edition, a scheduled Cloud Function would get weather for the city centre and recent stories from licensed publishers. It would also check civic bulletins for events that could affect the whole area. Everyone in the same city could share this research.</p>
-<ul>
-<li>Keep the publisher, publication time and source link. Show full text in the native reader only when the licence allows it.</li>
-<li>Group reports of the same event. Exclude unverified sources, future dates and stories at least 24 hours old.</li>
-<li>Omit unavailable weather. If no verified story qualifies, skip the reminder and clearly date any cached edition.</li>
-</ul>
-
-<h2 id="decisions">Check the story and its surroundings</h2>
-<p>The <a href="https://ai.google.dev/gemini-api/docs/decisions">Gemini Decisions API</a> returns answers to specific questions with confidence estimates. We would send only cleaned, public source material. A yes or no question checks whether the event affects this city. A choice question identifies the topic. A score estimates sensitivity. We would check wider conditions separately and test confidence thresholds against examples reviewed by local readers.</p>
-<p>Imagine a music festival announcement during a nearby flood. A cheerful headline alone could miss the impact on neighbours. A credible warning would override the usual tone, even for a reader who loves music. Statify would choose a reviewed compassionate line and hide sharing and reactions. A critical incident or unresolved uncertainty could stop the edition entirely.</p>
-
-<h2 id="ranking">Choose one story</h2>
-<p>After those checks, the phone could rank a short list using private preferences. Readers who enable preference sync could also receive a server-selected edition. Both paths would use the same initial weights.</p>
-<table>
-<thead><tr><th scope="col">Signal</th><th scope="col">Weight</th><th scope="col">Example points</th></tr></thead>
-<tbody>
-<tr><th scope="row">Topic preference</th><td>35%</td><td>28</td></tr>
-<tr><th scope="row">Local relevance</th><td>20%</td><td>20</td></tr>
-<tr><th scope="row">Freshness</th><td>15%</td><td>12</td></tr>
-<tr><th scope="row">Time of day</th><td>10%</td><td>8</td></tr>
-<tr><th scope="row">Community impact</th><td>10%</td><td>9</td></tr>
-<tr><th scope="row">Weather relevance</th><td>5%</td><td>3</td></tr>
-<tr><th scope="row">Variety</th><td>5%</td><td>5</td></tr>
-</tbody>
-<tfoot><tr><th scope="row">Total</th><td>100%</td><td>85</td></tr></tfoot>
-</table>
-<p>In this example, a story about restoring a neighbourhood lake earns 85 out of 100. It wins if it has the highest score among eligible stories. The weights are starting assumptions to test. <a href="https://developers.google.com/ml-kit/language/identification">ML Kit</a> could identify article language on the phone. A separate <a href="learning.html">preference model</a> would learn which topics and writing styles the reader values.</p>
-
-<h2 id="thought">Write the reflection</h2>
-<p>For ordinary stories, <a href="https://ai.google.dev/gemini-api/docs/text-generation">Gemini text generation</a> would draft short thoughts from an approved summary, time slot, weather category and writing style. The writer would receive no account identifiers or reading history. For the lake story, one possible reflection is “A little care, repeated often, can bring a place back to life.”</p>
-<p>Check each draft for unsupported claims, unsafe advice, repetition and tone. Reuse approved candidates across readers and screen for recent repeats on the phone. Limit retries, use a reviewed fallback and cap model spending per city. Keep provider credentials in <a href="https://firebase.google.com/docs/functions/config-env">Secret Manager</a>.</p>
-
-<h2 id="delivery">Send one reminder</h2>
-<p><a href="https://firebase.google.com/docs/functions/schedule-functions">Scheduled functions can overlap</a>. A <a href="https://firebase.google.com/docs/firestore/manage-data/transactions">Firestore transaction</a> would reserve a unique reader, local date and slot, saving the edition or a reference to its shortlist alongside a pending delivery record. A separate worker would use <a href="https://firebase.google.com/docs/functions/task-functions">Cloud Tasks</a> to pace sends, check consent again and retry confirmed temporary failures. An uncertain send would be flagged for review.</p>
-<p>The lock screen would say “Your edition is ready.” A shared collapse key would replace older pending reminders. The <a href="https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan">Firebase Cloud Messaging lifetime</a> would expire after one hour. Arrival depends on device connectivity. Opening Statify would retrieve the latest valid edition.</p>
-
-<h2 id="rollout">Test before launch</h2>
-<p>Test with synthetic accounts first. Verify access isolation, duplicate jobs, offline recovery, travel and sensitive stories. Then invite a small group to assess helpfulness, variety, unwanted alerts and cost per reader. Pause scheduling if delivery or safety checks fail.</p>
+<h2 id="pilot">Inside the Android closed test</h2>
+<p>The app uses Google sign-in, Firebase Authentication and App Check. Only the signed-in reader can ask the service for their account’s current edition. The public preview runs independently.</p>
+<h2 id="flow">From your city to one edition</h2>
+<p>With permission, Android identifies a city in the foreground. You can also search manually. The service uses <a href="https://www.geonames.org/">GeoNames</a> locality names, aliases, administrative regions, time zones and rounded city centres under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. It never needs a phone’s coordinates.</p>
+<h2 id="schedule">The local clock</h2>
+<p>At midnight, 6 am, noon and 6 pm the app starts a new window in the selected city. Cloud Scheduler checks for due readers every 15 minutes. Changing time zones can change the elapsed time between editions.</p>
+<h2 id="sources">Local reporting and weather</h2>
+<p>Public news metadata from <a href="https://www.gdeltproject.org/">The GDELT Project</a> helps find recent local coverage across publishers. Bengaluru also has Press Information Bureau and Karnataka bulletin checks. Weather comes from <a href="https://open-meteo.com/">Open-Meteo</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Temperatures are rounded and conditions grouped. Weather can be missing.</p>
+<h2 id="decisions">Relevance and sensitivity</h2>
+<p>Gemini Decisions assesses geographic relevance, subject and sensitivity. The service checks the area and the candidate story. It may use a gentle thought or withhold an edition. This is not an emergency warning system.</p>
+<h2 id="ranking">Selection</h2>
+<p>Statify weighs your interests, local relevance, freshness and <a href="learning.html">optional learned preferences</a>. A regional match is labelled. A general local update can appear when there is no eligible match to an interest. If nothing qualifies, the app waits.</p>
+<h2 id="thought">Writing</h2>
+<p>Gemini drafts variations using public information. Statify screens the drafts and selects a thought for the reader. A short prewritten line can replace an unsuitable generation.</p>
+<h2 id="delivery">Reminders</h2>
+<p>When reminders are enabled, Cloud Tasks asks Firebase Cloud Messaging to send a short alert. Delivery depends on network and device conditions. The app opens the latest eligible edition. A test reminder counts toward the limit of four in 24 hours.</p>
+<h2 id="rollout">What the test covers</h2>
+<p>Coverage depends on nearby publishers and the current time. Use Report a story or thought in the app to flag an issue. Read the <a href="privacy.html">privacy policy</a> for details.</p>
