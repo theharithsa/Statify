@@ -29,3 +29,9 @@ Before rollout verify the PR, workflow, published home and nested privacy page s
 ## Firebase Hosting and the new home
 
 [Issue 12](https://github.com/theharithsa/statify/issues/12) starts from `074e1d6`. The root build packages nine guides, the C3 flight and the sample reader. Local Chromium checks passed at 320, 396 and 1366 pixels, with a separate no-script path. Validate the root and legacy builds independently. Use [the runbook](../../docs/firebase-hosting.md) for live checks, deployment identity and rollback. Track TLS, all 13 unsigned requests and the Android rollout separately. The [Android change](https://github.com/theharithsa/statify-mobile-android/issues/18) keeps Google and publisher traffic separate.
+
+## Private pause preview for issue #16
+
+Starting from fa0d0fb, the 0.5.0 guide and preview use reviewed examples, device-only writing in the app and temporary samples on the page. The website has no account, presence submission, private writing storage or client analytics. The privacy guide distinguishes the anonymous total from the temporary account marker. Earlier clients retain their deletion instructions.
+
+Local Chromium at 320, 390, 768 and 1366 pixels passed both edition switches, keyboard reversal, theme and motion, two paragraphs, edit and cancel, confirmed discard, history, all export sizes, navigation cleanup, and all nine guide pages. The no-script route reached support. No API requests occurred. Checked the published India service and the country directory without calling. See [the walkthrough](../../docs/preview-checks.md). Repeat after approved deployment.

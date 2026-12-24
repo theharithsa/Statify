@@ -1,15 +1,20 @@
-<p>Jump to <a href="#cloud-history">cloud history</a>, <a href="#on-device">private lines and bookmarks</a>, <a href="learning.html#control">learning data</a>, <a href="#delete-account">account deletion</a> or <a href="#support">support</a>.</p>
+<p>Jump to <a href="#cloud-history">cloud history</a>, <a href="#on-device">private writing and bookmarks</a>, <a href="learning.html#control">learning data</a>, <a href="#delete-account">account deletion</a> or <a href="#support">support</a>.</p>
 <section id="cloud-history">
   <h2>Cloud history is optional</h2>
   <p>Cloud history starts off. If you turn it on in <strong>Settings → Privacy &amp; history</strong>, we keep a daily record in your Firebase account for up to 365 days. This lets you revisit saved thoughts. The app can retrieve saves from the latest 31 recorded days. Turning this on does not import past activity.</p>
-  <p>A record can contain the local edition date, time slot, edition and thought identifiers, a story identifier when present, your rating, bookmark status and whether you wrote a line. A reaction, save or line marks that day as a pause once. Reading alone does not. Changing a bookmark or deleting a line updates its flag but does not undo the day’s pause. We never upload your words.</p>
+  <p>A record can contain the local edition date, time slot, edition and thought identifiers, an earlier edition’s story identifier if one already exists, your rating, bookmark status and whether you wrote. A reaction, save or writing action marks that day as a pause once. Reading alone does not. Changing a bookmark or deleting writing updates its flag but does not undo the day’s pause. We never upload your words.</p>
   <p><strong>Clear cloud history</strong> deletes the synced records and leaves syncing on. To delete those records and stop new ones, turn <strong>Cloud history</strong> off. If the change cannot reach the service, reconnect and choose <strong>Retry removing cloud history</strong>. Deletion takes effect when the service receives the request. Your local saves and learning choice stay as they were.</p>
   <p>Without the app, email <a href="mailto:harithsaofficial@gmail.com?subject=Delete%20my%20Statify%20cloud%20history">harithsaofficial@gmail.com</a> from your sign-in address with the subject “Delete my Statify cloud history”. Ask us to disable syncing and delete the records. We may ask you to confirm ownership. This leaves your learning choice and scores unchanged.</p>
 </section>
+<section id="presence">
+  <h2>Joining the count</h2>
+  <p>Reading does not add you. Tapping <strong>I’m here</strong> counts you once for this edition, even if cloud history is off. We verify the signed-in account and keep a separate temporary marker on it to prevent duplicates. The shared record contains only a total and expiry. It has no names or account IDs. We display a number only from three people onwards.</p>
+  <p>Both records expire within 48 hours. Database cleanup can take longer. Account deletion removes the individual marker. It cannot identify or subtract your contribution from the total.</p>
+</section>
 <section id="on-device">
   <h2>What stays on your phone</h2>
-  <p>Private lines stay on this phone. Statify does not send their text to Firebase, AI, learning systems, reminders or shared images. A line cannot be recovered from your account. Open <strong>Profile → Saved thoughts</strong> to edit or delete it.</p>
-  <p>In <strong>Settings → Privacy &amp; history</strong>, <strong>Delete device saves</strong> removes local bookmarks and private lines. Signing out or removing the app also clears those copies. Saved flags in cloud history may still bring back a bookmark. <strong>Remember editions</strong> controls the separate short-lived archive on this phone. Turn it off to clear the archive.</p>
+  <p><strong>Keep it</strong> saves your writing only on this phone. <strong>Let it go</strong> clears the text and draft. Statify does not send your words to Firebase, include them in reminders or put them on shared images. You cannot recover your writing from your account. Open <strong>Profile → Saved thoughts</strong> to edit or delete it.</p>
+  <p>In <strong>Settings → Privacy &amp; history</strong>, <strong>Delete device saves</strong> removes local bookmarks and private writing. Signing out or removing the app also clears those copies. Saved flags in cloud history may still bring back a bookmark. <strong>Remember editions</strong> controls the separate short-lived archive on this phone. Turn it off to clear the archive.</p>
 </section>
 <section id="delete-account">
   <h2>Delete your Statify account</h2>
@@ -18,9 +23,9 @@
   <p>We may ask you to confirm ownership. Never send a password or verification code. To keep your account, you can separately <a href="#cloud-history">erase cloud history</a> or <a href="learning.html#control">erase learned preferences</a>.</p>
   <h2>What deletion removes</h2>
   <p>After verification we disable delivery and queue removal of your Firebase sign-in, city, settings, push token, editions, cloud history, activity and learned preferences. The worker normally runs every 15 minutes. A temporary block on the deleted account expires after one day to prevent old sessions from writing again. Provider backup and security records may persist under their retention policies.</p>
-  <p>Deleting Statify leaves your Google account and exported images intact. An email request cannot remotely erase private lines on your phone. Remove device saves on each phone where you kept them.</p>
+  <p>Deleting Statify leaves your Google account and exported images intact. An email request cannot remotely erase private writing on your phone. Remove device saves on each phone where you kept them.</p>
 </section>
 <section id="support">
   <h2 id="contact">Contact Statify</h2>
-  <p>For Android support, privacy questions or a problem with a news source, email <a href="mailto:harithsaofficial@gmail.com">harithsaofficial@gmail.com</a>.</p>
+  <p>For Android support, privacy questions or a concern about a thought, email <a href="mailto:harithsaofficial@gmail.com">harithsaofficial@gmail.com</a>.</p>
 </section>

@@ -1,4 +1,4 @@
-// Fictional samples. The first two are today's editions. Earlier entries carry their own date.
+// Reviewed samples. The first two are today's editions. Earlier entries carry their own date.
 (() => {
   'use strict';
 
@@ -16,35 +16,23 @@
 
   const samples = [
     {
-      "topic": "Nature",
-      "headline": "A new walking trail winds beneath Cubbon Park’s rain trees",
-      "thought": "Take the long way if it gives you room to think.",
-      "lead": "A short walking loop through Cubbon Park follows a line of old rain trees. The path bends around their exposed roots and passes two benches in the shade."
+      "thought": "The first thing on your mind needn’t set the pace for the day."
     },
     {
-      "topic": "Nature",
-      "headline": "Rain brings a chorus of frogs back to the lake",
-      "thought": "Let the rain have the last word today.",
-      "lead": "After an evening shower, walkers heard a low chorus near the shallow end of a neighbourhood lake. The sound came from several patches of reeds just beyond the path."
+      "thought": "A thought can visit tonight without moving in."
     },
     {
-      "topic": "Philanthropy",
-      "headline": "An equipment library lends school sports kits for a season",
-      "thought": "What you’ve outgrown could be someone’s first pair.",
-      "lead": "A group of parents in Bengaluru has turned a spare room into a lending library for sports equipment. Students can borrow a kit for a full school season.",
+      "thought": "Two feelings can share a room without agreeing.",
       "date": "Wed, 23 Dec",
       "period": 1
     },
     {
-      "topic": "Sports",
-      "headline": "Runners add a walking group to a popular lake loop",
-      "thought": "There’s a pace that lets you keep going.",
-      "lead": "A running club in south Bengaluru has added a walking group to its lake circuit. The new group starts a little earlier, so everyone finishes at the same tea stall.",
+      "thought": "A familiar morning can still surprise you in a small way.",
       "date": "Wed, 23 Dec",
       "period": 0
     },
     {
-      "thought": "Even a familiar street has something left to show you.",
+      "thought": "Love often sounds like someone asking if you’ve eaten.",
       "date": "Tue, 22 Dec",
       "period": 1
     }
@@ -102,27 +90,114 @@
 
   // Keep the Android art codes even though there are only two editions.
   const periods = [
-    {name:'Morning', time:'6 am', orbit:1, icon:'mist', weather:'21° Mist'},
-    {name:'Evening', time:'6 pm', orbit:3, icon:'rain', weather:'23° Light rain'}
+    {name:'Morning', time:'6 am', orbit:1},
+    {name:'Evening', time:'6 pm', orbit:3}
   ];
   const archive = samples.slice(periods.length);
   const buttons = [...document.querySelectorAll('.times [role=group] button')];
-  const votes = [...document.querySelectorAll('.feedback [aria-pressed]')];
+  const votes = [...document.querySelectorAll('.feedback [aria-pressed]:not(#bookmark)')];
   const responses = new Map();
   const pager = [...document.querySelectorAll('.pager button')];
   let current = 0;
   let past = 0;
 
-  function updateStory(section, item) {
-    section.querySelector('.thought').textContent = item.thought;
-    const story = section.querySelector('.story');
-    story.hidden = !item.headline;
-    section.querySelector('details').open = false;
-    if (story.hidden) return;
-    section.querySelector('.topic').textContent = 'Around you · ' + item.topic + ' · Sample';
-    section.querySelector('summary span').textContent = item.headline;
-    section.querySelector('details p').textContent = item.lead;
+  const writing = get('#writing');
+  const words = writing.querySelector('textarea');
+  const kept = new Map();
+  const saved = new Set();
+  const bookmark = get('#bookmark');
+  bookmark.onclick = () => {
+    if (saved.has(current)) saved.delete(current);
+    else saved.add(current);
+    updatePause();
+    note.textContent = saved.has(current) ? 'Bookmarked for this preview.' : 'Bookmark removed.';
+  };
+  const joined = new Set();
+  const join = get('#join');
+  const note = get('#note');
+  const initialNote = note.textContent;
+  let fade;
+  function updatePause() {
+    bookmark.setAttribute('aria-pressed', saved.has(current));
+    label(bookmark, saved.has(current) ? 'Remove saved thought' : 'Save thought');
+    get('#write span').textContent = kept.has(current) ? 'Edit writing' : 'Write privately';
+    join.setAttribute('aria-pressed', joined.has(current));
+    join.textContent = joined.has(current) ? 'I’m here  ✓' : 'I’m here';
+    note.textContent = initialNote;
   }
+  join.onclick = () => {
+    joined.add(current);
+    updatePause();
+  };
+  function ready() {
+    get('#keep').disabled = words.readOnly || !words.value.trim();
+    get('#release').disabled = words.readOnly || !words.value.trim();
+  }
+  words.oninput = ready;
+  get('#write').onclick = () => {
+    clearEditor();
+    words.value = kept.get(current) || '';
+    get('#prompt').textContent = samples[current].thought;
+    ready();
+    writing.showModal();
+    writing.scrollTop = 0;
+  };
+  function clearEditor() {
+    if (fade) fade.cancel();
+    fade = undefined;
+    words.value = '';
+    words.readOnly = false;
+    get('#confirm').hidden = true;
+    get('#choices').hidden = false;
+  }
+  writing.onclose = () => { if (!writing.open) clearEditor(); };
+  get('#close-writing').onclick = () => writing.close();
+  get('#keep').onclick = () => {
+    kept.set(current, words.value);
+    writing.close();
+    updatePause();
+    note.textContent = 'Kept until you leave or reload this page.';
+  };
+  function finishRelease() {
+    clearEditor();
+    writing.close();
+    updatePause();
+    note.textContent = 'Your words have been cleared.';
+  }
+  get('#release').onclick = () => {
+    if (!kept.has(current)) return releaseWriting();
+    get('#choices').hidden = true;
+    get('#confirm').hidden = false;
+    get('#cancel').focus();
+  };
+  get('#cancel').onclick = () => {
+    get('#confirm').hidden = true;
+    get('#choices').hidden = false;
+    words.focus();
+  };
+  get('#erase').onclick = releaseWriting;
+  function releaseWriting() {
+    if (words.readOnly) return;
+    kept.delete(current);
+    words.readOnly = true;
+    ready();
+    if (!canMove() || !words.animate) return finishRelease();
+    fade = words.animate([{opacity:1}, {opacity:0, transform:'translateY(-8px)'}],
+                         {duration:380, easing:'ease-out', fill:'forwards'});
+    fade.onfinish = finishRelease;
+    updatePause();
+  }
+  reduced.addEventListener('change', () => { if (fade) finishRelease(); });
+  window.addEventListener('pagehide', () => {
+    clearEditor();
+    writing.close();
+    kept.clear();
+    saved.clear();
+    joined.clear();
+    responses.clear();
+    updatePause();
+    updateVotes();
+  });
 
   function updateVotes() {
     const choice = responses.get(current);
@@ -141,7 +216,7 @@
     };
   });
 
-  // Stagger the artwork, line and optional article only on an intentional switch.
+  // Stagger the artwork and thought only on an intentional switch.
   // Reversal replaces the preceding gesture. Content is always present in the DOM.
   const step = 42;
   const settle = {duration:340, easing:'cubic-bezier(.23,1,.32,1)', fill:'backwards'};
@@ -154,7 +229,7 @@
   function reveal(section, direction, event) {
     stopTransitions();
     if (!canMove() || !event?.detail || !section.animate) return;
-    const nodes = section.querySelectorAll('canvas, .thought, .story:not([hidden])');
+    const nodes = section.querySelectorAll('canvas, .thought');
     nodes.forEach((node, n) => {
       const animation = node.animate([
         {opacity:.18, transform:'translateY(' + direction * (n ? 10 : 5) + 'px)'},
@@ -177,11 +252,10 @@
     window.statifyFlight?.setEvening(index === 1);
     switcher.querySelectorAll('button').forEach((button, n) =>
       button.setAttribute('aria-pressed', n === index));
-    updateStory(today, samples[current]);
+    get('#today .thought').textContent = samples[current].thought;
+    updatePause();
     const edition = periods[index];
     get('#today canvas').dataset.orbit = edition.orbit;
-    get('.weather use').setAttribute('href', '#' + edition.icon);
-    get('.weather span').textContent = edition.weather;
     get('#today .period').textContent = edition.name + ' edition · ' + edition.time + ' · Sample';
     get('.next').textContent = 'Next edition at ' + periods[(index + 1) % periods.length].time;
     buttons.forEach((button, n) => button.setAttribute('aria-pressed', n === index));
@@ -194,9 +268,8 @@
     past = index;
     const item = archive[index];
     const edition = periods[item.period];
-    updateStory(history, item);
+    get('#history .thought').textContent = item.thought;
     get('#history canvas').dataset.slot = edition.orbit;
-    get('.past-weather span').textContent = edition.weather;
     get('#history .period').textContent = item.date + ' · ' + edition.name + ' · Sample';
     get('.pager span').textContent = (index + 1) + ' / ' + archive.length;
     pager[0].disabled = index === 0;
@@ -206,7 +279,7 @@
 
   showEdition(0);
   showHistory(0);
-  for (const control of document.querySelectorAll('.feedback,.times,.pager,.share')) control.hidden = false;
+  for (const control of document.querySelectorAll('.feedback,.times,.pager,.share,#today .pause-options')) control.hidden = false;
   clock.forEach((link, index) => {
     link.onclick = () => showEdition(index);
     link.onpointerenter = () => { if (canMove()) window.statifyFlight?.setEvening(index === 1); };
@@ -219,21 +292,6 @@
   get('.next').onclick = event => showEdition((current + 1) % periods.length, event);
   pager[0].onclick = event => showHistory(past - 1, event);
   pager[1].onclick = event => showHistory(past + 1, event);
-
-  const reader = get('#reader');
-  for (const section of [today, history]) {
-    const summary = section.querySelector('summary');
-    if (!reader.showModal) continue;
-    summary.setAttribute('aria-haspopup', 'dialog');
-    summary.onclick = event => {
-      event.preventDefault();
-      get('#headline').textContent = summary.textContent;
-      get('#reader .topic').textContent = section.querySelector('.topic').textContent + ' · Fictional story';
-      get('#reader div').replaceChildren(...[...section.querySelectorAll('details p')].map(p => p.cloneNode(true)));
-      reader.showModal();
-      reader.scrollTop = 0;
-    };
-  }
 
   const editor = get('#editor');
   const card = get('#editor canvas');

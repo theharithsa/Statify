@@ -37,6 +37,7 @@
     "rewrites": [
       { "source": "/api/searchCities", "run": { "serviceId": "searchcities", "region": "us-central1" } },
       { "source": "/api/reportEdition", "run": { "serviceId": "reportedition", "region": "us-central1" } },
+      { "source": "/api/pausePresence", "run": { "serviceId": "pausepresence", "region": "us-central1" } },
       { "source": "/api/pauseHistory", "run": { "serviceId": "pausehistory", "region": "us-central1" } },
       { "source": "/api/getProfile", "run": { "serviceId": "getprofile", "region": "us-central1" } },
       { "source": "/api/registerDevice", "run": { "serviceId": "registerdevice", "region": "us-central1" } },

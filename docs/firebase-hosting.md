@@ -27,7 +27,11 @@ The deployment uses [Google Workload Identity Federation](https://github.com/goo
 | `FIREBASE_WORKLOAD_IDENTITY_PROVIDER` | Full provider resource name starting with the Google Cloud project number under `projects/` |
 | `FIREBASE_DEPLOY_SERVICE_ACCOUNT` | Dedicated Hosting deployer service account email |
 
-Restrict the provider to this owner and repository using numeric IDs, the workflow on `refs/heads/main`, and push or manual events. Grant that principal Workload Identity User on the deployment account. Give the account Firebase Hosting Admin in the target project. The only additional permission required for these Cloud Run rewrites is `run.services.get`, granted on each of the 13 public services using the custom role `statifyHostingRouteReader`. Reconcile the service-level bindings whenever the route list changes. Exclude both scheduled workers and the task handler. The publisher does not need permission to deploy functions or read user records. Keep credentials out of Git and the build. For an access incident, disable the provider or remove its impersonation grant. Inspect IAM and release history before reenabling deployment.
+Restrict the provider to this owner and repository using numeric IDs, the workflow on `refs/heads/main`, and push or manual events. Grant that principal Workload Identity User on the deployment account. Give the account Firebase Hosting Admin in the target project. The only additional permission required for these Cloud Run rewrites is `run.services.get`, granted on each of the 14 public services using the custom role `statifyHostingRouteReader`. Reconcile the service-level bindings whenever the route list changes. Exclude both scheduled workers and the task handler. The publisher does not need permission to deploy functions or read user records. Keep credentials out of Git and the build. For an access incident, disable the provider or remove its impersonation grant. Inspect IAM and release history before reenabling deployment.
+
+## New presence route
+
+Before publishing this revision, deploy the approved backend change, verify both expiry policies, then verify the publisher’s service-level lookup on `pausepresence`. Confirm an unsigned POST to `/api/pausePresence` is rejected before distributing Android 0.5.0. Keep earlier routes for installed clients. Never use a live join to test Hosting.
 
 ## Verify separately
 
@@ -41,7 +45,7 @@ The [verification script](../scripts/verify_hosting.py) requires a valid TLS cer
 
 ## Routing and recovery
 
-The thirteen case-sensitive `/api/<callable>` paths use [Hosting rewrites](https://firebase.google.com/docs/hosting/full-config) to the existing second-generation functions’ Cloud Run service IDs in `us-central1`. This keeps the Hosting job independent of function deployment privileges. The mobile SDK still supplies Firebase Auth and App Check. The static preview never calls these routes. Push workers and schedules have no rewrite. The [Hosting timeout](https://firebase.google.com/docs/hosting/cloud-run) is 60 seconds. Investigate a 504 against total request time, including cold starts and external providers.
+The fourteen case-sensitive `/api/<callable>` paths use [Hosting rewrites](https://firebase.google.com/docs/hosting/full-config) to the existing second-generation functions’ Cloud Run service IDs in `us-central1`. This keeps the Hosting job independent of function deployment privileges. The mobile SDK still supplies Firebase Auth and App Check. The static preview never calls these routes. Push workers and schedules have no rewrite. The [Hosting timeout](https://firebase.google.com/docs/hosting/cloud-run) is 60 seconds. Investigate a 504 against total request time, including cold starts and external providers.
 
 A completed file upload is only an intermediate step. A 403 mentioning `run.services.get` during finalisation means Hosting could not inspect a destination. Compare the named service and region with the explicit allowlist. Correct the missing service binding and rerun the failed job on the current main revision. The [first deployment](https://github.com/theharithsa/statify/actions/runs/51649091986) required this correction.
 

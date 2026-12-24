@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GUIDES = {
     'product': 'App guide',
     'technical': 'Backend design',
-    'learning': 'How Statify learns',
+    'learning': 'Thought categories',
     'settings': 'Settings',
     'sdlc': 'Development',
     'pipeline': 'Publishing',
@@ -125,7 +125,7 @@ def shell(config, title, content, prefix, hosting, revision, error=False, slug=N
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} | {name}</title>{stamp}{robot}
-<meta name="description" content="One thought each morning and evening, with a nearby story when one fits. Try a sample edition and explore the Android app.">
+<meta name="description" content="One thought each morning and evening, with space to write privately. Try a sample edition and explore the Android app.">
 <link rel="icon" href="{prefix}media/Statify-black.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{prefix}landing.css"><link rel="stylesheet" href="{prefix}guides.css">
 <link rel="preload" href="{prefix}media/display.ttf" as="font" type="font/ttf" crossorigin>

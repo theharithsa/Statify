@@ -1,25 +1,22 @@
 <h2 id="pilot">Which version this describes</h2>
-<p>The internal beta pairs the app and service updates. Android 0.3.4 (7) already displays a summary and publisher link. Update to build 8 for the new schedule, device saves and optional cloud history. The app uses Google sign-in, Firebase Authentication and App Check. A signed-in reader can request only their own editions.</p>
+<p>The design for Android 0.5.0 pairs with a coordinated service update. Older clients can keep using the existing API. Google sign-in, Firebase Authentication and App Check protect access to account information.</p>
 <h2 id="flow">A city, with or without location access</h2>
 <p>Android uses foreground approximate location to match a city on the phone. You can search manually. The server uses <a href="https://www.geonames.org/">GeoNames</a> names, aliases, time zones and rounded city centres under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. It does not need your device coordinates.</p>
 <h2 id="schedule">Two local windows</h2>
 <p>At 6 am, the selected city’s morning edition begins. At 6 pm, its evening edition begins. The hours before 6 am belong to the previous evening, including for history. Clock changes can alter how long an edition lasts. Cloud Scheduler checks for due editions every 15 minutes. Opening the app can also prepare an edition without sending an alert.</p>
-<h2 id="sources">Local reporting and weather</h2>
-<p><a href="https://www.gdeltproject.org/">The GDELT Project</a> helps find nearby reporting across publishers. Bengaluru also has Press Information Bureau and Karnataka bulletin checks. Weather comes from <a href="https://open-meteo.com/">Open-Meteo</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Temperatures are rounded and conditions grouped. Coverage varies by city.</p>
-<h2 id="ranking">One story when it fits</h2>
-<p>When you sync interests, a report has to match one of them. That includes Politics if selected. Statify ranks matching stories by relevance, freshness and <a href="learning.html">optional learned preferences</a>. Without synced interests, a wider range of local topics is eligible.</p>
-<p>If a suitable report is missing locally, Statify can check nearby cities in the same country within 200 km, favouring the nearest available match. A nearby result identifies the reporting city. Your edition time stays tied to the city you chose. If no report qualifies, the edition contains the thought alone.</p>
-<h2 id="decisions">How a summary is made</h2>
-<p>Gemini Decisions helps screen relevance and sensitivity. The service looks up a shared summary in Firestore before asking AI to draft one. It recognises known tracking tags and separates changed headlines or publishers. Readers of the same report can reuse the approved brief across accounts and dates.</p>
-<p>For a new brief, the service checks that the publisher’s report is accessible. A separate model checks the draft against the source. If either check fails, that draft stays out of the edition. A summary can still contain errors. Open the publisher’s article for the original reporting.</p>
+<h2 id="sources">Where the words come from</h2>
+<p>The app and service each carry a copy of a human-reviewed library. Only active, reviewed thoughts appear in new editions. Retired IDs stay available for older records. This version needs no external content provider to put together an edition.</p>
+<h2 id="ranking">Which categories appear</h2>
+<p>Emotions, Love, Life and Gentle get priority. Business, Rich Mindset and Inventions are available only after someone explicitly chooses them. Older topic selections do not opt anyone in.</p>
+<h2 id="decisions">Your choices</h2>
+<p>Pick <a href="learning.html#local">thought categories</a> and an optional style, or skip both. Statify makes no judgement about your mood. The selection process never sees your writing.</p>
 <h2 id="thought">Choosing a thought</h2>
-<p>Statify selects a reviewed line from a library. An ordinary edition favours the story topic, synced interests and thought style. Recent identifiers reduce repeats separately for mornings and evenings. The service stores an edition even when there is no story.</p>
-<p>For distressing news or uncertain safety, a gentle line takes priority over matching. If there is no current edition available offline, the phone can choose a gentle line from its own copy. Statify does not infer your emotional state or send personal writing to a model.</p>
+<p>The service chooses a reviewed line for the time of day. It uses recent identifiers to avoid repeats separately for mornings and evenings. Without a connection, the phone uses the same selection rules with the library and history it has available. The two copies can differ while an update is rolling out.</p>
+<h2 id="count">A shared count</h2>
+<p>The app requests a count for the current edition. Only an explicit tap adds you. The service checks a separate account marker in the same transaction, so repeated requests cannot add extra votes. Only the total and its expiry are stored together. Counts below three stay hidden. See <a href="privacy.html#presence">retention and deletion</a>.</p>
 <h2 id="delivery">Reminders</h2>
-<p>With reminders enabled, Cloud Tasks and Firebase Cloud Messaging handle delivery. An approved ordinary thought may appear on the lock screen. A sensitive or uncertain edition uses a neutral alert. There are at most two reminders in any 24 hours, including test reminders. Network conditions, device settings and eligibility checks can delay or suppress delivery.</p>
+<p>Cloud Tasks and Firebase Cloud Messaging handle reminders when you enable them. A thought may appear on the lock screen. There are at most two reminders in any 24 hours, including test reminders. Network conditions and device settings may delay or prevent delivery.</p>
 <h2 id="rollout">When you need help</h2>
-<p>Check <a href="settings.html">Settings</a> to confirm your city, interest sync and notification permissions. For an incorrect brief use Report a story or thought, or <a href="privacy.html#support">contact Statify</a>. See <a href="privacy.html#cloud-history">what history stores</a> and how to clear it.</p>
-
+<p>Check <a href="settings.html">Settings</a> for your city, categories and notifications. To flag a thought, use <strong>Report this thought</strong> while its edition is available or <a href="privacy.html#support">contact Statify</a>.</p>
 <h2 id="domain">How the app reaches Statify</h2>
-<p>The website, support and guides share <a href="../index.html">statify.today</a>. Starting with Android 0.4.1 (9), the app sends its 13 Statify requests to named paths under <code>https://statify.today/api/</code>. Firebase Hosting forwards each request to its own service. The Firebase SDK still handles authentication and App Check. Earlier installations can keep using their original endpoints.</p>
-<p>The browser preview runs on fictional data. Google sign-in, device checks, notification delivery and original publisher stories use their providers’ own domains. Neither the scheduler nor the notification worker is exposed through the website.</p>
+<p>The Android app uses named paths under <code>https://statify.today/api/</code>. Firebase Hosting routes each request to its service. The new count uses <code>pausePresence</code>. Older routes remain for installed clients. Sign-in, device checks and notification delivery use their providers’ domains. The web preview never calls these services.</p>

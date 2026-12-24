@@ -1,6 +1,4 @@
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <symbol id="mist" viewBox="0 0 24 24"><path d="M5 7h12M2 12h19M7 17h12"/></symbol>
-  <symbol id="rain" viewBox="0 0 24 24"><path d="M6 15a5 5 0 1 1 1-10 6 6 0 0 1 11 2 4 4 0 0 1 0 8ZM9 18l-1 2m6-2-1 2"/></symbol>
   <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
   <symbol id="export" viewBox="0 0 24 24"><path d="M7 9H4v12h16V9h-3m-5 6V2M7 7l5-5 5 5"/></symbol>
   <symbol id="sunrise" viewBox="0 0 24 24"><path d="M2 18h20M5 21h14M12 3v3M2 10l2 1m16 0 2-1M5 5.7l1.6 1.8m10.8 0L19 5.7M6 15a6 6 0 0 1 12 0"/></symbol>
@@ -19,15 +17,15 @@
     </a>
   </div>
   <h1 id="promise">A moment to pause.</h1>
-  <p>One thought each morning and evening.<br>A story from your city when it fits.</p>
-  <a class="enter" href="#preview">Try an edition <svg aria-hidden="true"><use href="#down"/></svg></a>
+  <p>One thought each morning and evening.<br>A private place to put things into words.</p>
+  <a class="enter" href="#preview">Take a pause <svg aria-hidden="true"><use href="#down"/></svg></a>
 </section>
 <div class="demo" id="preview" tabindex="-1">
   <div class="spread">
     <div class="aside">
       <p class="kicker">Today</p>
       <h2>A thought for<br>right now.</h2>
-      <p>Your city sets the clock. Your interests shape the story. On a quiet day, the thought stands on its own.</p>
+      <p>Read for a moment. If you feel like writing, keep the words on your phone or watch them fade away.</p>
       <div id="switcher" role="group" aria-label="Choose a sample" hidden>
         <button data-time="0" aria-pressed="true"><svg aria-hidden="true"><use href="#sunrise"/></svg>Morning</button>
         <button data-time="1" aria-pressed="false"><svg aria-hidden="true"><use href="#dusk"/></svg>Evening</button>
@@ -35,27 +33,26 @@
     </div>
     <section class="wrap edition" id="today" aria-label="Current edition">
   <div class="phone-head"><img width="26" height="26" src="media/Statify-black.svg" alt="">Statify</div>
-  <div class="row context">
-    <span>Bengaluru · Thu, 24 Dec</span>
-    <span class="weather"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mist"/></svg><span>21° Mist</span></span>
-  </div>
+  <span class="context">Bengaluru · Thu, 24 Dec</span>
   <canvas data-orbit="1" aria-hidden="true"></canvas>
   <div aria-live="polite" aria-atomic="true">
     <p class="period">Morning edition · 6 am · Sample</p>
-    <h3 class="thought">Take the long way if it gives you room to think.</h3>
+    <h3 class="thought">The first thing on your mind needn’t set the pace for the day.</h3>
   </div>
   <div class="row feedback" hidden>
     <button aria-label="Helpful" title="Helpful" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.5 12A5.8 5.8 0 0 1 12 4.5 5.8 5.8 0 0 1 20.5 12Z"/></svg></button>
     <button aria-label="Less like this" title="Less like this" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.7"/><path d="M8 12h8"/></svg></button>
     <span class="response" role="status"></span>
+    <button id="bookmark" title="Save thought" aria-pressed="false" aria-label="Save thought"><svg aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5Z"/></svg></button>
     <button class="share" aria-label="Share thought" title="Share thought"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#export"/></svg></button>
   </div>
-  <div class="story">
-    <p class="topic">Around you · Nature · Sample</p>
-    <details><summary><span>A new walking trail winds beneath Cubbon Park’s rain trees</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></summary>
-      <p>A short walking loop through Cubbon Park follows a line of old rain trees. The path bends around their exposed roots and passes two benches in the shade.</p>
-    </details>
+  <div class="pause-options" hidden>
+    <button id="write" aria-haspopup="dialog"><svg aria-hidden="true"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1Z M14 6l4 4"/></svg><span>Write privately</span></button>
+    <button id="join" aria-pressed="false">I’m here</button>
   </div>
+  <p id="presence" role="status">You’re here. That’s enough.</p>
+  <a class="talk" href="docs/product.html#talk">Talk to someone</a>
+  <p class="sample-note" role="status" id="note">Preview only. No one is counted here.</p>
   <div class="row times" hidden>
     <button class="next">Next edition at 6 pm</button>
     <div role="group" aria-label="Preview a time of day">
@@ -72,7 +69,7 @@
     <div class="aside">
       <p class="kicker">History</p>
       <h2>Some thoughts<br>stay with you.</h2>
-      <p>Revisit an earlier edition below Today. In the Android app, save a thought or write a private line that stays on your phone.</p>
+      <p>In the app you can bookmark a thought and come back to your own words in Saved thoughts. Even with cloud history on, your writing stays on your phone.</p>
       <a class="learn" href="docs/privacy.html#cloud-history">How history works <svg aria-hidden="true"><use href="#chevron"/></svg></a>
     </div>
     <div class="wrap previous">
@@ -85,35 +82,41 @@
     <canvas data-orbit="history" data-slot="3" aria-hidden="true"></canvas>
     <div aria-live="polite" aria-atomic="true">
       <p class="period">Wed, 23 Dec · Evening · Sample</p>
-      <h3 class="thought">What you’ve outgrown could be someone’s first pair.</h3>
+      <h3 class="thought">Two feelings can share a room without agreeing.</h3>
     </div>
-    <div class="row past-weather"><span>23° Light rain</span><button hidden class="share" aria-label="Share earlier thought" title="Share earlier thought"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#export"/></svg></button></div>
-    <div class="story">
-      <p class="topic">Around you · Philanthropy · Sample</p>
-      <details><summary><span>An equipment library lends school sports kits for a season</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></summary>
-        <p>A group of parents in Bengaluru has turned a spare room into a lending library for sports equipment. Students can borrow a kit for a full school season.</p>
-      </details>
-    </div>
+    <div class="archive-share"><button hidden class="share" aria-label="Share earlier thought" title="Share earlier thought"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#export"/></svg></button></div>
     <a class="back" href="#preview">Back to today</a>
     </div>
   </div>
 </section>
 <section class="wrap read-more" aria-labelledby="about">
   <div><img class="ink-mark" width="50" height="50" src="media/Statify-black.svg" alt=""><h2 id="about">Inside Statify</h2>
-  <p>Statify is in internal testing on Android. These editions use fictional stories and weather. Your reactions stay on this page.</p>
+  <p>Statify is in internal testing on Android. This preview uses sample editions. Your writing and reactions disappear when you reload or leave the page.</p>
   </div>
   <nav aria-label="Explore Statify">
     <a href="docs/product.html">Android app guide</a>
     <a href="docs/technical.html">Backend design</a>
-    <a href="docs/learning.html">How Statify learns</a>
+    <a href="docs/learning.html">Thought categories</a>
     <a href="docs/settings.html">Settings</a>
     <a href="docs/privacy.html#cloud-history">History and privacy</a>
   </nav>
 </section>
-<dialog id="reader" aria-labelledby="headline">
-  <form method="dialog"><button autofocus><svg viewBox="0 0 24 24" class="left" aria-hidden="true"><use href="#chevron"/></svg> Back</button></form>
-  <p class="topic"></p><h2 id="headline"></h2>
-  <div></div>
+<dialog id="writing" aria-labelledby="writing-title" aria-describedby="private-note">
+  <div class="row">
+    <h2 id="writing-title">Write privately</h2>
+    <button id="close-writing" aria-label="Close without saving"><svg aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+  <p id="prompt"></p>
+  <textarea rows="6" maxlength="12000" aria-label="Your words" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="What’s on your mind?" autofocus></textarea>
+  <p id="private-note">Try a sample here. Kept words last only until you reload or leave this page.</p>
+  <div id="confirm" hidden>
+    <p>Clear the words you kept for this edition too?</p>
+    <div class="pause-options"><button id="erase">Clear writing</button><button id="cancel">Go back</button></div>
+  </div>
+  <div id="choices" class="pause-options">
+    <button id="keep">Keep it</button><button id="release">Let it go</button>
+  </div>
+  <a class="talk" href="docs/product.html#talk" target="_blank" rel="noopener">Talk to someone</a>
 </dialog>
 <dialog id="editor" aria-labelledby="share-title">
   <div class="row">

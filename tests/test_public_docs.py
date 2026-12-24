@@ -72,6 +72,11 @@ class PublicDocsTests(unittest.TestCase):
             script = (output / 'statify.js').read_text(encoding='utf-8')
             for label in ('Morning', 'Evening'):
                 self.assertIn(f'aria-label="{label}"', home)
+            for element in ('id="writing"', 'id="join"', 'id="release"', 'id="keep"',
+                            'autocomplete="off"', 'spellcheck="false"', 'docs/product.html#talk'):
+                self.assertIn(element, home)
+            for term in ('id="reader"', 'class="story"', 'weather', '/api/', 'localStorage', 'fetch('):
+                self.assertNotIn(term, home + script)
             self.assertIn('data-orbit="1"', home)
             self.assertIn('data-slot="3"', home)
             self.assertIn('Next edition at 6 pm', home)
@@ -79,8 +84,8 @@ class PublicDocsTests(unittest.TestCase):
             self.assertNotRegex((home + script).lower(), r'\b(midnight|midday|noon|six hours)\b')
             self.assertFalse(any(output.rglob('thoughts.json')))
             guide = (output / 'docs/product.html').read_text(encoding='utf-8')
-            for phrase in ('0.4.0 (8)', '0.3.4 (7)', '6 am and 6 pm', 'Saved thoughts',
-                           'Write a line', 'Delete line', 'Original design preview', 'historical'):
+            for phrase in ('0.5.0 (10)', 'I’m here', '6 am and 6 pm', 'Saved thoughts',
+                           'Write privately', 'Keep it', 'Let it go', 'tel:14416', 'https://findahelpline.com/', 'Original design preview', 'historical'):
                 self.assertIn(phrase, guide)
 
     def test_cloud_history_and_device_saves_have_separate_controls(self):
@@ -89,7 +94,7 @@ class PublicDocsTests(unittest.TestCase):
             build(ROOT, output, publish_for='theharithsa/statify')
             policy = (output / 'docs/privacy.html').read_text(encoding='utf-8')
             settings = (output / 'docs/settings.html').read_text(encoding='utf-8')
-            for phrase in ('id="cloud-history"', 'id="on-device"', 'Cloud history starts off',
+            for phrase in ('id="cloud-history"', 'id="on-device"', 'id="presence"', '48 hours', 'Cloud history starts off',
                            '365 days', '31 recorded days', 'We never upload your words',
                            '24 hours', 'seven days', '30 days', 'lock screen',
                            'Delete%20my%20Statify%20cloud%20history'):
@@ -99,8 +104,8 @@ class PublicDocsTests(unittest.TestCase):
                 self.assertIn(control, policy)
                 self.assertIn(control, settings)
             technical = (output / 'docs/technical.html').read_text(encoding='utf-8')
-            for phrase in ('200 km', 'Politics', '6 am', '6 pm', 'reviewed line',
-                           'shared summary', 'two reminders', '24 hours'):
+            for phrase in ('pausePresence', 'three', '6 am', '6 pm', 'reviewed line',
+                           'Retired IDs', 'two reminders', '24 hours'):
                 self.assertIn(phrase, technical)
 
     def test_deletion_and_support_are_accessible_without_the_app(self):

@@ -1,20 +1,17 @@
-<h2 id="local">Your first choice</h2>
-<p>In <strong>Settings → Personalisation</strong>, use <strong>Sync interests</strong> to limit stories to the topics you choose. An optional Thought style can favour reflective, practical or motivational lines. You can change both without enabling learning.</p>
+<h2 id="local">Choosing categories</h2>
+<p>In <strong>Settings → Personalisation</strong>, turn on <strong>Sync categories</strong> to share your choices with the service. Choose a thought style if you’d like, then tap <strong>Save preferences</strong>. With sync off, you still get two thoughts a day.</p>
 <h2 id="storage">Where your data lives</h2>
-<p>Cloud Firestore stores your selected city and time zone, optional interests, writing preference and delivery settings. Recent story and thought identifiers reduce repeats even if you turn learning off. They are separate from your activity scores.</p>
-<p><strong>Cloud history</strong> starts off. If enabled, it records edition and action details, including whether you wrote a line. The words stay on your phone. A reaction, bookmark or line can mark the day as a pause without training anything. <a href="privacy.html#cloud-history">Manage cloud history separately</a>.</p>
-<p>With <strong>Learn from my activity</strong> enabled, Firestore also holds your preference scores and eligible activity examples. No new reader activity is exported to BigQuery for shared training.</p>
-<h2 id="examples">Why the next story might change</h2>
-<p>Suppose you choose Sports and Culture. Marking a sports story Helpful gives Sports more weight. Opening its brief has a smaller effect. Saving a thought can influence later choices. Less like this lowers the score. Simply viewing an edition carries no negative weight.</p>
-<p>Politics and Wellness can still appear if selected. Those topics, sensitive editions and thoughts without a story are excluded from learning. A history entry can exist even for an edition that does not affect your scores.</p>
-<h2 id="pipeline">A changing routine</h2>
-<p>Statify adjusts your own scores for topics, thought styles and times of day. Each observation loses half its weight after 30 days. A style you choose takes priority over the learned preference.</p>
+<p>Firestore keeps your city, time zone and optional preferences. A short list of recent thought identifiers helps reduce repeats. Your writing stays on your phone. If you enable <a href="privacy.html#cloud-history">cloud history</a>, a reaction, bookmark or writing action can mark the day as a pause.</p>
+<h2 id="examples">What changes when you choose</h2>
+<p>Selecting Love gives those thoughts more weight. Business, Rich Mindset and Inventions appear only when you select them. The earlier interests in your account do not automatically select a category.</p>
+<h2 id="pipeline">Activity and preferences</h2>
+<p>This version uses your explicit choices. It does not learn from your writing or send new activity to BigQuery for shared training. Earlier versions offered an activity switch. You can still remove preferences learned by those versions.</p>
 <h2 id="control">Delete your Statify learning data</h2>
 <p>You can erase what Statify learned from your activity and keep your account.</p>
 <p><strong>Without the app</strong> — Email <a href="mailto:harithsaofficial@gmail.com?subject=Delete%20my%20Statify%20learning%20data">harithsaofficial@gmail.com</a> from the Google account you used for Statify. Use the subject “Delete my Statify learning data” and ask us to turn off learning and remove your activity and learned preferences. We may ask you to confirm ownership. Never send a password or verification code.</p>
-<p><strong>On Android</strong> — From Today, open <strong>Settings → Personalisation</strong>. If <strong>Learn from my activity</strong> is On, tap it to switch it Off. If you see <strong>Retry removing learned preferences</strong>, reconnect to the internet and tap that button.</p>
+<p><strong>On Android 0.5.0</strong> open Settings → Privacy &amp; history. If shown, tap <strong>Remove past learned preferences</strong>. On earlier versions open <strong>Settings → Personalisation</strong>. If <strong>Learn from my activity</strong> is On, tap it to switch it Off. If you see <strong>Retry removing learned preferences</strong>, reconnect to the internet and tap that button.</p>
 <p><strong>What we delete</strong> — Once Statify receives your change, it stops learning and clears your learned scores. We queue records of edition views, article opens, ratings and saves for deletion. We check for pending deletions every 15 minutes. Retries can take longer. While learning is on, each edition’s activity record expires 30 days after your last recorded action on that edition. Database cleanup may take longer.</p>
-<p><strong>What you keep</strong> — Your account, city, selected interests, writing style, reminder settings, cloud history and local saves stay in place. To remove your entire account, follow the separate steps to <a href="privacy.html#delete-account">delete your Statify account</a>.</p>
+<p><strong>What you keep</strong> — Your account, city, categories, thought style, reminder settings, cloud history and local saves stay in place. To remove your entire account, follow the separate steps to <a href="privacy.html#delete-account">delete your Statify account</a>.</p>
 <p>To delete just your cloud history without the app, email <a href="mailto:harithsaofficial@gmail.com?subject=Delete%20my%20Statify%20cloud%20history">harithsaofficial@gmail.com</a> from your sign-in account with the subject “Delete my Statify cloud history”. Ask us to disable syncing and remove those records. This request leaves your learning choice and scores unchanged. See <a href="privacy.html#cloud-history">history and removal details</a>.</p>
-<h2 id="evaluation">What the score means</h2>
-<p>The score is a prediction about reading preferences. It cannot tell how you feel. Serious local events can override your chosen style and change the reminder to a neutral message.</p>
+<h2 id="evaluation">Private writing</h2>
+<p>Statify does not score or respond to what you write. <a href="product.html#talk">Talk to someone</a> is available whether or not you have written anything.</p>
