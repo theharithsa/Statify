@@ -47,3 +47,7 @@ Tested the initial sky at 05:00, 06:00, 17:00 and 18:00 in fresh Chromium tabs. 
 ## First visit · #22
 
 Checked the opening in Chromium at 390 px. The title starts after the trace and has four 130 ms steps. Pausing made the title visible immediately and reloading the tab skipped the entrance. Added a later arrival for the two accompanying elements to prevent a gap between the butterfly and button. Focusing a control completes the arrival. No persistent reader identifier.
+
+## Release writing · #23
+
+Chromium tests at 320, 390 and 1200 px included emoji, multiple paragraphs, a scrolled 11,408-character draft, cancel, confirm, Escape and switching to reduced motion. The 360 px check interrupted the animation by pausing, moving offscreen and simulating a hidden tab. No editor text was stored in browser storage or sent over the network. Test mobile keyboard positioning on a physical device.

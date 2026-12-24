@@ -34,3 +34,5 @@ Keep the privacy guide reachable directly without sign-in. Preserve `privacy.htm
 ## Landing page motion
 
 - Keep the two 19 and 23 second drifting layers under one stationary 180 px grain tile at 17% opacity. The masthead shares the sky. Use the original C3 paths, a 2× pixel ratio ceiling and the slower resting phase. Check the finished still on interruption.
+
+- In the private editor, clear the value before showing the letter release. Use visible grapheme clusters only, up to 220. Complete the release immediately on close, pause, reduced motion, loss of visibility or missing browser support. Never persist or transmit the text. Keep the removal confirmation for previously kept writing.
