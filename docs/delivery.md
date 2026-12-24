@@ -9,6 +9,6 @@
 
 ## This project's delivery record
 
-Record the chosen release path, verification and approval roles, and the actual branch and environment names here after discovery. Link the project's own board and views if it uses GitHub Projects.
+The owner maintains [Statify](https://github.com/theharithsa/statify) and [its project](https://github.com/users/theharithsa/projects/10). The public website ships from issue-linked, checked pull requests to main by source revision. Use the [Firebase Hosting guide](firebase-hosting.md) for the deployment job, trigger restrictions, live checks and recovery. Website delivery, backend releases and Play availability are separate decisions.
 
 Use the [release walkthrough](promotion-walkthrough.md) for a staged application or package.

@@ -2,6 +2,18 @@
 (() => {
   'use strict';
 
+  // Activate only after TLS and the Firebase release have both been checked.
+  // Each document supplies its own fixed path. Keep fragments such as #delete-account.
+  if (location.origin === 'https://theharithsa.github.io' &&
+      document.querySelector('meta[name="statify-forward"]')) {
+    const page = new URL(document.querySelector('link[rel=canonical]').href);
+    if (page.origin === 'https://statify.today') {
+      page.hash = location.hash;
+      location.replace(page.href);
+      return;
+    }
+  }
+
   const samples = [
     {
       "topic": "Nature",
@@ -129,8 +141,42 @@
     };
   });
 
-  function showEdition(index) {
+  // Stagger the artwork, line and optional article only on an intentional switch.
+  // Reversal replaces the preceding gesture. Content is always present in the DOM.
+  const step = 42;
+  const settle = {duration:340, easing:'cubic-bezier(.23,1,.32,1)', fill:'backwards'};
+  const motionGroup = new Set();
+  const canMove = () => !reduced.matches && root.dataset.motion !== 'off';
+  function stopTransitions() {
+    for (const effect of motionGroup) effect.cancel();
+    motionGroup.clear();
+  }
+  function reveal(section, direction, event) {
+    stopTransitions();
+    if (!canMove() || !event?.detail || !section.animate) return;
+    const nodes = section.querySelectorAll('canvas, .thought, .story:not([hidden])');
+    nodes.forEach((node, n) => {
+      const animation = node.animate([
+        {opacity:.18, transform:'translateY(' + direction * (n ? 10 : 5) + 'px)'},
+        {opacity:1, transform:'none'}
+      ], {...settle, delay:n * step});
+      motionGroup.add(animation);
+      animation.onfinish = () => motionGroup.delete(animation);
+    });
+  }
+  reduced.addEventListener('change', stopTransitions);
+  motion.addEventListener('click', stopTransitions);
+  window.addEventListener('pagehide', stopTransitions);
+  const clock = document.querySelectorAll('.clock');
+  const switcher = get('#switcher');
+  switcher.hidden = false;
+  function showEdition(index, event) {
+    const previous = current;
     current = index;
+    today.dataset.time = index;
+    window.statifyFlight?.setEvening(index === 1);
+    switcher.querySelectorAll('button').forEach((button, n) =>
+      button.setAttribute('aria-pressed', n === index));
     updateStory(today, samples[current]);
     const edition = periods[index];
     get('#today canvas').dataset.orbit = edition.orbit;
@@ -140,9 +186,11 @@
     get('.next').textContent = 'Next edition at ' + periods[(index + 1) % periods.length].time;
     buttons.forEach((button, n) => button.setAttribute('aria-pressed', n === index));
     updateVotes();
+    if (index !== previous) reveal(today, index - previous, event);
   }
 
-  function showHistory(index) {
+  function showHistory(index, event) {
+    const direction = index - past;
     past = index;
     const item = archive[index];
     const edition = periods[item.period];
@@ -153,15 +201,24 @@
     get('.pager span').textContent = (index + 1) + ' / ' + archive.length;
     pager[0].disabled = index === 0;
     pager[1].disabled = index === archive.length - 1;
+    if (direction) reveal(history, direction, event);
   }
 
   showEdition(0);
   showHistory(0);
   for (const control of document.querySelectorAll('.feedback,.times,.pager,.share')) control.hidden = false;
-  buttons.forEach((button, n) => { button.onclick = () => showEdition(n); });
-  get('.next').onclick = () => showEdition((current + 1) % periods.length);
-  pager[0].onclick = () => showHistory(past - 1);
-  pager[1].onclick = () => showHistory(past + 1);
+  clock.forEach((link, index) => {
+    link.onclick = () => showEdition(index);
+    link.onpointerenter = () => { if (canMove()) window.statifyFlight?.setEvening(index === 1); };
+    link.onpointerleave = () => window.statifyFlight?.setEvening(current === 1);
+  });
+  for (const button of [...buttons, ...switcher.querySelectorAll('button')]) {
+    const index = button.dataset.time === undefined ? buttons.indexOf(button) : Number(button.dataset.time);
+    button.onclick = event => showEdition(index, event);
+  }
+  get('.next').onclick = event => showEdition((current + 1) % periods.length, event);
+  pager[0].onclick = event => showHistory(past - 1, event);
+  pager[1].onclick = event => showHistory(past + 1, event);
 
   const reader = get('#reader');
   for (const section of [today, history]) {
@@ -266,7 +323,7 @@
       slot = periods[section === today ? current : archive[past].period].orbit;
       thought = section.querySelector('.thought').textContent;
       card.setAttribute('aria-label', thought + ' — Statify');
-      inverted = isDark();
+      inverted = section === today ? current === 1 : isDark();
       editor.showModal();
       setFormat(formats[0]);
     };

@@ -24,11 +24,11 @@
       ]
     },
     "technical": {
-      "intro": "How the Android 0.4.0 beta and backend 0.2.0 prepare two editions a day, reuse article summaries and keep your own words on your phone.",
+      "intro": "How the Android beta and backend 0.2.0 prepare two editions a day, reuse article summaries and keep your own words on your phone.",
       "sections": [
         [
           "What the public site does",
-          "The preview uses fictional samples and runs independently of Firebase. The website does not collect location or send your feedback to the app. Its original video shows an earlier design."
+          "Firebase Hosting serves the preview at statify.today. The samples run in your browser without contacting the account or news services. The website does not collect location or send your feedback to the app. Its original video shows an earlier design."
         ]
       ]
     },
@@ -110,11 +110,11 @@
       ]
     },
     "pipeline": {
-      "intro": "GitHub Actions builds this site from reviewed HTML, styles, scripts, guide text and selected media. GitHub Pages hosts the result.",
+      "intro": "GitHub Actions builds this site from reviewed HTML, styles, scripts, guide text and selected media. Firebase Hosting serves the result on statify.today.",
       "sections": [
         [
           "Preview locally",
-          "Run python3.12 scripts/build_public_docs.py --output dist/statify --publish-for theharithsa/statify with an empty output directory. Serve dist on localhost and open /statify/."
+          "Run python3.12 scripts/build_public_docs.py --hosting --output dist/public-docs --publish-for theharithsa/statify with an empty output directory. Serve dist/public-docs on localhost and open the root page."
         ],
         [
           "After publication",
@@ -128,17 +128,17 @@
         ],
         [
           "Package",
-          "Upload the resulting Pages artifact for review on the pull request."
+          "Pull requests check the public package and the API routes. On main, the workflow packages only the built site for deployment."
         ],
         [
           "Publish",
-          "The default branch deploys the built artifact through the GitHub Pages environment."
+          "A separate job uses a short-lived identity to deploy the checked files to Firebase Hosting. It verifies the source revision, recovery page and rejection of an unsigned API request."
         ]
       ],
       "links": [
         [
           "Website workflow",
-          "https://github.com/theharithsa/statify/actions/workflows/product-pages.yml"
+          "https://github.com/theharithsa/statify/actions/workflows/firebase-hosting.yml"
         ]
       ]
     },
@@ -195,7 +195,7 @@
         ],
         [
           "Hosting and sharing",
-          "GitHub Pages handles requests to this site. GitHub logs visitor IP addresses for security. A downloaded image stays wherever you save it. If you choose another app to share a file, that app handles the image."
+          "Firebase Hosting serves statify.today, including guides and routes to the Android app’s services. Google processes network information such as your IP address to deliver those requests. GitHub Pages handles visits to the earlier website address and logs IP addresses for security. A downloaded image stays wherever you save it. If you choose another app to share a file, that app handles the image."
         ]
       ],
       "links": [

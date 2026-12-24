@@ -17,3 +17,7 @@ Issue #6 adds privacy to the builder’s explicit fragment list at the 5935788 b
 Issue #8 extends the public documentation checks at base 13d5fc3. The eight local public documentation tests passed, including the Android support alias and separate learning and account deletion links. The builder and publishing workflow are unchanged. Compare the deployed learning and privacy pages with the merged revision.
 
 Issue #10 starts from website base 4524485. Updated the generated title and metadata and added package checks for the two edition samples, versioned app guidance, cloud history controls and the Android releases link. The local package build, link checks and 67 tests passed. The existing public file allowlist, source revision marker and publishing workflow remain in force. Compare the PR’s aggregate check and deployed home and privacy pages with the actual candidate.
+
+## Firebase Hosting and the new home
+
+[Issue 12](https://github.com/theharithsa/statify/issues/12) starts from `074e1d6`. The root build packages nine guides, the C3 flight and the sample reader. Local Chromium checks passed at 320, 396 and 1366 pixels, with a separate no-script path. Validate the root and legacy builds independently. Use [the runbook](../../docs/firebase-hosting.md) for live checks, deployment identity and rollback. Track TLS, all 13 unsigned requests and the Android rollout separately. The [Android change](https://github.com/theharithsa/statify-mobile-android/issues/18) keeps Google and publisher traffic separate.

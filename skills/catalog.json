@@ -105,7 +105,7 @@
       "id": "service-website",
       "kind": "service",
       "path": "skills/service-website/SKILL.md",
-      "description": "Maintain the Statify preview, guides and approved Android design assets. Use for changes to site content, browser behavior and Pages verification.",
+      "description": "Maintain the Statify preview, guides and approved Android design assets. Use for changes to site content, browser behavior and Firebase Hosting verification.",
       "dependsOn": [
         "project-implementation",
         "project-testing",
@@ -128,7 +128,9 @@
         "scripts/check_docs_impact.py",
         "scripts/build_public_docs.py",
         "scripts/add_service_skill.py",
-        "scripts/repository_ruleset.py"
+        "scripts/repository_ruleset.py",
+        "scripts/verify_hosting.py",
+        ".github/workflows/firebase-hosting.yml"
       ],
       "owner": "theharithsa",
       "status": "active",
@@ -143,7 +145,7 @@
         "sh scripts/check.sh"
       ],
       "continuation": "skills/service-foundation-tooling/continuation.md",
-      "lastReviewedRevision": "45244851b28f98bd1821e4658135e647309022ae"
+      "lastReviewedRevision": "074e1d6b39bbfbd002a1d07087efce7a148e5c05"
     },
     {
       "id": "website",
@@ -154,7 +156,8 @@
       "entrypoints": [
         "site/index.html",
         "site/statify.js",
-        "site/orbit.js"
+        "site/orbit.js",
+        "site/flight.js"
       ],
       "owner": "theharithsa",
       "status": "active",
@@ -165,11 +168,11 @@
         "docs/public-guides.json"
       ],
       "testCommands": [
-        "python3.12 scripts/build_public_docs.py --publish-for theharithsa/statify",
+        "python3.12 scripts/build_public_docs.py --hosting --publish-for theharithsa/statify",
         "PYTHON=python3.12 sh scripts/check.sh"
       ],
       "continuation": "skills/service-website/continuation.md",
-      "lastReviewedRevision": "45244851b28f98bd1821e4658135e647309022ae"
+      "lastReviewedRevision": "074e1d6b39bbfbd002a1d07087efce7a148e5c05"
     }
   ]
 }

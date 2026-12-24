@@ -1,13 +1,15 @@
 ---
 name: service-website
-description: Maintain the Statify preview, guides and approved Android design assets. Use for changes to site content, browser behavior and Pages verification.
+description: Maintain the Statify preview, guides and approved Android design assets. Use for changes to site content, browser behavior and Firebase Hosting verification.
 ---
 
 # Statify website
 
-The repository owner `theharithsa` maintains this static GitHub Pages site. Read the [catalog](../catalog.json), [continuation](continuation.md) and [service contract](../../.agents/skills/app-launchpad/references/services.md). The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own release process.
+The repository owner `theharithsa` maintains the public site at statify.today. Read the [catalog](../catalog.json), [continuation](continuation.md) and [service contract](../../.agents/skills/app-launchpad/references/services.md). The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own release process.
 
 ## Change the preview
+
+- Keep the landing page’s C3 flight in `site/flight.js`. Link the two clock controls to the corresponding Android sample. A time change affects the preview and its share image independently from the document theme. Pause motion on request, in background tabs, outside the viewport and under reduced motion. Check both clock shortcuts, rapid reversals, keyboard focus, the guide and a no-script sample before release.
 
 - Edit `site/index.html`, `site/landing.css` and `site/statify.js` together when changing the preview. Use one thought at 6 am and 6 pm. The two fictional samples include short briefs. The last History sample has a thought alone. Preserve the static morning sample when JavaScript is unavailable.
 - Use the [Android design source](https://github.com/theharithsa/statify-mobile-android/tree/ebf98bd8b01eb391a3dc686c4bc99d24652b5598) for the black and white C3 butterfly, Plus Jakarta Sans fonts, PDF and walkthrough in `site/media/`. Preserve the [font license](../../site/media/OFL-PlusJakartaSans.txt). Keep new files out of the public media directory until reviewed.
@@ -24,7 +26,7 @@ For each app rollout, compare the product steps, history switches, private lines
 
 1. Use Python 3.12 and a POSIX shell. Run `PYTHON=python3.12 sh scripts/check.sh` and `python3.12 scripts/build_public_docs.py --publish-for theharithsa/statify`. The [public site tests](../../tests/test_public_docs.py) exercise package contents and broken links. Use the [README](../../README.md) to serve a fresh build locally.
 2. At desktop and phone widths, change editions, open a story, check feedback and sharing with fictional content, switch themes and pause motion. Check keyboard focus and reduced motion. Open the guides, PDF, video and recovery page. Confirm the network panel shows no request to a learning service.
-3. Review the package on the issue-linked PR. The [Pages workflow](../../.github/workflows/product-pages.yml) deploys the default-branch artifact through the `github-pages` environment. No product secrets are needed.
-4. Verify the deployed revision in the `source-revision` metadata on the [homepage](https://theharithsa.github.io/statify/) and [a nested guide](https://theharithsa.github.io/statify/docs/technical.html). Repeat the affected browser checks. If a published change breaks the site, revert it through review, rebuild and recheck the deployed revision. Use the workflow run and browser observations for evidence.
+3. Review the package on the issue-linked PR. The [Hosting workflow](../../.github/workflows/firebase-hosting.yml) deploys the root build using an identity scoped to main. Check the [delivery guide](../../docs/firebase-hosting.md) and old Pages addresses separately.
+4. Verify the deployed revision in the `source-revision` metadata on the [homepage](https://statify.today/) and [a nested guide](https://statify.today/docs/technical.html). Repeat the affected browser checks. If a published change breaks the site, revert it through review, rebuild and recheck the deployed revision. Use the workflow run and browser observations for evidence.
 
 Keep the privacy guide reachable directly without sign-in. Preserve `privacy.html#delete-account` for full removal and both `#support` and Android’s `#contact` for support. Keep `learning.html#control` available for people who want to erase learned preferences and keep their account. Check the Android settings path, retry button, retained data and cleanup timing against the current app and service. Verify both visible addresses and email links against the authorized Play contact. Keep separate subjects for the two deletion requests. Check these pages without an app or website login. Separate fictional website behaviour from the Google-authenticated Android client. Check active collection, retention, sharing, personal learning, publisher and weather credits against the deployed version at each rollout.
