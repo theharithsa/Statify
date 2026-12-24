@@ -1,5 +1,12 @@
 # Statify tooling continuation
 
+## Website usage controls
+
+The local follow-up to `7b8d41d610f9a5c39aa5b7c7aa78494ffa8820b3` addresses a failed preference write that could re-enable measurement after an offline withdrawal. The switch now explains storage failures. In a disposable Chromium context, the [browser regression suite](../../qa/usage.cjs) passed keyboard activation, cross-tab withdrawal with a genuinely full quota, complete denial of writes and removal, simulated page restoration and reload. The Hosting emulator used local responses and stub providers. Both public package builds passed, as did all 82 foundation tests. The footer switch and status message fit in 16 keyboard checks across widths of 320 and 1280 pixels, light and dark appearance, home, Studio, Privacy and the recovery page. Check the reviewed commit and regional privacy requirements before publication. Live delivery and ingestion are separate checks.
+
+For [issue 36](https://github.com/theharithsa/statify/issues/36) keep [measurement](../../docs/usage.md) isolated from all writing and sample choices. Build both targets. Keep the measurement document exclusive to Hosting and its narrow CSP separate from the parent. Verify both origins against the local Hosting emulator and preserve the 13 production rewrites. Confirm the [browser tests](../../qa/usage.cjs) and rerun them on the reviewed head before deploying. Only the preceding website revision was authorized for publication.
+
+
 [Website issue 1](https://github.com/theharithsa/statify/issues/1) covers adoption of the [App Launchpad 1.20.0 source](https://github.com/theharithsa/app-launchpad-template/tree/ca35d3a7728cf3b42d1317639dc1c9efc7b8f6d7) in the public website repository. The inspected base is `fca7e52d609a9543ee4d370920f160336867873b`.
 
 The [catalog](../catalog.json) registers the website and tooling with separate responsibilities. The foundation fixture copies the active website entrypoints without duplicating video and PDF assets for every catalog test. The public builder uses the Statify manifest, media and guide fragments. The existing Pages workflow handles deployment.

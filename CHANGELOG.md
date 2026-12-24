@@ -7,6 +7,10 @@
 
 ## [Unreleased]
 
+- Kept website analytics off after offline withdrawal, including when the browser runs out of storage. The footer now explains the default, browser privacy controls and any unsaved change.
+- Added a browser-wide analytics switch, an isolated frame for performance monitoring and Google Analytics, and an updated privacy guide. Private writing, category choices and reactions stay outside measurement.
+- Kept the deployed site at [the approved tour](https://github.com/theharithsa/statify/pull/35). See the [review notes](docs/usage.md) for validation and recovery.
+
 ### Changed
 
 - [Issue 10](https://github.com/theharithsa/statify/issues/10) updates the Android 0.4.0 beta guides for two daily thoughts, optional nearby reporting, shared briefs and publisher links. The preview now uses morning and evening artwork and includes an edition without a story.

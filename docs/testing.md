@@ -1,5 +1,7 @@
 # Foundation checks
 
+For [website analytics](usage.md), build the [Hosting target](firebase-hosting.md) with Python 3.12, serve it in a Firebase demo Hosting emulator and run `HOSTING_EMULATOR=http://127.0.0.1:5002 node qa/usage.cjs`. Substitute the emulator port. Use Node.js with `playwright-core` and set `CHROMIUM` to the installed browser executable. The suite stubs the providers and tests revocation in an isolated browser context, including full storage and offline operation.
+
 Use the [supported Python version](../pyproject.toml) and a POSIX shell (Git Bash or WSL on Windows). The foundation scripts use the standard library. CI checks the minimum and latest stable Python on Windows and Linux, and runs pinned Ruff and actionlint.
 Git is needed for revision diagnostics and their tests. The required `foundation`
 check aggregates Linux and Windows jobs; both must pass. Each job runs with

@@ -1,5 +1,8 @@
 # Publishing Statify to Firebase Hosting
 
+Check the [usage controls and isolated frame](usage.md) before enabling the proposed analytics build. Keep both hosts on the same deployment and verify their distinct roles.
+
+
 [statify.today](https://statify.today/) is the public site for Statify. The [app guide](https://statify.today/docs/product.html) and [privacy controls](https://statify.today/docs/privacy.html#cloud-history) work without signing in. The [Pages workflow](../.github/workflows/product-pages.yml) keeps previous links under `/statify/` available.
 
 ## Check a change

@@ -203,7 +203,11 @@
         ],
         [
           "While you browse",
-          "The preview keeps your writing, reactions and sample selections only in page memory. Leaving or reloading the page clears them. Session storage remembers your theme, motion preference and whether the welcome animation has played in this tab. The preview does not submit your writing or add you to a real count. There are no Statify analytics or advertising scripts."
+          "The preview keeps your writing, reactions and sample selections only in page memory. Leaving or reloading the page clears them. Session storage remembers your theme, motion preference and whether the welcome animation has played in this tab. The preview does not submit your writing or add you to a real count. We measure visits, performance and a few controls such as the theme and card preview. Analytics starts automatically on statify.today when your browser allows it. Switch it off in any footer, even offline. We save the setting and a setup flag in this browser. We respect Global Privacy Control and Do Not Track. If your browser blocks saving a change, the footer tells you. We keep analytics off in this tab and try to save your choice again when storage returns. Clearing site data resets the setting. A separate frame on our Firebase Hosting domain runs Google Analytics and performance monitoring. These services may use cookies, session or device identifiers and network information. They cannot see the writing area. We exclude writing, personal choices, reactions, participation and replay. We do not use this data for ads."
+        ],
+        [
+          "Android usage analytics",
+          "The upcoming Android version measures app reliability, timings and general feature use by default. Turn off usage analytics in Settings on that device. This choice is separate from cloud history and learning. Analytics may use an app installation or session identifier. We exclude your account details, city, writing, selected categories, reactions and participation. We do not record your screen."
         ],
         [
           "Hosting and sharing",

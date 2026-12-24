@@ -1,5 +1,8 @@
 # Statify
 
+The [website measurement change](docs/usage.md) is in review. The published Android guides and the app release have separate deployment steps.
+
+
 Statify offers a thought each morning and evening. The Android beta includes private notes and saved thoughts. The website also previews a shared pause. Explore the [interactive preview](https://statify.today/) or [start with the app guide](https://statify.today/docs/product.html). This repository owns the public website and documentation. The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own releases.
 
 ## Android internal beta

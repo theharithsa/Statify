@@ -1,5 +1,12 @@
 # Statify website continuation
 
+## Website usage controls
+
+The local follow-up to `7b8d41d610f9a5c39aa5b7c7aa78494ffa8820b3` addresses a failed preference write that could re-enable measurement after an offline withdrawal. The switch now explains storage failures. In a disposable Chromium context, the [browser regression suite](../../qa/usage.cjs) passed keyboard activation, cross-tab withdrawal with a genuinely full quota, complete denial of writes and removal, simulated page restoration and reload. The Hosting emulator used local responses and stub providers. Both public package builds passed, as did all 82 foundation tests. The footer switch and status message fit in 16 keyboard checks across widths of 320 and 1280 pixels, light and dark appearance, home, Studio, Privacy and the recovery page. Check the reviewed commit and regional privacy requirements before publication. Live delivery and ingestion are separate checks.
+
+For [issue 36](https://github.com/theharithsa/statify/issues/36) keep [measurement](../../docs/usage.md) isolated from all writing and sample choices. Maintain the visible switch on the homepage, guides, error pages and Studio. Test real keyboard access, both themes, cross-tab withdrawal, tracking protection and a private canary. Never derive event names from markup or values. Confirm the [browser tests](../../qa/usage.cjs) and rerun them on the reviewed head before deploying. Only the preceding website revision was authorized for publication.
+
+
 [Website issue 1](https://github.com/theharithsa/statify/issues/1) tracks the landing page and guides on the [Statify Project](https://github.com/users/theharithsa/projects/10). [Android PR 3](https://github.com/theharithsa/statify-mobile-android/pull/3) belongs to the separate Android repository.
 
 The initial website base is `fca7e52d609a9543ee4d370920f160336867873b`. The design source is [Android revision ebf98bd](https://github.com/theharithsa/statify-mobile-android/tree/ebf98bd8b01eb391a3dc686c4bc99d24652b5598). Local Git object comparisons matched both C3 marks, both fonts and the PDF to that source. The site includes a smaller web copy of the walkthrough. The canvas reproduces the Android contours and history ribbon. The product guide distinguishes the Android preview from the proposed backend and optional training data collection.
@@ -10,7 +17,7 @@ The local working tree passed `python3.12 scripts/build_public_docs.py --publish
 
 - Verify the [website skill](SKILL.md) browser journeys on the candidate package. Check mobile and desktop layouts, keyboard behavior, article and sharing controls, theme, motion and recovery links.
 - Confirm the website PR, package, merge and Pages deployment from their own GitHub records. Compare the live homepage and nested guide revision with the deployed commit. Track remaining intake and protection checks in [issue 2](https://github.com/theharithsa/statify/issues/2).
-- No runtime telemetry, cloud model or user data ingestion is enabled by this website. Any app data processing, retention periods and provider selection in the guides remain design decisions for future review.
+- The original preview did not enable runtime telemetry, a cloud model or user data ingestion. Any app data processing, retention periods and provider selection in the guides remain design decisions for future review.
 
 Issue #4 covers the Android closed-test policy update. Check the direct privacy page and account deletion instructions after publishing. The site remains a static preview. Keep the original recording clearly described as historical.
 

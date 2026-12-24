@@ -145,7 +145,7 @@
         "sh scripts/check.sh"
       ],
       "continuation": "skills/service-foundation-tooling/continuation.md",
-      "lastReviewedRevision": "48528d11d918a98b6f628ffcb62d74bedfc73f1c"
+      "lastReviewedRevision": "7b8d41d610f9a5c39aa5b7c7aa78494ffa8820b3"
     },
     {
       "id": "website",
@@ -155,6 +155,9 @@
       ],
       "entrypoints": [
         "site/index.html",
+        "site/usage.js",
+        "site/measure.html",
+        "site/measure.js",
         "site/journey.css",
         "site/journey.js",
         "site/statify.js",
@@ -175,10 +178,11 @@
       ],
       "testCommands": [
         "python3.12 scripts/build_public_docs.py --hosting --publish-for theharithsa/statify",
-        "PYTHON=python3.12 sh scripts/check.sh"
+        "PYTHON=python3.12 sh scripts/check.sh",
+        "node qa/usage.cjs"
       ],
       "continuation": "skills/service-website/continuation.md",
-      "lastReviewedRevision": "48528d11d918a98b6f628ffcb62d74bedfc73f1c"
+      "lastReviewedRevision": "7b8d41d610f9a5c39aa5b7c7aa78494ffa8820b3"
     }
   ]
 }
