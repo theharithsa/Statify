@@ -319,3 +319,5 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
 .home .clock svg,.home .header svg{paint-order:normal}
 .atmosphere::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(transparent 35%,#0a143044);opacity:var(--night)}
 .home :is(.aside,.read-more,.footer) a:hover{opacity:1;text-decoration:underline}
+
+#promise span{display:inline-block}

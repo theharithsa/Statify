@@ -43,3 +43,7 @@ Built the root-mounted preview and inspected 320, 390 and 1280 px Chromium rende
 ## Local edition and crossfade · #21
 
 Tested the initial sky at 05:00, 06:00, 17:00 and 18:00 in fresh Chromium tabs. Changing the clock fades the visible sky and adjacent sections. Pause removed the transition immediately. Inspected both changes of direction at 390 px. Verify the ink during the transition and with an explicit theme override on device.
+
+## First visit · #22
+
+Checked the opening in Chromium at 390 px. The title starts after the trace and has four 130 ms steps. Pausing made the title visible immediately and reloading the tab skipped the entrance. Added a later arrival for the two accompanying elements to prevent a gap between the butterfly and button. Focusing a control completes the arrival. No persistent reader identifier.

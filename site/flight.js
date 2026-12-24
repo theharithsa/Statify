@@ -35,7 +35,53 @@
   new IntersectionObserver(entries => {
     inView = entries[entries.length - 1].isIntersecting;
     drift();
+    if (started && (document.hidden || !visible || paused || reduced.matches ||
+        root.dataset.motion === 'off')) complete();
   }).observe(field);
+
+  const heading = document.querySelector('#promise');
+  let firstVisit = true, started = false;
+  try { firstVisit = !sessionStorage.getItem('statify-arrived'); } catch { /* Page lifetime only. */ }
+  const entrances = new Set();
+  let trace = 1;
+  function complete() {
+    trace = 1;
+    for (const animation of entrances) animation.cancel();
+    entrances.clear();
+  }
+  function arrive(moving) {
+    started = true;
+    try { sessionStorage.setItem('statify-arrived', '1'); } catch { /* Optional. */ }
+    if (!moving || !firstVisit || !heading?.animate || location.hash || scrollY > 0) return;
+    const words = heading.textContent.trim().split(' ');
+    const fragment = document.createDocumentFragment();
+    words.forEach((word, i) => {
+      const span = document.createElement('span');
+      span.textContent = word;
+      if (i) fragment.append(' ');
+      fragment.append(span);
+      const effect = span.animate([
+        {opacity:0,transform:'translateY(.55em)'}, {opacity:1,transform:'translateY(0)'}
+      ], {delay:1350 + i * 130, duration:1100, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'});
+      entrances.add(effect);
+      effect.onfinish = () => entrances.delete(effect);
+    });
+    heading.replaceChildren(fragment);
+    for (const [index, element] of document.querySelectorAll('.welcome p,.enter').entries()) {
+      const effect = element.animate([
+        {opacity:0, transform:'translateY(10px)'}, {opacity:1, transform:'translateY(0)'}
+      ], {duration:850, delay:1910 + index * 140, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'});
+      entrances.add(effect);
+      effect.onfinish = () => entrances.delete(effect);
+    }
+    trace = 0;
+  }
+  // Each subpath starts at the body, so the same dash traces both wings outwards.
+  function contour(length) {
+    if (trace < 1) ctx.setLineDash([length * (1 - (1 - trace) ** 2), length + 1]);
+    ctx.stroke();
+    if (trace < 1) ctx.setLineDash([]);
+  }
 
   // A single edge is a family of cubic curves. The trailing edge flexes
   // after the leading edge, with the largest change at the far tip.
@@ -74,7 +120,7 @@
         5 + 47*u, -5 - 41*u
       );
     }
-    ctx.stroke();
+    contour(690);
 
     // A shorter, rounder loop beneath it opens on the return stroke.
     ctx.beginPath();
@@ -94,11 +140,11 @@
         8 + 50*u, 1 + 19*u
       );
     }
-    ctx.stroke();
+    contour(465);
     ctx.beginPath();
     ctx.moveTo(1, -12);
     ctx.quadraticCurveTo(5, -54, 20 + 3*beat, -70 + .6*flex);
-    ctx.stroke();
+    contour(80);
     ctx.restore();
   }
 
@@ -107,7 +153,7 @@
     const pulse = (time * .17) % 1;
     for (let i = 0; i < 3; ++i) {
       const p = (pulse + i/3 + .1) % 1;
-      ctx.globalAlpha = .53 * sin(PI * p);
+      ctx.globalAlpha = .53 * sin(PI * p) * trace;
       ctx.beginPath();
       ctx.ellipse(0, 0, 18 + p*159, 2 + p*16, 0, 0, turn);
       ctx.stroke();
@@ -137,8 +183,11 @@
     frame = 0;
     if (!visible || document.hidden) return;
     const moving = !paused && !reduced.matches && root.dataset.motion !== 'off';
+    if (!started) arrive(moving);
+    if (!moving) complete();
     const delta = last === null ? 0 : Math.min((now - last) / 1000, .05);
     if (moving) {
+      trace = Math.min(1, trace + delta / 1.2);
       time += delta;
       // Ease from the current pose even if the reader reverses direction.
       dusk += (Number(evening) - dusk) * (1 - Math.exp(-delta * 6));
@@ -152,6 +201,8 @@
 
   function sync() {
     drift();
+    if (started && (document.hidden || !visible || paused || reduced.matches ||
+        root.dataset.motion === 'off')) complete();
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
     last = null;
@@ -162,6 +213,10 @@
     visible = entries[entries.length - 1].isIntersecting;
     sync();
   }).observe(canvas);
+  new IntersectionObserver(entries => {
+    if (!entries[entries.length - 1].isIntersecting && started) complete();
+  }).observe(heading);
+  document.querySelector('.welcome').addEventListener('focusin', complete);
   new ResizeObserver(([entry]) => {
     const ratio = Math.min(devicePixelRatio, 2);
     const width = Math.round(entry.contentRect.width * ratio);
@@ -183,7 +238,7 @@
   });
 
   window.statifyFlight = {
-    setEvening(value) { evening = Boolean(value); sync(); },
+    setEvening(value) { if (started) complete(); evening = Boolean(value); sync(); },
     setPaused(value) { paused = Boolean(value); sync(); }
   };
 })();
