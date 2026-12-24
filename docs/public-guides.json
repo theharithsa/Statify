@@ -1,116 +1,154 @@
 {
-  "project": "App Launchpad",
+  "project": "Statify",
+  "publicSite": {
+    "repository": "theharithsa/statify",
+    "pagesBase": "/statify/",
+    "actionLabel": "Android on GitHub",
+    "actionUrl": "https://github.com/theharithsa/statify-mobile-android/pull/3",
+    "signInPath": null,
+    "appOrigin": null,
+    "securityReport": "https://github.com/theharithsa/statify/security/advisories/new"
+  },
   "guides": {
     "product": {
-      "intro": "App Launchpad is a GitHub template for starting a project and shipping reviewed changes.",
+      "intro": "One local story and one original thought, four times a day. The Android preview lets you try the experience offline.",
       "sections": [
         [
-          "Start a project",
-          "Create a repository from the template, record the template version, and agree on one user workflow before selecting services."
+          "Share the thought",
+          "Choose Story, Portrait or Square. Invert the colour if you like. Save the PNG or choose a sharing app. The image contains only the thought, the artwork and Statify’s butterfly. Sharing and feedback are hidden on sensitive editions."
         ],
         [
-          "Review a change",
-          "Open an issue with the intended outcome and acceptance criteria. Link the implementation PR and use its checks to see what was verified."
+          "Try a different time",
+          "On the website, choose a time under the headline to see how the shape, weather, thought and story change together. Android has a separate preview in Settings for time of day and sensitive stories."
         ]
       ]
     },
     "technical": {
-      "intro": "The template provides repository tooling and a static site. Generated projects choose their own application stack.",
+      "intro": "This is the proposed service behind four daily editions. The current Android preview reads fictional examples stored on the phone.",
       "sections": [
         [
-          "Repository checks",
-          "Install Python 3.11+, Git and a POSIX shell (Git Bash or WSL on Windows). From a clean clone, run sh scripts/check.sh; on Windows Git Bash use PYTHON=python sh scripts/check.sh. Expect foundation, Markdown links, public docs and unit tests to pass. The required foundation CI check waits for both Linux and Windows; default-encoding warnings fail either platform."
-        ],
+          "When to expand",
+          "Start with one city and human-reviewed stories in a private Firebase environment. Compare results on days with missing weather, delayed reports and serious local events. Verify consistent delivery across devices before extending coverage."
+        ]
+      ]
+    },
+    "learning": {
+      "intro": "A heart on a story and a save on a thought tell us different things. The app should learn the difference.",
+      "sections": [
         [
-          "Publication",
-          "GitHub Releases stores tagged template versions. GitHub Pages can publish the curated site once enabled on the repository."
+          "Before enabling uploads",
+          "Test the entire consent and deletion flow with synthetic accounts. Check that revoked permission blocks a queued event, that retries never count twice and that a deleted sample cannot appear in the next training run. No training endpoint is connected to this website."
         ]
       ]
     },
     "settings": {
-      "intro": "App Launchpad has repository configuration. It has no in-app settings panel.",
+      "intro": "These controls belong to the Android preview. The website has its own light, dark and motion controls.",
       "sections": [
         [
-          "GitHub Pages",
-          "The repository owner enables Pages and selects GitHub Actions as the publishing source. Publication runs from the default branch."
+          "Profile and interests",
+          "Use the profile icon to change your name or interests. Guest and device-lock profiles have separate local settings. Signing out returns to the entry screen."
         ],
         [
-          "Repository protection",
-          "Repository maintainers set the required check and review policy. The foundation check is the template baseline. Update the policy when the project adds its own application checks."
+          "Appearance and movement",
+          "Match the system, choose black or white, or pause the artwork. The animated shapes also follow the device’s reduced motion setting."
         ],
         [
-          "Settings in generated apps",
-          "For each real setting, document its default, who can change it, whether it applies to one account or the whole workspace, and when changes take effect."
+          "Notifications",
+          "The Android preview can show a local test notification after permission. Scheduled cloud reminders are still planned. Turning off notifications will leave reading available."
+        ],
+        [
+          "Privacy and history",
+          "Pause learning to stop new feedback. Clear feedback to reset topic scores. Clear the archive to remove earlier editions. These are separate choices."
+        ],
+        [
+          "Edition previews",
+          "Try midnight, morning, noon or evening, then compare an ordinary edition with the gentler treatment for a sensitive event."
         ]
       ]
     },
     "sdlc": {
-      "intro": "The software development life cycle takes a change from an issue to a verified release.",
+      "intro": "Statify keeps the public website and the Android application in separate repositories. Both use the same C3 butterfly, typefaces and motion.",
       "sections": [
         [
-          "Plan and implement",
-          "Set the expected outcome in an issue. Work on a short-lived branch. Update the affected product, technical, settings, or delivery guide in the same PR."
+          "For a website change",
+          "Start with an issue in statify. Edit the page fragments, styles, scripts or guide text on a branch. Update the website skill and its continuation notes. Describe the documentation impact in the pull request."
         ],
         [
-          "Review and release",
-          "Record the documentation decision and test evidence in the PR. The template uses a checked implementation PR to the default branch. Applications with deployed pre-production verify the release candidate there before a separate promotion PR."
+          "For a mobile change",
+          "Open the issue in statify-mobile-android. Validate the Android build and emulator journeys, then compare each affected screen with the website. Bring approved artwork or copy across in a separate website review."
         ],
         [
-          "Review production documentation",
-          "Before the production release, reconcile the README with the shipped changes and live links. Complete the dated changelog. Confirm that SECURITY.md still describes supported versions, access boundaries and private reporting. Update affected product, technical, settings, SDLC, pipeline and operator guides in the release PR."
-        ],
-        [
-          "Verify the result",
-          "Confirm the published tag or live revision. Follow the changed guides from their live entry points at desktop and phone widths. Record the steps, observed results, source revision, and any gaps. Keep clean-checkout and live evidence separate."
-        ],
-        [
-          "Reconcile released work",
-          "After the tag and release are verified, assign shipped issues and merged PRs to that release milestone. Close the milestone when all intended work is resolved, and verify the state on GitHub. Keep unfinished work visible in its next agreed milestone."
-        ]
-      ]
-    },
-    "pipeline": {
-      "intro": "Follow the GitHub Actions stages from proposed change to published documentation.",
-      "stages": [
-        [
-          "Pull request",
-          "Linux and Windows jobs validate metadata, the documentation decision, public-site links and unit tests with strict encoding warnings. The required foundation gate passes only when both platform jobs succeed."
-        ],
-        [
-          "Review and merge",
-          "The maintainer reviews the current evidence and merges the approved PR into the default branch."
-        ],
-        [
-          "Publish",
-          "On an eligible default-branch change, the Pages workflow builds the curated artifact and publishes it if Pages is enabled."
-        ],
-        [
-          "Verify",
-          "Open the live guides and check the expected revision and changed links."
-        ]
-      ],
-      "sections": [
-        [
-          "When a check fails",
-          "Fix the issue in the PR and check the new revision. If a Pages job fails after merge, review that publishing run and verify the live docs separately."
-        ]
-      ]
-    },
-    "privacy": {
-      "intro": "You can read these pages without creating an App Launchpad account. GitHub hosts the website and the repository.",
-      "sections": [
-        [
-          "When you visit",
-          "These static pages load the published site files. GitHub Pages records visitor IP addresses for security. This starter adds no advertising trackers, analytics scripts or account database."
-        ],
-        [
-          "When you contribute",
-          "Public issues and pull requests display your GitHub profile and the content you submit. Use fictional data in examples. For a private question about personal data in this repository, contact the maintainer through the security reporting form. GitHub handles requests about your GitHub account through its privacy support."
+          "Keep private information out",
+          "Use fictional editions and test accounts. Keep credentials, tokens, user feedback and production exports out of both repositories and all preview files."
         ]
       ],
       "links": [
         [
-          "GitHub Pages and visitor data",
+          "Website source",
+          "https://github.com/theharithsa/statify"
+        ],
+        [
+          "Android design review",
+          "https://github.com/theharithsa/statify-mobile-android/pull/3"
+        ],
+        [
+          "Statify project board",
+          "https://github.com/users/theharithsa/projects/10"
+        ]
+      ]
+    },
+    "pipeline": {
+      "intro": "GitHub Actions builds this site from reviewed HTML, styles, scripts, guide text and selected media. GitHub Pages hosts the result.",
+      "sections": [
+        [
+          "Preview locally",
+          "Run python3.12 scripts/build_public_docs.py --output dist/statify --publish-for theharithsa/statify with an empty output directory. Serve dist on localhost and open /statify/."
+        ],
+        [
+          "After publication",
+          "Check the public homepage and a nested guide against the source revision in their HTML. Verify the recovery page, font files, theme control and article reader. To roll back, revert the change through review and publish the corrected build."
+        ]
+      ],
+      "stages": [
+        [
+          "Validate",
+          "Check the repository identity, curated files, guide structure, local paths and anchor targets."
+        ],
+        [
+          "Package",
+          "Upload the resulting Pages artifact for review on the pull request."
+        ],
+        [
+          "Publish",
+          "The default branch deploys the built artifact through the GitHub Pages environment."
+        ]
+      ],
+      "links": [
+        [
+          "Website workflow",
+          "https://github.com/theharithsa/statify/actions/workflows/product-pages.yml"
+        ]
+      ]
+    },
+    "privacy": {
+      "intro": "The public demo uses fictional content. It does not ask for your location or send your reading choices to Statify.",
+      "sections": [
+        [
+          "While you browse",
+          "Feedback, selected times and sharing previews stay in this page’s memory. Reloading clears them. The light or dark theme and pause setting use session storage in this tab. Fonts and artwork load from this site. There are no Statify analytics or advertising scripts."
+        ],
+        [
+          "Hosting and sharing",
+          "GitHub Pages handles requests to this site. GitHub logs visitor IP addresses for security. A downloaded image stays wherever you save it. If you choose another app to share a file, that app handles the image."
+        ],
+        [
+          "Android and future learning",
+          "The Android preview stores feedback locally. The proposed shared training programme would require separate consent. This website has no connection to a training service."
+        ]
+      ],
+      "links": [
+        [
+          "GitHub Pages data collection",
           "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection"
         ],
         [
@@ -120,60 +158,42 @@
       ]
     },
     "terms": {
-      "intro": "App Launchpad supplies a software template and documentation for maintaining your own repository.",
+      "intro": "Statify is a design preview. All stories and weather examples in the demo are fictional.",
       "sections": [
         [
-          "Using the template",
-          "The repository is available under the MIT License. You can copy and adapt it under its license terms, including keeping the copyright and license notice with substantial copies. The license describes warranty and liability limits."
+          "Using the preview",
+          "For current events, weather warnings or emergency instructions, consult official sources. The reflections are creative writing."
         ],
         [
-          "Your project",
-          "You choose your application’s services, permissions, policies and deployment. Creating a repository through GitHub uses your GitHub account and is subject to GitHub’s terms. Check the contribution guide before submitting changes."
+          "Sharing and reuse",
+          "A shared thought image omits the article and location. The repository contains the code licence. Plus Jakarta Sans is distributed with its SIL Open Font License."
         ]
       ],
       "links": [
         [
-          "Read the MIT License",
-          "https://github.com/theharithsa/app-launchpad-template/blob/main/LICENSE"
-        ],
-        [
-          "Contribution guide",
-          "https://github.com/theharithsa/app-launchpad-template/blob/main/CONTRIBUTING.md"
-        ],
-        [
-          "GitHub terms",
-          "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service"
+          "Website repository",
+          "https://github.com/theharithsa/statify"
         ]
       ]
     },
     "security": {
-      "intro": "Send a suspected vulnerability to the maintainer privately before sharing details publicly.",
+      "intro": "Use the private reporting link below for security concerns about this website.",
       "sections": [
         [
-          "File a private report",
-          "Open the private reporting form below and sign in to GitHub. Include the affected version, the component and the impact. Use a synthetic example and remove credentials and personal information. The maintainer can follow up in the private advisory."
+          "What to include",
+          "Describe the affected page, the browser you used and how to reproduce the problem with fictional data. Remove credentials, device identifiers, account details and location information from screenshots and reports."
         ],
         [
-          "What is covered",
-          "Report problems in the starter, build scripts, workflows and published pages here. For an app created from this template, use that app’s own security contact. The contribution guide covers ordinary bugs and improvements."
+          "Ordinary feedback",
+          "Use a public website issue for typos or visual problems. Keep sensitive reports in the private channel."
         ]
       ],
       "links": [
         [
-          "Repository security policy",
-          "https://github.com/theharithsa/app-launchpad-template/security/policy"
+          "Report a website issue",
+          "https://github.com/theharithsa/statify/issues/new"
         ]
       ]
     }
-  },
-  "publicSite": {
-    "repository": "theharithsa/app-launchpad-template",
-    "pagesBase": "/app-launchpad-template/",
-    "mark": "↗",
-    "actionLabel": "Use the template",
-    "actionUrl": "https://github.com/new?template_owner=theharithsa&template_name=app-launchpad-template",
-    "signInPath": null,
-    "appOrigin": null,
-    "securityReport": "https://github.com/theharithsa/app-launchpad-template/security/advisories/new"
   }
 }

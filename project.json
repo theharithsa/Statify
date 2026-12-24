@@ -1,42 +1,42 @@
 {
   "$schema": "schemas/project.schema.json",
   "schemaVersion": 1,
-  "name": null,
+  "name": "Statify",
   "template": {
     "repository": "theharithsa/app-launchpad-template",
-    "revision": null,
+    "revision": "ca35d3a7728cf3b42d1317639dc1c9efc7b8f6d7",
     "version": "1.20.0"
   },
   "decisions": {
     "product": {
-      "status": "needs-user-input",
-      "value": null,
-      "approval": null
+      "status": "approved",
+      "value": "Use theharithsa/statify for the public Statify website and documentation. Keep the Android application in theharithsa/statify-mobile-android.",
+      "approval": "The owner requested the repository split and reuse of the Android design. The website work is tracked in theharithsa/statify#1."
     },
     "stack": {
-      "status": "needs-user-input",
-      "value": null,
-      "approval": null
+      "status": "approved",
+      "value": "Publish static HTML with CSS and JavaScript for the preview. The existing Python build packages the public files.",
+      "approval": "The owner requested HTML documentation that matches the app. The Pages workflow provides the build tooling."
     },
     "hosting": {
-      "status": "needs-user-input",
-      "value": null,
-      "approval": null
+      "status": "approved",
+      "value": "Publish the public site at https://theharithsa.github.io/statify/ using GitHub Pages.",
+      "approval": "The owner explicitly requested publication on GitHub Pages in the Statify repository."
     },
     "privacy": {
-      "status": "needs-user-input",
-      "value": null,
-      "approval": null
+      "status": "not-applicable",
+      "value": "The public preview holds feedback in memory and theme and motion settings in tab session storage. It has no account, location request or collection of training examples. GitHub handles hosting requests.",
+      "approval": "The requested scope covers a static site and design documentation only. Any future app data collection needs a separate decision."
     },
     "observability": {
-      "status": "needs-user-input",
-      "value": null,
-      "approval": null
+      "status": "not-applicable",
+      "value": "GitHub Actions records package and publication results. The site has no browser analytics or application telemetry.",
+      "approval": "No runtime instrumentation is part of this static publication. No telemetry integration or consent decision is implied."
     },
     "license": {
-      "status": "needs-user-input",
-      "value": null,
-      "approval": null
+      "status": "not-applicable",
+      "value": "Retain the existing MIT license in LICENSE and the separate SIL Open Font License in site/media/OFL-PlusJakartaSans.txt.",
+      "approval": "No license change is requested. The repository and bundled fonts retain their original notices."
     }
   }
 }

@@ -38,13 +38,31 @@ class PublicDocsTests(unittest.TestCase):
                 build(root, output)
             self.assertEqual(
                 {path.name for path in (output / 'docs').iterdir()},
-                {'product.html', 'technical.html', 'settings.html', 'sdlc.html', 'pipeline.html', 'privacy.html', 'terms.html', 'security.html'},
+                {'product.html', 'technical.html', 'learning.html', 'settings.html', 'sdlc.html', 'pipeline.html', 'privacy.html', 'terms.html', 'security.html'},
             )
             self.assertFalse((output / 'internal.html').exists())
             self.assertFalse((output / 'docs/private-runbook.md').exists())
             guide = (output / 'docs/settings.html').read_text(encoding='utf-8')
             self.assertIn('&lt;b&gt;Example&lt;/b&gt;', guide)
             self.assertIn('name="source-revision" content="' + 'a' * 40, guide)
+
+    def test_preview_and_guides_are_distinct_and_complete(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            output = Path(scratch) / 'site'
+            build(ROOT, output, publish_for='theharithsa/statify')
+            home = (output / 'index.html').read_text(encoding='utf-8')
+            self.assertIn('data-orbit="history"', home)
+            self.assertIn('id="today"', home)
+            self.assertIn('docs/learning.html', home)
+            for guide in (output / 'docs').glob('*.html'):
+                self.assertNotIn('id="today"', guide.read_text(encoding='utf-8'))
+            for asset in ('orbit.js', 'statify.js', 'media/Statify-white.svg',
+                          'media/body.ttf', 'media/display.ttf', 'media/OFL-PlusJakartaSans.txt'):
+                self.assertTrue((output / asset).is_file(), asset)
+            learning = (output / 'docs/learning.html').read_text(encoding='utf-8')
+            self.assertIn('id="control"', learning)
+            self.assertIn('id="storage"', learning)
+            self.assertIn('BigQuery', learning)
 
     def test_build_rejects_missing_anchor_without_touching_output(self):
         with tempfile.TemporaryDirectory() as scratch:

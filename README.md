@@ -1,66 +1,40 @@
-# App Launchpad Template
+# Statify
 
-Template version: **1.20.0** · [changelog](docs/template-changelog.md) · [MIT license](LICENSE)
+Statify pairs one local story with one short reflection every six hours. This repository contains the [website](https://theharithsa.github.io/statify/), an interactive preview and the design notes for the proposed service. The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own repository.
 
-See the [production documentation checklist](docs/release-plan.md#production-documentation-review). [SalesDrone](https://github.com/theharithsa/SalesDrone) is an existing app that uses App Launchpad delivery practices.
+## Explore the design
 
-A stack-neutral, **Dynatrace-opinionated** foundation for building and enhancing apps. Choose each product's stack and hosting deliberately; Dynatrace is the chosen observability platform. No tenant or application deployment is preconfigured.
+| Guide | What you can explore |
+| --- | --- |
+| [Product](https://theharithsa.github.io/statify/docs/product.html) | How an edition fits into the day and how the app looks in light and dark mode |
+| [Backend design](https://theharithsa.github.io/statify/docs/technical.html) | How the proposed service would choose a local story, adapt its tone and send a notification |
+| [Learning and data](https://theharithsa.github.io/statify/docs/learning.html) | How feedback changes topic preferences and where optional training data would live |
 
-This template contains repository tooling, agent skills and a static documentation
-starter. It contains no application scaffold. Build the first application slice
-with your chosen stack after [discovery](docs/getting-started.md).
+The preview uses fictional stories and weather. Feedback stays in memory until you reload. Theme and motion preferences last for the browser tab’s session. You can try it without an account, location access or an API key. Publishing these pages creates no Firebase resources and collects no training examples.
 
-## Prerequisites
+The [design PDF](site/media/Statify.pdf) and [web copy of the walkthrough](site/media/Statify.mp4) come from the [Android design revision](https://github.com/theharithsa/statify-mobile-android/tree/ebf98bd8b01eb391a3dc686c4bc99d24652b5598). The site reuses its C3 butterfly, Plus Jakarta Sans and animated linework.
 
-- Python (see the [supported minimum](pyproject.toml)), Git, and a POSIX shell. On Windows, install Python and Git for Windows (including Git Bash), or use WSL with Python and Git installed inside it.
-- [GitHub CLI (`gh`)](https://cli.github.com/) for the repository-creation command below; authenticate with `gh auth login`. The GitHub web template button is an alternative to the CLI.
-- Check `python3 --version` and `git --version` in your shell. In Windows Git Bash, use `python --version` if Python is installed as `python`; run the checks with `PYTHON=python sh scripts/check.sh`. If the command is unavailable, install Python and reopen the shell before continuing.
+## Preview locally
 
-The foundation scripts use the Python standard library; no `pip install` is required.
-
-## Create a project
-
-Confirm the new owner, name, visibility and empty local destination, then use **Use this template → Create a new repository**, or:
+Use Python 3.12, Git and a POSIX shell. Git Bash or WSL works on Windows. The local build uses the Python standard library.
 
 ```sh
-gh repo create OWNER/PROJECT --template theharithsa/app-launchpad-template --private --clone
-cd PROJECT
-sh scripts/check.sh
+git clone https://github.com/theharithsa/statify.git
+cd statify
+PYTHON=python3.12 sh scripts/check.sh
+preview=$(mktemp -d)
+python3.12 scripts/build_public_docs.py --publish-for theharithsa/statify --output "$preview/statify"
+python3.12 -m http.server 8000 --bind 127.0.0.1 --directory "$preview"
 ```
 
-Use public visibility only when approved. Follow [getting started](docs/getting-started.md): record source template version/revision, complete discovery decisions and register each actual service before implementation. Then run the discovery gate:
+Open [the local preview](http://127.0.0.1:8000/statify/). Visit each guide from the landing page and try both themes at a phone width. Stop the server with Ctrl+C. For another build, start with a fresh preview directory. The builder refuses to overwrite an existing site.
 
-```sh
-python3 scripts/check_foundation.py --ready --json
-```
+## Make a change
 
-The gate checks decisions, not application/release readiness. Add real stack-specific build, test and deployment checks for the selected app.
+- Edit the landing page and its browser interactions in [site](site/). Guide content lives in [the guide manifest](docs/public-guides.json) and [HTML fragments](site/guides/).
+- Link your pull request to an issue on the [Statify Project](https://github.com/users/theharithsa/projects/10). Follow the [contribution guide](CONTRIBUTING.md) and update the relevant [service skill](skills/catalog.json) and continuation with checks you ran.
+- The [Pages workflow](.github/workflows/product-pages.yml) packages the public files for review. An eligible default-branch build deploys the artifact when Pages is enabled. Check the [published site](https://theharithsa.github.io/statify/) after delivery.
 
-## What is included
+[Changelog](CHANGELOG.md) · [Report a vulnerability privately](SECURITY.md) · [MIT license](LICENSE) · [Font license](site/media/OFL-PlusJakartaSans.txt)
 
-- [Agent entrypoint](AGENTS.md), tool-specific pointer files and [policy ownership map](docs/policy-map.md).
-- [Visible skills catalog](skills/README.md): design, implementation, tests, deployment, Dynatrace observability, documentation and handoff.
-- Per-service skills/continuation, safe registration tooling and [JSON Schemas](schemas/README.md).
-- [Synthetic worked examples](examples/README.md) for decisions, execution evidence, continuation and a service skill.
-- Issue/agent-brief forms, PR checklist, CI, CODEOWNERS and an opt-in [repository ruleset procedure](docs/repository-ruleset.md).
-- [Ian Xiaohei Illustrations](skills/ian-xiaohei-illustrations/SKILL.md) for useful explanatory images under the [illustration policy](docs/illustrations.md).
-
-## Prepare a public product launch
-
-Use the [product README example](examples/product-readme.md), [contribution guide](CONTRIBUTING.md), [security guide](SECURITY.md), and [public site starter](site/index.html) with common navigation, policy and recovery pages. Follow the [launch procedure](.agents/skills/app-launchpad/references/product-launch.md) to capture real screenshots with synthetic data, prepare a captioned tour or a walkthrough with screenshots, and publish through GitHub Pages.
-
-Build the starter and its five public guides with `python3 scripts/build_public_docs.py --output dist/public-docs` (use an empty output directory). Preview with `python3 -m http.server 8080 --directory dist/public-docs`. Configure GitHub Pages in the generated repository when the content is ready. See the [documentation workflow](.agents/skills/app-launchpad/references/product-launch.md#documentation-on-every-pr).
-
-## Checks and maintenance
-
-Run **`sh scripts/check.sh`** locally and in CI: metadata validation, local Markdown links and safety/contract tests. For machine-readable diagnostics use `python3 scripts/check_foundation.py --json`; `--ready` adds discovery checks. Foundation success does not certify an application's behavior, deployment or tenant signals.
-
-GitHub template generation copies files. Configure the new repository’s settings and adopt later updates separately. Adopt upgrades through reviewed PRs and retain project-specific choices. See [versioning and migration](docs/versioning.md), [delivery](docs/delivery.md) and [service inventory](docs/services.md).
-
-## Licensing
-
-The template is MIT-licensed by Vishruth Harithsa. Bundled Ian Xiaohei Illustrations retains its own [MIT license](skills/ian-xiaohei-illustrations/LICENSE) and [attribution/provenance](skills/ian-xiaohei-illustrations/NOTICE.md). Example PNGs are linked upstream rather than redistributed.
-
-A generated application's license is a separate `needs-user-input` decision. Preserve the template and third-party copyright/license notices for inherited material; when selecting the app's license, retain those notices (for example under `LICENSES/`) and document the app's chosen terms separately. Copying the template does not record an approved license choice for new application code.
-
-[GitHub template documentation](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository)
+Template version: **1.20.0** · [App Launchpad source](https://github.com/theharithsa/app-launchpad-template/tree/ca35d3a7728cf3b42d1317639dc1c9efc7b8f6d7) · [Template history](docs/template-changelog.md)

@@ -1,9 +1,13 @@
-# Foundation tooling continuation
+# Statify tooling continuation
 
-Inherited template tooling is ready for a local foundation check. The new repository's owner, CI results, ruleset and Project settings need their own evidence.
+[Website issue 1](https://github.com/theharithsa/statify/issues/1) covers adoption of the [App Launchpad 1.20.0 source](https://github.com/theharithsa/app-launchpad-template/tree/ca35d3a7728cf3b42d1317639dc1c9efc7b8f6d7) in the public website repository. The inspected base is `fca7e52d609a9543ee4d370920f160336867873b`.
 
-- Run sh scripts/check.sh on the current source. Confirm the required check and branch rules on GitHub if configured.
-- Record the reviewer, source SHA, check links and any pending setup in this file. Set the service owner and status in the catalog after verification.
-- Change tooling through an issue-linked PR. If service registration stops midway, inspect the working tree and active processes before recovering a stale catalog lock.
+The [catalog](../catalog.json) registers the website and tooling with separate responsibilities. The foundation fixture copies the active website entrypoints without duplicating video and PDF assets for every catalog test. The public builder uses the Statify manifest, media and guide fragments. The existing Pages workflow handles deployment.
 
-The v1.20.0 candidate adds the repository skill PR gate, Project sprint intake and Pipeline verification, plus the Android PR workflow example. Check the exact candidate with Foundation and exercise negative cases before applying the examples to downstream apps.
+On the local working tree, `python3.12 scripts/check_foundation.py --ready` passed. With strict encoding warnings, `PYTHON=python3.12 sh scripts/check.sh` passed all 62 tests, including 11 foundation tests and 14 service catalog tests. These results precede the published candidate.
+
+## Review and next checks
+
+- Run the [tooling checks](SKILL.md) on the candidate commit and inspect the PR’s Linux and Windows results. Confirm the package targets `theharithsa/statify`.
+- Verify branch rules and [Project](https://github.com/users/theharithsa/projects/10) intake against GitHub. Use the actual PR, release and Pages records for delivery state. Local validation does not establish deployment or a published version.
+- There is no runtime telemetry or database migration for these tools. If publication fails, inspect the package run, Pages settings and deployment permissions before retrying.
