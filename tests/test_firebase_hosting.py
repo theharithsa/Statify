@@ -76,3 +76,16 @@ class FirebaseHostingTests(unittest.TestCase):
                 smoke.verify_denials('example.invalid', ['getProfile'])
         with patch.object(smoke, 'request', return_value=(401, b'{"error":{"status":"UNAUTHENTICATED"}}')):
             smoke.verify_denials('example.invalid', ['getProfile'])
+
+    def test_a_stale_nested_guide_blocks_the_release_check(self):
+        revision = 'a' * 40
+        marker = f'name="source-revision" content="{revision}"'.encode()
+
+        def deployed(host, path):
+            if path == '/docs/learning.html':
+                return 200, b'old release'
+            return (404 if path.startswith('/api/unknown-') else 200), marker
+
+        with patch.object(smoke, 'request', side_effect=deployed):
+            with self.assertRaisesRegex(ValueError, '/docs/learning.html'):
+                smoke.verify_pages('example.invalid', revision)

@@ -6,6 +6,8 @@ import json
 import re
 import time
 
+from build_public_docs import GUIDES
+
 CALLABLES = (
     'searchCities', 'reportEdition', 'pauseHistory', 'getProfile', 'registerDevice',
     'unregisterDevice', 'updatePreferences', 'currentEdition', 'readArticle',
@@ -28,7 +30,7 @@ def request(host, path, *, post=False):
 
 def verify_pages(host, revision):
     marker = f'name="source-revision" content="{revision}"'.encode()
-    pages = [('/', 200), ('/docs/product.html', 200), ('/docs/privacy.html', 200),
+    pages = [('/', 200), *((f'/docs/{slug}.html', 200) for slug in GUIDES),
              (f'/api/unknown-{revision}', 404)]
     for path, expected in pages:
         status, body = request(host, path)
