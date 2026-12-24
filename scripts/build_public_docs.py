@@ -221,7 +221,7 @@ def build(root, output, hosting=False, publish_for=None):
                 ):
                     raise ValueError(f'{slug}: {field} must contain title and text pairs')
             fragment = ''
-            if slug in ('product', 'technical', 'learning'):
+            if slug in ('product', 'technical', 'learning', 'privacy'):
                 source = root / 'site/guides' / (slug + '.html')
                 if source.is_symlink() or not source.is_file():
                     raise ValueError(f'{slug}: expected a guide fragment')

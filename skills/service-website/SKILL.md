@@ -16,7 +16,7 @@ The repository owner `theharithsa` maintains this static GitHub Pages site. Read
 
 ## Change the guides
 
-Edit [the manifest](../../docs/public-guides.json) for navigation, metadata, sections and links. The product, technical and learning guides also use trusted HTML fragments in `site/guides/`. Review these as public HTML. Use `site/guides.css` for guide styles. Keep links relative to their pages so they work under `/statify/`. Check changes to packaging against the [tooling skill](../service-foundation-tooling/SKILL.md).
+Edit [the manifest](../../docs/public-guides.json) for navigation, metadata, sections and links. The product, technical, learning and privacy guides also use trusted HTML fragments in `site/guides/`. Review these as public HTML. Use `site/guides.css` for guide styles. Keep links relative to their pages so they work under `/statify/`. Check changes to packaging against the [tooling skill](../service-foundation-tooling/SKILL.md).
 
 ## Verify and publish
 
@@ -25,4 +25,4 @@ Edit [the manifest](../../docs/public-guides.json) for navigation, metadata, sec
 3. Review the package on the issue-linked PR. The [Pages workflow](../../.github/workflows/product-pages.yml) deploys the default-branch artifact through the `github-pages` environment. No product secrets are needed.
 4. Verify the deployed revision in the `source-revision` metadata on the [homepage](https://theharithsa.github.io/statify/) and [a nested guide](https://theharithsa.github.io/statify/docs/technical.html). Repeat the affected browser checks. If a published change breaks the site, revert it through review, rebuild and recheck the deployed revision. Use the workflow run and browser observations for evidence.
 
-Keep the privacy guide reachable directly without sign-in. Verify the support address and web deletion request steps against the Android listing. Separate fictional website behaviour from the Google-authenticated Android client. Check active collection, retention, sharing, personal learning, publisher and weather credits against the deployed version at each rollout.
+Keep the privacy guide reachable directly without sign-in. Keep the #delete-account and #support anchors stable in site/guides/privacy.html. Verify both the displayed address and mailto destinations against the authorized Play developer contact, including the deletion subject. Check the page without an app or website login. Separate fictional website behaviour from the Google-authenticated Android client. Check active collection, retention, sharing, personal learning, publisher and weather credits against the deployed version at each rollout.

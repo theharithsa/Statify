@@ -13,3 +13,5 @@ The local working tree passed `python3.12 scripts/build_public_docs.py --publish
 - No runtime telemetry, cloud model or user data ingestion is enabled by this website. Any app data processing, retention periods and provider selection in the guides remain design decisions for future review.
 
 Issue #4 covers the Android closed-test policy update. Check the direct privacy page and account deletion instructions after publishing. The site remains a static preview. Keep the original recording clearly described as historical.
+
+Issue #6 adds the approved developer email for support and off-device deletion. The public policy opens at docs/privacy.html#delete-account, with contact details at #support. These sections and the deletion scope are now in the privacy HTML fragment. The app, technical and learning guides link directly to them. Checked the local package and email links in the public documentation suite. After release, confirm both anchors and the source revision on Pages. Never send a test deletion request against a real account.
