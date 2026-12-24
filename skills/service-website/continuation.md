@@ -11,3 +11,5 @@ The local working tree passed `python3.12 scripts/build_public_docs.py --publish
 - Verify the [website skill](SKILL.md) browser journeys on the candidate package. Check mobile and desktop layouts, keyboard behavior, article and sharing controls, theme, motion and recovery links.
 - Confirm the website PR, package, merge and Pages deployment from their own GitHub records. Compare the live homepage and nested guide revision with the deployed commit. Track remaining intake and protection checks in [issue 2](https://github.com/theharithsa/statify/issues/2).
 - No runtime telemetry, cloud model or user data ingestion is enabled by this website. Any app data processing, retention periods and provider selection in the guides remain design decisions for future review.
+
+Issue #4 covers the Android closed-test policy update. Check the direct privacy page and account deletion instructions after publishing. The site remains a static preview. Keep the original recording clearly described as historical.

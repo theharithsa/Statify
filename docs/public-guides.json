@@ -11,58 +11,58 @@
   },
   "guides": {
     "product": {
-      "intro": "One local story and one original thought, four times a day. The Android preview lets you try the experience offline.",
+      "intro": "Sign in with Google on Android to follow one local story with a matching thought. The public website offers a separate fictional preview.",
       "sections": [
         [
           "Share the thought",
           "Choose Story, Portrait or Square. Invert the colour if you like. Save the PNG or choose a sharing app. The image contains only the thought, the artwork and Statify’s butterfly. Sharing and feedback are hidden on sensitive editions."
         ],
         [
-          "Try a different time",
-          "On the website, choose a time under the headline to see how the shape, weather, thought and story change together. Android has a separate preview in Settings for time of day and sensitive stories."
+          "Time and place",
+          "Statify checks the local clock at midnight, 6 am, noon and 6 pm. You can always choose a city manually. The website lets you try all four times with sample content."
         ]
       ]
     },
     "technical": {
-      "intro": "This is the proposed service behind four daily editions. The current Android preview reads fictional examples stored on the phone.",
+      "intro": "Statify looks for local reports and checks their relevance and tone before choosing a story and a thought.",
       "sections": [
         [
-          "When to expand",
-          "Start with one city and human-reviewed stories in a private Firebase environment. Compare results on days with missing weather, delayed reports and serious local events. Verify consistent delivery across devices before extending coverage."
+          "Coverage",
+          "Local reporting and weather availability vary. Some cities have few reports. When a source, location or safety check fails, an edition may be skipped."
         ]
       ]
     },
     "learning": {
-      "intro": "A heart on a story and a save on a thought tell us different things. The app should learn the difference.",
+      "intro": "You decide whether activity influences future editions. Your personal model stays with your Firebase account.",
       "sections": [
         [
-          "Before enabling uploads",
-          "Test the entire consent and deletion flow with synthetic accounts. Check that revoked permission blocks a queued event, that retries never count twice and that a deleted sample cannot appear in the next training run. No training endpoint is connected to this website."
+          "Shared model training",
+          "Statify does not use your activity to train a shared model. The public demo is separate and keeps your interactions in the page."
         ]
       ]
     },
     "settings": {
-      "intro": "These controls belong to the Android preview. The website has its own light, dark and motion controls.",
+      "intro": "Choose how your Android editions work. The public web preview has separate appearance and motion controls.",
       "sections": [
         [
-          "Profile and interests",
-          "Use the profile icon to change your name or interests. Guest and device-lock profiles have separate local settings. Signing out returns to the entry screen."
+          "Location and interests",
+          "Choose your current city or search manually. Use automatic mode to check again when you open the app. Change your interests or preferred thought style under Personalisation."
         ],
         [
           "Appearance and movement",
           "Match the system, choose black or white, or pause the artwork. The animated shapes also follow the device’s reduced motion setting."
         ],
         [
-          "Notifications",
-          "The Android preview can show a local test notification after permission. Scheduled cloud reminders are still planned. Turning off notifications will leave reading available."
+          "Reminders",
+          "Choose whether to receive a short alert when an edition is ready. Reading works without notification access."
         ],
         [
-          "Privacy and history",
-          "Pause learning to stop new feedback. Clear feedback to reset topic scores. Clear the archive to remove earlier editions. These are separate choices."
+          "Personalisation",
+          "Enable or withdraw learning independently of reminders. Turning it off removes the learned preferences. Clear your local history separately."
         ],
         [
-          "Edition previews",
-          "Try midnight, morning, noon or evening, then compare an ordinary edition with the gentler treatment for a sensitive event."
+          "Account",
+          "Signing out stops reminders on this account. Delete your Statify account to request removal of cloud data. See Privacy for a second way to request deletion."
         ]
       ]
     },
@@ -131,8 +131,44 @@
       ]
     },
     "privacy": {
-      "intro": "The public demo uses fictional content. It does not ask for your location or send your reading choices to Statify.",
+      "intro": "Statify privacy policy for Android and the public website. Effective 24 December 2026. Statify is an independent service operated by theharithsa.",
       "sections": [
+        [
+          "Delete your Statify account",
+          "In the Android app, open Profile or Settings, choose Delete account and confirm with the same Google account. During the closed test, you can also request deletion without the app. Email the developer at the address under App support on Statify’s Google Play listing from your sign-in address with the subject “Delete my Statify account”. Never send a password or verification code. We may ask you to confirm ownership."
+        ],
+        [
+          "What deletion removes",
+          "After verification we disable delivery and queue removal of your Firebase sign-in, city, settings, push token, history, activity and learned preferences. The worker normally runs every 15 minutes. A temporary block on the deleted account expires after one day to prevent old sessions from writing again. Provider backup and security records may persist under their retention policies. Deletion leaves your Google account and any exported images on your devices intact."
+        ],
+        [
+          "Google sign-in",
+          "The Android app requires Google sign-in. Google and Firebase Authentication process your account identifier, name, email and profile information to authenticate you and protect access. The backend uses a Firebase account identifier to separate readers. Firebase App Check and Play Integrity use app and device signals to check requests."
+        ],
+        [
+          "Approximate location",
+          "If you allow approximate location, Android obtains a foreground location and compares it with a directory of public city centres on your phone. Statify searches by city name and country. You can search manually instead. Firebase stores the selected city identifier and time zone. Our server receives no device coordinates. We use a public city centre for weather. The app does not request background or precise location."
+        ],
+        [
+          "Stories, weather and thoughts",
+          "Statify uses public news metadata from GDELT and publisher feeds, city weather from Open-Meteo and public city information from GeoNames. Google Gemini processes public reporting, location context, time band and weather to assess relevance and create thoughts. We do not send it your account identifier, device token or personal feedback history. Following a source link opens the provider’s own site."
+        ],
+        [
+          "Optional learning",
+          "You can sync interests and a writing preference. Separately, you can enable learning from displays, article opens, saves and ratings. We store eligible actions and topic, time band and style in Firestore to update your own recommendations. Distressing, political and wellness items are excluded from this activity model. Turn off learning to clear the model and queue removal of activity examples. We do not sell data, run ads or train a shared model on this activity."
+        ],
+        [
+          "Delivery and retention",
+          "Firebase Cloud Messaging receives a device token if you enable reminders. Disabling reminders removes it on the next successful update. Profile, city and selected preferences remain until changed or deleted. Editions expire after 24 hours, delivery records after seven days and learning examples after 30 days. Expired data awaits database cleanup. Recent story identifiers are limited to 28. Learned scores lose weight with time and remain until you disable learning or delete your account."
+        ],
+        [
+          "Data processors and security",
+          "Google Firebase and Google Cloud process data on our behalf. Data travels over encrypted connections and can be processed outside your country, including in the United States. Server functions verify sign-in and app identity. Cloud providers may process IP addresses and diagnostic records for operation and abuse prevention."
+        ],
+        [
+          "Sharing and reports",
+          "Images are saved or shared only when you choose. Your selected destination handles the exported file. Use Report a story or thought in Statify to report a problem. We keep your chosen reason with the edition until it expires. For privacy questions or deletion, email the developer at the address under App support on Statify’s Google Play listing."
+        ],
         [
           "While you browse",
           "Feedback, selected times and sharing previews stay in this page’s memory. Reloading clears them. The light or dark theme and pause setting use session storage in this tab. Fonts and artwork load from this site. There are no Statify analytics or advertising scripts."
@@ -140,10 +176,6 @@
         [
           "Hosting and sharing",
           "GitHub Pages handles requests to this site. GitHub logs visitor IP addresses for security. A downloaded image stays wherever you save it. If you choose another app to share a file, that app handles the image."
-        ],
-        [
-          "Android and future learning",
-          "The Android preview stores feedback locally. The proposed shared training programme would require separate consent. This website has no connection to a training service."
         ]
       ],
       "links": [
@@ -154,11 +186,35 @@
         [
           "GitHub privacy statement",
           "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+        ],
+        [
+          "Firebase privacy and security",
+          "https://firebase.google.com/support/privacy"
+        ],
+        [
+          "Google privacy policy",
+          "https://policies.google.com/privacy"
+        ],
+        [
+          "GeoNames city directory",
+          "https://www.geonames.org/"
+        ],
+        [
+          "GDELT Project",
+          "https://www.gdeltproject.org/"
+        ],
+        [
+          "Open-Meteo weather",
+          "https://open-meteo.com/"
+        ],
+        [
+          "Creative Commons Attribution 4.0",
+          "https://creativecommons.org/licenses/by/4.0/"
         ]
       ]
     },
     "terms": {
-      "intro": "Statify is a design preview. All stories and weather examples in the demo are fictional.",
+      "intro": "The Android closed test offers local news links and generated reflections. The public website uses fictional preview stories and weather.",
       "sections": [
         [
           "Using the preview",
@@ -167,6 +223,10 @@
         [
           "Sharing and reuse",
           "A shared thought image omits the article and location. The repository contains the code licence. Plus Jakarta Sans is distributed with its SIL Open Font License."
+        ],
+        [
+          "Using Statify",
+          "Check the original publisher before relying on a report. Automated selections and AI-generated thoughts can be wrong. Statify is not an emergency alert service. News and source materials belong to their publishers."
         ]
       ],
       "links": [
