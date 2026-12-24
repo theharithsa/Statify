@@ -19,3 +19,7 @@
 <p>With reminders enabled, Cloud Tasks and Firebase Cloud Messaging handle delivery. An approved ordinary thought may appear on the lock screen. A sensitive or uncertain edition uses a neutral alert. There are at most two reminders in any 24 hours, including test reminders. Network conditions, device settings and eligibility checks can delay or suppress delivery.</p>
 <h2 id="rollout">When you need help</h2>
 <p>Check <a href="settings.html">Settings</a> to confirm your city, interest sync and notification permissions. For an incorrect brief use Report a story or thought, or <a href="privacy.html#support">contact Statify</a>. See <a href="privacy.html#cloud-history">what history stores</a> and how to clear it.</p>
+
+<h2 id="domain">How the app reaches Statify</h2>
+<p>The website, support and guides share <a href="../index.html">statify.today</a>. Starting with Android 0.4.1 (9), the app sends its 13 Statify requests to named paths under <code>https://statify.today/api/</code>. Firebase Hosting forwards each request to its own service. The Firebase SDK still handles authentication and App Check. Earlier installations can keep using their original endpoints.</p>
+<p>The browser preview runs on fictional data. Google sign-in, device checks, notification delivery and original publisher stories use their providers’ own domains. Neither the scheduler nor the notification worker is exposed through the website.</p>

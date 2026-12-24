@@ -1,0 +1,164 @@
+/* Statify’s four C3 wings, traced as moving contour lines above a ripple. */
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('flight');
+  const ctx = canvas?.getContext('2d');
+  if (!ctx) return;
+
+  const { sin, cos, PI } = Math;
+  const turn = PI * 2;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  let visible = false, paused = false, evening = false;
+  let frame = 0, time = 0, last = null, dusk = 0;
+
+  // A single edge is a family of cubic curves. The trailing edge flexes
+  // after the leading edge, with the largest change at the far tip.
+  function wings(side) {
+    ctx.save();
+    ctx.scale(side, 1);
+    const phase = time * 1.28 + side * .16;
+    const lift = sin(phase);
+    const beat = lift + .28 * sin(2 * phase - .55);
+    const flex = sin(phase - .95) * 8;
+    ctx.rotate(.08 * side + .067 * beat + .02 * dusk);
+    ctx.scale(.925 + .083 * cos(phase + .25) - .05 * dusk, 1);
+
+    // The pointed upper wing folds back on itself before it meets the body.
+    ctx.beginPath();
+    for (let k = 0; k < 25; ++k) {
+      const u = k / 24;
+      const curl = sin(u * PI);
+      const billow = curl * (9 + 6 * sin(phase + 4*u));
+      const x = 226 - 95*u + 7*curl + 9*beat;
+      const y = -124 + 41*u + 11*beat + billow;
+      ctx.moveTo(5 + 47*u, -5 - 41*u);
+      ctx.bezierCurveTo(
+        32 + 29*u, -129 + 58*u - billow,
+        156 - 61*u, -141 + 56*u + billow + 12*beat,
+        x, y
+      );
+      ctx.bezierCurveTo(
+        x - 25 + 4*u, y + 33 - 19*u,
+        222 - 82*u + flex, -53 - 11*u + 8*beat,
+        143 - 41*u, -37 - 20*u + 7*beat
+      );
+      ctx.bezierCurveTo(
+        83 - 10*u, -25 - 41*u + flex - billow,
+        53 + 24*u, -44 - 7*u + billow,
+        5 + 47*u, -5 - 41*u
+      );
+    }
+    ctx.stroke();
+
+    // A shorter, rounder loop beneath it opens on the return stroke.
+    ctx.beginPath();
+    for (let k = 0; k < 17; ++k) {
+      const u = k / 16;
+      const bow = sin(u * PI) * (9 + 5*sin(phase + 4*u));
+      const x = 165 - 63*u + flex;
+      const y = 44 - 19*u + 6*beat;
+      ctx.moveTo(8 + 50*u, 1 + 19*u);
+      ctx.bezierCurveTo(
+        48 + 22*u, -34 + 42*u - bow,
+        x + 43 - 22*u, -39 + 52*u + bow, x, y
+      );
+      ctx.bezierCurveTo(
+        x - 58 + 42*u, 130 - 82*u + 5*beat,
+        77 + bow - 2*u, 23 + 4*u - bow,
+        8 + 50*u, 1 + 19*u
+      );
+    }
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(1, -12);
+    ctx.quadraticCurveTo(5, -54, 20 + 3*beat, -70 + .6*flex);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Offset expanding rings. Each goes transparent before restarting.
+  function water() {
+    const pulse = (time * .24) % 1;
+    for (let i = 0; i < 3; ++i) {
+      const p = (pulse + i/3 + .1) % 1;
+      ctx.globalAlpha = .53 * sin(PI * p);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 18 + p*159, 2 + p*16, 0, 0, turn);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function draw() {
+    ctx.setTransform(canvas.width / 620, 0, 0, canvas.height / 350, 0, 0);
+    ctx.clearRect(0, 0, 620, 350);
+    ctx.strokeStyle = getComputedStyle(canvas).color;
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 1.23;
+    ctx.save();
+    ctx.translate(310 + 5*sin(time*.62), 181 - 6*sin(time*1.28-.7) + 4*dusk);
+    ctx.rotate(-.02 + .022*sin(time*.66));
+    wings(-1);
+    wings(1);
+    ctx.restore();
+    ctx.save();
+    ctx.translate(310, 313);
+    water();
+    ctx.restore();
+  }
+
+  function paint(now) {
+    frame = 0;
+    if (!visible || document.hidden) return;
+    const moving = !paused && !reduced.matches && root.dataset.motion !== 'off';
+    const delta = last === null ? 0 : Math.min((now - last) / 1000, .05);
+    if (moving) {
+      time += delta;
+      // Ease from the current pose even if the reader reverses direction.
+      dusk += (Number(evening) - dusk) * (1 - Math.exp(-delta * 6));
+    } else {
+      dusk = Number(evening);
+    }
+    last = moving ? now : null;
+    draw();
+    if (moving) frame = requestAnimationFrame(paint);
+  }
+
+  function sync() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    last = null;
+    if (visible && !document.hidden) paint(performance.now());
+  }
+
+  new IntersectionObserver(entries => {
+    visible = entries[entries.length - 1].isIntersecting;
+    sync();
+  }).observe(canvas);
+  new ResizeObserver(([entry]) => {
+    const ratio = Math.min(devicePixelRatio, 3);
+    const width = Math.round(entry.contentRect.width * ratio);
+    const height = Math.round(entry.contentRect.height * ratio);
+    if (!width || !height) return;
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    sync();
+  }).observe(canvas);
+  new MutationObserver(sync).observe(root, {
+    attributes: true, attributeFilter: ['data-theme', 'data-motion']
+  });
+  reduced.addEventListener('change', sync);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+  // A paused canvas must still pick up the final ink after a theme fade.
+  document.addEventListener('transitionend', event => {
+    if (event.propertyName === 'color' && !frame) sync();
+  });
+
+  window.statifyFlight = {
+    setEvening(value) { evening = Boolean(value); sync(); },
+    setPaused(value) { paused = Boolean(value); sync(); }
+  };
+})();

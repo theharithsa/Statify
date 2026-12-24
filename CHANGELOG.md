@@ -1,5 +1,10 @@
 # Statify website changelog
 
+## 25 December 2026 · statify.today
+
+- Added a moving C3 butterfly, 6 am and 6 pm links, a light and dark Android preview and reduced motion support.
+- Added site and guide delivery through a [Firebase Hosting workflow](.github/workflows/firebase-hosting.yml). See [routing and recovery](docs/firebase-hosting.md) for the 13 app paths and how to check a release.
+
 ## [Unreleased]
 
 ### Changed

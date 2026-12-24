@@ -1,0 +1,50 @@
+# Publishing Statify to Firebase Hosting
+
+[statify.today](https://statify.today/) is the public site for Statify. The [app guide](https://statify.today/docs/product.html) and [privacy controls](https://statify.today/docs/privacy.html#cloud-history) work without signing in. The [Pages workflow](../.github/workflows/product-pages.yml) keeps previous links under `/statify/` available.
+
+## Check a change
+
+Use Python 3.12 in a clean checkout. The builder requires a new or empty output directory.
+
+```sh
+python3.12 -m unittest discover -s tests -p 'test_*hosting*.py' -v
+GITHUB_SHA="$(git rev-parse HEAD)" python3.12 scripts/build_public_docs.py --hosting --output dist/public-docs --publish-for theharithsa/statify
+python3.12 -m http.server 8080 --bind 127.0.0.1 --directory dist/public-docs
+```
+
+Check the landing page, a nested guide, the privacy links and the media. Stop the server with Ctrl+C. This server serves static files only. For redirects, headers and the custom recovery page, run the Firebase CLI Hosting emulator against an isolated demo project. Avoid calling the live API while testing the preview.
+
+The [Hosting configuration](../firebase.json) publishes only the curated build. Root-relative recovery links work from an unknown nested route. Both `/docs` and `/docs/` direct readers to the app guide. HTML, scripts and styles revalidate on each visit. Media can stay cached for one day. Change a filename when a media update must be immediate.
+
+## Release
+
+[Firebase Hosting](../.github/workflows/firebase-hosting.yml) checks the root build on pull requests without deployment credentials. A push to `main` or a manual run on `main` can publish to the `statify-meet` site. The publishing job downloads the checked artifact from that run, checks its digest, verifies the pinned CLI binary and rejects an outdated branch head. It runs only the Hosting deploy target. Public build artifacts expire after three days.
+
+The deployment uses [Google Workload Identity Federation](https://github.com/google-github-actions/auth) with these GitHub Actions repository variables.
+
+| Variable | Value |
+| --- | --- |
+| `FIREBASE_WORKLOAD_IDENTITY_PROVIDER` | Full provider resource name starting with the Google Cloud project number under `projects/` |
+| `FIREBASE_DEPLOY_SERVICE_ACCOUNT` | Dedicated Hosting deployer service account email |
+
+Restrict the provider to this owner and repository using numeric IDs, the workflow on `refs/heads/main`, and push or manual events. Grant that principal Workload Identity User on the deployment account. Limit the account to Firebase Hosting access for this project. Keep credentials out of Git and the build. For an access incident, disable the provider or remove its impersonation grant. Inspect IAM and release history before reenabling deployment.
+
+## Verify separately
+
+Check the [workflow run](https://github.com/theharithsa/statify/actions/workflows/firebase-hosting.yml) and the Hosting release marked with the merge commit. The job checks the Firebase origin so release status is visible even while the custom certificate is provisioning. When the custom domain is connected, run the following from that merged revision.
+
+```sh
+python3.12 scripts/verify_hosting.py --host statify.today --revision "$(git rev-parse HEAD)" --all-routes
+```
+
+The [verification script](../scripts/verify_hosting.py) requires a valid TLS certificate, matching source revisions on the home, guide, privacy and recovery pages, and an HTTP 401 with the callable error code for unsigned POSTs. It sends no credentials or user IDs. These probes can incur invocation costs. Check signed-in Android behaviour separately before releasing a client which depends on the domain.
+
+## Routing and recovery
+
+The thirteen case-sensitive `/api/<callable>` paths use [Hosting rewrites](https://firebase.google.com/docs/hosting/full-config) to the existing second-generation functions’ Cloud Run service IDs in `us-central1`. This keeps the Hosting job independent of function deployment privileges. The mobile SDK still supplies Firebase Auth and App Check. The static preview never calls these routes. Push workers and schedules have no rewrite. The [Hosting timeout](https://firebase.google.com/docs/hosting/cloud-run) is 60 seconds. Investigate a 504 against total request time, including cold starts and external providers.
+
+If a release check fails, verify the deployed revision before retrying. A failed check after a successful upload can leave the new release live. Repeat the read-back directly using the recorded SHA. For a broken release, restore a known good Hosting version with compatible API rewrites, revert the source through a reviewed PR and verify both origins again. Rolling back the website leaves stored data and function revisions unchanged.
+
+## Older URLs
+
+Set the repository variable `STATIFY_FORWARD_PAGES` to `true` only after TLS and the Hosting release checks succeed on statify.today. Run the [Pages workflow](../.github/workflows/product-pages.yml) on main. Each legacy HTML page forwards to its own canonical URL, preserving anchors such as `#delete-account` and dropping query strings. Static content remains readable when JavaScript is disabled. To suspend forwarding, set the variable to `false` and rebuild Pages.

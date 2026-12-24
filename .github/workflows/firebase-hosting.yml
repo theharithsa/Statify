@@ -1,0 +1,82 @@
+name: Firebase Hosting
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  build:
+    name: Check Firebase site
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Test the public pages and routing contract
+        run: python3 -m unittest discover -s tests -p 'test_*hosting*.py' -v
+      - name: Build the root-mounted site and validate links
+        run: python3 scripts/build_public_docs.py --hosting --output dist/public-docs --publish-for "$GITHUB_REPOSITORY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          name: firebase-site
+          path: dist/public-docs/
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    name: Publish Firebase site
+    needs: build
+    if: >-
+      github.repository == 'theharithsa/statify' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    concurrency:
+      group: statify-firebase-live
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: firebase-site
+          path: dist/public-docs
+          digest-mismatch: error
+      - name: Verify the Firebase CLI binary
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --max-time 90 \
+            https://github.com/firebase/firebase-tools/releases/download/v16.0.1/firebase-tools-linux -o firebase
+          echo '78207532fd321d63dece43cb0a226fb21bb507af6981f4d26b58eb1577e0d4cf  firebase' | sha256sum --check
+          chmod +x firebase
+      - name: Reject an outdated release before exchanging credentials
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          project_id: statify-meet
+          workload_identity_provider: ${{ vars.FIREBASE_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.FIREBASE_DEPLOY_SERVICE_ACCOUNT }}
+      - name: Publish only Hosting
+        run: |
+          "$RUNNER_TEMP/firebase" deploy --only hosting --non-interactive --project statify-meet \
+            --message "statify@$GITHUB_SHA"
+      - name: Verify released HTML, recovery page and unsigned access denial
+        run: python3 scripts/verify_hosting.py --host statify-meet.web.app --revision "$GITHUB_SHA"

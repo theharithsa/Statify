@@ -1,0 +1,53 @@
+{
+  "hosting": {
+    "site": "statify-meet",
+    "public": "dist/public-docs",
+    "ignore": ["**/.*", "**/node_modules/**", "firebase.json", "**/gha-creds-*.json"],
+    "redirects": [
+      { "source": "/docs", "destination": "/docs/product.html", "type": 302 },
+      { "source": "/docs/", "destination": "/docs/product.html", "type": 302 }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+          { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+          { "key": "Content-Security-Policy", "value": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" }
+        ]
+      },
+      {
+        "source": "/",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      },
+      {
+        "source": "**/*.@(html|css|js)",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      },
+      {
+        "source": "/media/**",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+      },
+      {
+        "source": "/api/**",
+        "headers": [{ "key": "Cache-Control", "value": "private, no-store" }]
+      }
+    ],
+    "rewrites": [
+      { "source": "/api/searchCities", "run": { "serviceId": "searchcities", "region": "us-central1" } },
+      { "source": "/api/reportEdition", "run": { "serviceId": "reportedition", "region": "us-central1" } },
+      { "source": "/api/pauseHistory", "run": { "serviceId": "pausehistory", "region": "us-central1" } },
+      { "source": "/api/getProfile", "run": { "serviceId": "getprofile", "region": "us-central1" } },
+      { "source": "/api/registerDevice", "run": { "serviceId": "registerdevice", "region": "us-central1" } },
+      { "source": "/api/unregisterDevice", "run": { "serviceId": "unregisterdevice", "region": "us-central1" } },
+      { "source": "/api/updatePreferences", "run": { "serviceId": "updatepreferences", "region": "us-central1" } },
+      { "source": "/api/currentEdition", "run": { "serviceId": "currentedition", "region": "us-central1" } },
+      { "source": "/api/readArticle", "run": { "serviceId": "readarticle", "region": "us-central1" } },
+      { "source": "/api/setTrainingConsent", "run": { "serviceId": "settrainingconsent", "region": "us-central1" } },
+      { "source": "/api/recordEvent", "run": { "serviceId": "recordevent", "region": "us-central1" } },
+      { "source": "/api/deleteAccount", "run": { "serviceId": "deleteaccount", "region": "us-central1" } },
+      { "source": "/api/requestTestNotification", "run": { "serviceId": "requesttestnotification", "region": "us-central1" } }
+    ]
+  }
+}

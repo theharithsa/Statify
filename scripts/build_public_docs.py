@@ -105,7 +105,7 @@ def primary_action(site, hosting):
     return f'<a class="cta" href="{escape(url)}">{escape(label)}</a>'
 
 
-def shell(config, title, content, prefix, hosting, revision, error=False):
+def shell(config, title, content, prefix, hosting, revision, error=False, slug=None):
     site = config['publicSite']
     name = escape(config['project'])
     logo = f'<img src="{prefix}media/Statify-black.svg" alt="" width="34" height="34">'
@@ -113,17 +113,27 @@ def shell(config, title, content, prefix, hosting, revision, error=False):
     docs = f'{prefix}docs/'
     footer = ' '.join(f'<a href="{docs}{key}.html">{GUIDES[key]}</a>' for key in ('privacy', 'terms', 'security'))
     robot = '<meta name="robots" content="noindex">' if error else ''
+    canonical = 'https://statify.today/' + (f'docs/{slug}.html' if slug else '')
+    home = not error and not slug
+    if not error:
+        robot += f'<link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}">'
+    if not hosting and not error and os.getenv('STATIFY_FORWARD_PAGES') == 'true':
+        robot += '<meta name="statify-forward" content="enabled">'
+    animation = f'<script src="{prefix}flight.js" defer></script>' if home else ''
+    nav = f'<a class="nav-privacy" href="{docs}privacy.html">Privacy</a>' if home else ''
+    page = 'home' if home else 'document'
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} | {name}</title>{stamp}{robot}
 <meta name="description" content="One thought each morning and evening, with a nearby story when one fits. Try a sample edition and explore the Android app.">
 <link rel="icon" href="{prefix}media/Statify-black.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{prefix}landing.css"><link rel="stylesheet" href="{prefix}guides.css">
-<script src="{prefix}statify.js" defer></script>
+<link rel="preload" href="{prefix}media/display.ttf" as="font" type="font/ttf" crossorigin>
+{animation}<script src="{prefix}statify.js" defer></script>
 <script src="{prefix}orbit.js" defer></script></head>
-<body><a class="skip-link" href="#main">Skip to content</a>
+<body class="{page}"><a class="skip-link" href="#main">Skip to content</a>
 <header class="wrap header"><a class="brand" href="{prefix}index.html">{logo}{name}</a>
-<nav aria-label="Main"><a class="docs" href="{docs}product.html">Docs</a>
+<nav aria-label="Main"><a class="docs" href="{docs}product.html">App guide</a>{nav}
 <button id="motion" hidden title="Pause motion" aria-label="Pause motion">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="m7 4 12 8-12 8Z"/></svg></button>
 <button id="theme" hidden title="Dark mode" aria-label="Dark mode">
@@ -158,7 +168,7 @@ def render(slug, data, config, hosting, revision, fragment):
     content = (f'<div class="wrap guide"><nav aria-label="Documentation">{menu}</nav>'
                f'<article><h1>{title}</h1><p class="lead">{escape(data["intro"])}</p>'
                f'{fragment}{sections}</article></div>')
-    return shell(config, title, content, '../', hosting, revision)
+    return shell(config, title, content, '../', hosting, revision, slug=slug)
 
 
 def build(root, output, hosting=False, publish_for=None):
@@ -177,7 +187,7 @@ def build(root, output, hosting=False, publish_for=None):
     output = output.resolve()
     with tempfile.TemporaryDirectory(prefix='app-launchpad-docs-') as scratch:
         staged = Path(scratch).resolve()
-        for asset in ('landing.css', 'guides.css', 'statify.js', 'orbit.js'):
+        for asset in ('landing.css', 'guides.css', 'statify.js', 'orbit.js', 'flight.js'):
             source = root / 'site' / asset
             if not source.is_file() or source.is_symlink():
                 raise ValueError(f'Expected a regular site file at {asset}')

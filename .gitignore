@@ -15,3 +15,8 @@ __pycache__/
 node_modules/
 coverage/
 dist/
+
+# Firebase CLI cache and ephemeral GitHub Actions credentials
+.firebase/
+firebase-debug*.log
+gha-creds-*.json

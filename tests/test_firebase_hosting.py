@@ -1,0 +1,78 @@
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+
+from build_public_docs import build
+import verify_hosting as smoke
+
+
+class FirebaseHostingTests(unittest.TestCase):
+    def test_animation_and_migration_are_scoped_to_the_correct_origin(self):
+        with tempfile.TemporaryDirectory() as temp, patch.dict('os.environ', STATIFY_FORWARD_PAGES='true'):
+            for mode in (True, False):
+                root = Path(temp) / str(mode)
+                build(ROOT, root, hosting=mode, publish_for='theharithsa/statify')
+                home = (root / 'index.html').read_text(encoding='utf-8')
+                self.assertIn('src="./flight.js"', home)
+                self.assertTrue((root / 'flight.js').is_file())
+                for item in ('id="flight"', 'href="#preview"', 'id="switcher"', 'id="motion"',
+                             'aria-label="Preview the 6 am edition"', 'aria-label="Preview the 6 pm edition"'):
+                    self.assertIn(item, home)
+                self.assertIn('rel="canonical" href="https://statify.today/"', home)
+                self.assertNotIn('name="statify-forward"', (root / '404.html').read_text(encoding='utf-8'))
+                for path in (root / 'docs').glob('*.html'):
+                    guide = path.read_text(encoding='utf-8')
+                    self.assertIn('rel="canonical" href="https://statify.today/docs/' + path.name + '"', guide)
+                    self.assertEqual('name="statify-forward"' in guide, not mode)
+                    self.assertNotIn('flight.js', guide)
+
+    def test_only_mobile_callables_rewrite_to_their_services(self):
+        config = json.loads((ROOT / 'firebase.json').read_text(encoding='utf-8'))
+        self.assertEqual(set(config), {'hosting'})
+        hosting = config['hosting']
+        self.assertEqual(hosting['site'], 'statify-meet')
+        self.assertEqual(hosting['public'], 'dist/public-docs')
+        self.assertEqual(hosting['rewrites'], [
+            {'source': '/api/' + name, 'run': {'serviceId': name.lower(), 'region': 'us-central1'}}
+            for name in smoke.CALLABLES
+        ])
+        self.assertEqual(len(set(smoke.CALLABLES)), 13)
+        self.assertTrue({'prepareEditions', 'deliverEdition', 'processLearning'}.isdisjoint(smoke.CALLABLES))
+        self.assertCountEqual(hosting['redirects'], [
+            {'source': path, 'destination': '/docs/product.html', 'type': 302}
+            for path in ('/docs', '/docs/')
+        ])
+
+    def test_root_package_does_not_shadow_api_or_expose_private_inputs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / 'site'
+            build(ROOT, output, hosting=True, publish_for='theharithsa/statify')
+            self.assertFalse((output / 'api').exists())
+            self.assertTrue((output / 'docs/product.html').is_file())
+            recovery = (output / '404.html').read_text(encoding='utf-8')
+            self.assertIn('href="/docs/product.html"', recovery)
+            self.assertNotIn('href="/statify/', recovery)
+            for pattern in ('*.json', '*.md', '.*', '*.key', '*.pem'):
+                self.assertFalse(list(output.rglob(pattern)), pattern)
+
+    def test_readback_rejects_a_stale_page_or_successful_unknown_path(self):
+        revision = 'b' * 40
+        marker = f'name="source-revision" content="{revision}"'.encode()
+        with patch.object(smoke, 'request', return_value=(200, marker)):
+            with self.assertRaisesRegex(ValueError, '/api/unknown-'):
+                smoke.verify_pages('example.invalid', revision)
+            with self.assertRaises(ValueError):
+                smoke.verify_pages('example.invalid', 'a' * 40)
+
+    def test_denial_check_rejects_redirects_and_generic_errors(self):
+        for status, body in [(200, b'{}'), (302, b''), (401, b'{}'), (500, b'')]:
+            with patch.object(smoke, 'request', return_value=(status, body)), self.assertRaises(ValueError):
+                smoke.verify_denials('example.invalid', ['getProfile'])
+        with patch.object(smoke, 'request', return_value=(401, b'{"error":{"status":"UNAUTHENTICATED"}}')):
+            smoke.verify_denials('example.invalid', ['getProfile'])
