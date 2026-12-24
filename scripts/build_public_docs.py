@@ -140,6 +140,7 @@ def shell(config, title, content, prefix, hosting, revision, error=False, slug=N
 <link rel="icon" href="{prefix}media/Statify-black.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{prefix}landing.css"><link rel="stylesheet" href="{prefix}guides.css">
 <link rel="preload" href="{prefix}media/display.ttf" as="font" type="font/ttf" crossorigin>
+<script src="{prefix}usage.js" defer></script>
 {animation}<script src="{prefix}statify.js" defer></script>
 <script src="{prefix}orbit.js" defer></script></head>
 <body class="{page}"><a class="skip-link" href="#main">Skip to content</a>
@@ -151,7 +152,7 @@ def shell(config, title, content, prefix, hosting, revision, error=False, slug=N
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.1A9 9 0 1 1 10.9 3 7.4 7.4 0 0 0 21 13.1Z"/>
 <g><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg></button></nav></header>
 <main id="main" tabindex="-1">{content}</main>
-<footer class="wrap footer"><nav aria-label="Policies">{footer}</nav>{primary_action(site, hosting)}</footer></body></html>"""
+<footer class="wrap footer"><nav aria-label="Policies">{footer}<button id="usage" role="switch" aria-label="Usage analytics" aria-checked="false" type="button" hidden>Analytics off</button></nav>{primary_action(site, hosting)}</footer></body></html>"""
 
 
 def render(slug, data, config, hosting, revision, fragment):
@@ -198,12 +199,18 @@ def build(root, output, hosting=False, publish_for=None):
     output = output.resolve()
     with tempfile.TemporaryDirectory(prefix='app-launchpad-docs-') as scratch:
         staged = Path(scratch).resolve()
-        for asset in ('landing.css', 'guides.css', 'statify.js', 'orbit.js', 'flight.js',
+        for asset in ('landing.css', 'guides.css', 'usage.js', 'statify.js', 'orbit.js', 'flight.js',
                       'journey.css', 'journey.js', 'letter-release.js', 'motion-studio.js', 'motion-studio.css'):
             source = root / 'site' / asset
             if not source.is_file() or source.is_symlink():
                 raise ValueError(f'Expected a regular site file at {asset}')
             shutil.copyfile(source, staged / asset)
+        if hosting:
+            for filename in ('measure.html', 'measure.js'):
+                source = root / 'site' / filename
+                if not source.is_file() or source.is_symlink():
+                    raise ValueError('Expected a regular measurement file.')
+                shutil.copyfile(source, staged / filename)
         media = root / 'site/media'
         if media.is_dir() and not media.is_symlink():
             for source in sorted(media.iterdir()):

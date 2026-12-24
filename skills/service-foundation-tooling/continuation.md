@@ -1,5 +1,10 @@
 # Statify tooling continuation
 
+## Website usage controls
+
+For [issue 36](https://github.com/theharithsa/statify/issues/36) keep [measurement](../../docs/usage.md) isolated from all writing and sample choices. Build both targets. Keep the measurement document exclusive to Hosting and its narrow CSP separate from the parent. Verify both origins against the local Hosting emulator and preserve the 13 production rewrites. Confirm the [browser tests](../../qa/usage.cjs) and rerun them on the reviewed head before deploying. Only the preceding website revision was authorized for publication.
+
+
 [Website issue 1](https://github.com/theharithsa/statify/issues/1) covers adoption of the [App Launchpad 1.20.0 source](https://github.com/theharithsa/app-launchpad-template/tree/ca35d3a7728cf3b42d1317639dc1c9efc7b8f6d7) in the public website repository. The inspected base is `fca7e52d609a9543ee4d370920f160336867873b`.
 
 The [catalog](../catalog.json) registers the website and tooling with separate responsibilities. The foundation fixture copies the active website entrypoints without duplicating video and PDF assets for every catalog test. The public builder uses the Statify manifest, media and guide fragments. The existing Pages workflow handles deployment.

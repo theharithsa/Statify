@@ -347,3 +347,10 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
 .android-link:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .home>.footer{max-width:none;justify-content:center;--paper:#0a1430;background:var(--paper);color:#fff6ea;border:0}
 .home>.footer .cta{display:none}
+
+/* Keep the browser-wide choice reachable at every width. */
+.footer nav,.studio footer{flex-wrap:wrap}
+#usage{color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;font:inherit;padding:7px 13px;min-height:40px;cursor:pointer}
+#usage[hidden]{display:none}
+#usage:disabled{cursor:default}
+#usage:focus-visible{outline:2px solid currentColor;outline-offset:4px}

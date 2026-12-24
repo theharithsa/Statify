@@ -1,5 +1,10 @@
 # Statify website continuation
 
+## Website usage controls
+
+For [issue 36](https://github.com/theharithsa/statify/issues/36) keep [measurement](../../docs/usage.md) isolated from all writing and sample choices. Maintain the visible switch on the homepage, guides, error pages and Studio. Test real keyboard access, both themes, cross-tab withdrawal, tracking protection and a private canary. Never derive event names from markup or values. Confirm the [browser tests](../../qa/usage.cjs) and rerun them on the reviewed head before deploying. Only the preceding website revision was authorized for publication.
+
+
 [Website issue 1](https://github.com/theharithsa/statify/issues/1) tracks the landing page and guides on the [Statify Project](https://github.com/users/theharithsa/projects/10). [Android PR 3](https://github.com/theharithsa/statify-mobile-android/pull/3) belongs to the separate Android repository.
 
 The initial website base is `fca7e52d609a9543ee4d370920f160336867873b`. The design source is [Android revision ebf98bd](https://github.com/theharithsa/statify-mobile-android/tree/ebf98bd8b01eb391a3dc686c4bc99d24652b5598). Local Git object comparisons matched both C3 marks, both fonts and the PDF to that source. The site includes a smaller web copy of the walkthrough. The canvas reproduces the Android contours and history ribbon. The product guide distinguishes the Android preview from the proposed backend and optional training data collection.
