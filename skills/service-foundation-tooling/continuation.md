@@ -23,3 +23,7 @@ Issue #10 starts from website base 4524485. Updated the generated title and meta
 [Issue 12](https://github.com/theharithsa/statify/issues/12) starts from `074e1d6`. The root build packages nine guides, the C3 flight and the sample reader. Local Chromium checks passed at 320, 396 and 1366 pixels, with a separate no-script path. Validate the root and legacy builds independently. Use [the runbook](../../docs/firebase-hosting.md) for live checks, deployment identity and rollback. Track TLS, all 13 unsigned requests and the Android rollout separately. The [Android change](https://github.com/theharithsa/statify-mobile-android/issues/18) keeps Google and publisher traffic separate.
 
 [Issue 14](https://github.com/theharithsa/statify/issues/14) follows the [first Firebase deployment](https://github.com/theharithsa/statify/actions/runs/51649091986) at `65dd7c1`. Finalising the release needed the service-specific lookup documented in [the deployment guide](../../docs/firebase-hosting.md). The second attempt published that revision. All 13 unsigned requests returned the expected denial on the default Firebase origin. The revised smoke test now checks every guide and switches to the custom domain when forwarding is enabled.
+
+## Ownership check for #17
+
+Applied App Launchpad candidate f074435 to the service check and Git fixtures. Local Python 3.12 checks passed with encoding warnings treated as errors. Verified the website main rule requires foundation. Read back CI on the current PR before merging. Existing app builds and deployment targets are unchanged.
