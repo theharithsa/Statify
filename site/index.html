@@ -1,7 +1,5 @@
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <symbol id="night" viewBox="0 0 24 24"><path d="M21 13.1A9 9 0 1 1 10.9 3 7.4 7.4 0 0 0 21 13.1Z"/></symbol>
   <symbol id="mist" viewBox="0 0 24 24"><path d="M5 7h12M2 12h19M7 17h12"/></symbol>
-  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
   <symbol id="rain" viewBox="0 0 24 24"><path d="M6 15a5 5 0 1 1 1-10 6 6 0 0 1 11 2 4 4 0 0 1 0 8ZM9 18l-1 2m6-2-1 2"/></symbol>
   <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
   <symbol id="export" viewBox="0 0 24 24"><path d="M7 9H4v12h16V9h-3m-5 6V2M7 7l5-5 5 5"/></symbol>
@@ -9,32 +7,29 @@
 <section class="wrap edition" id="today" aria-label="Current edition">
   <div class="row context">
     <span>Bengaluru · Thu, 24 Dec</span>
-    <span class="weather"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#night"/></svg><span>19° Clear</span></span>
+    <span class="weather"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mist"/></svg><span>21° Mist</span></span>
   </div>
-  <canvas data-orbit="0" aria-hidden="true"></canvas>
+  <canvas data-orbit="1" aria-hidden="true"></canvas>
   <div aria-live="polite" aria-atomic="true">
-    <p class="period">Midnight edition</p>
-    <h1 class="thought">Some things unfold while the city sleeps.</h1>
+    <p class="period">Morning edition · 6 am · Sample</p>
+    <h1 class="thought">Take the long way if it gives you room to think.</h1>
   </div>
   <div class="row feedback" hidden>
-    <button aria-label="More like this" title="More like this" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.5 12A5.8 5.8 0 0 1 12 4.5 5.8 5.8 0 0 1 20.5 12Z"/></svg></button>
+    <button aria-label="Helpful" title="Helpful" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.5 12A5.8 5.8 0 0 1 12 4.5 5.8 5.8 0 0 1 20.5 12Z"/></svg></button>
     <button aria-label="Less like this" title="Less like this" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.7"/><path d="M8 12h8"/></svg></button>
     <span class="response" role="status"></span>
     <button class="share" aria-label="Share thought" title="Share thought"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#export"/></svg></button>
   </div>
   <div class="story">
     <p class="topic">Around you · Nature · Sample</p>
-    <details><summary><span>A rooftop garden opens its gates for a night bloom</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></summary>
-      <p>A few neighbours gathered on a terrace in Basavanagudi to watch a night-flowering cactus open. The first bud had been closed when the gardeners finished their evening rounds.</p>
-      <p>They put a phone on a tripod beside the pot and took a picture every few minutes. By morning the group had a short film of the whole bloom.</p>
+    <details><summary><span>A new walking trail winds beneath Cubbon Park’s rain trees</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></summary>
+      <p>A short walking loop through Cubbon Park follows a line of old rain trees. The path bends around their exposed roots and passes two benches in the shade.</p>
     </details>
   </div>
   <div class="row times" hidden>
-    <button class="next">Next edition at 6 am</button>
+    <button class="next">Next edition at 6 pm</button>
     <div role="group" aria-label="Preview a time of day">
-      <button aria-label="Midnight" title="Midnight" aria-pressed="true"></button>
-      <button aria-label="Morning" title="Morning" aria-pressed="false"></button>
-      <button aria-label="Noon" title="Noon" aria-pressed="false"></button>
+      <button aria-label="Morning" title="Morning" aria-pressed="true"></button>
       <button aria-label="Evening" title="Evening" aria-pressed="false"></button>
     </div>
   </div>
@@ -58,7 +53,6 @@
       <p class="topic">Around you · Philanthropy · Sample</p>
       <details><summary><span>An equipment library lends school sports kits for a season</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></summary>
         <p>A group of parents in Bengaluru has turned a spare room into a lending library for sports equipment. Students can borrow a kit for a full school season.</p>
-        <p>Volunteers sort the donations by size and repair straps and handles before each loan. The first rack to empty held small cricket pads.</p>
       </details>
     </div>
     <a class="back" href="#main">Back to today</a>
@@ -66,12 +60,13 @@
 </section>
 <section class="wrap read-more" aria-labelledby="about">
   <h2 id="about">Inside Statify</h2>
-  <p>One local story and one thought every six hours. Try the four times above with fictional stories and weather from the Android preview.</p>
+  <p>A thought at 6 am and 6 pm, with a nearby story when one fits. The stories and weather here are fictional. Try the last sample in History to see a thought on its own.</p>
   <nav aria-label="Explore Statify">
-    <a href="docs/product.html">Android walkthrough</a>
+    <a href="docs/product.html">Android app guide</a>
     <a href="docs/technical.html">Backend design</a>
     <a href="docs/learning.html">How Statify learns</a>
     <a href="docs/settings.html">Settings</a>
+    <a href="docs/privacy.html#cloud-history">History and privacy</a>
   </nav>
 </section>
 <dialog id="reader" aria-labelledby="headline">

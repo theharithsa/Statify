@@ -116,7 +116,7 @@ def shell(config, title, content, prefix, hosting, revision, error=False):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} | {name}</title>{stamp}{robot}
-<meta name="description" content="One local story and one thought every six hours. Explore the Statify Android preview and read how its editions would work.">
+<meta name="description" content="One thought each morning and evening, with a nearby story when one fits. Try a sample edition and explore the Android app.">
 <link rel="icon" href="{prefix}media/Statify-black.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{prefix}landing.css"><link rel="stylesheet" href="{prefix}guides.css">
 <script src="{prefix}statify.js" defer></script>
@@ -196,7 +196,7 @@ def build(root, output, hosting=False, publish_for=None):
 
         home = (root / 'site/index.html').read_text(encoding='utf-8')
         home = home.replace('<!-- primary-action -->', primary_action(site, hosting))
-        write('index.html', shell(config, 'One story and one thought', home, './', hosting, revision))
+        write('index.html', shell(config, 'A thought each morning and evening', home, './', hosting, revision))
         for code, (title, explanation) in ERRORS.items():
             files = [(f'errors/{code}.html', '../')]
             if code == 404:

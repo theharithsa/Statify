@@ -15,3 +15,5 @@ On the local working tree, `python3.12 scripts/check_foundation.py --ready` pass
 Issue #6 adds privacy to the builder’s explicit fragment list at the 5935788 base. The public documentation suite confirms the support and deletion mailto links, visible addresses, subject and anchors. The local build and link checks passed. Verify the published artifact separately from CI.
 
 Issue #8 extends the public documentation checks at base 13d5fc3. The eight local public documentation tests passed, including the Android support alias and separate learning and account deletion links. The builder and publishing workflow are unchanged. Compare the deployed learning and privacy pages with the merged revision.
+
+Issue #10 starts from website base 4524485. Updated the generated title and metadata and added package checks for the two edition samples, versioned app guidance, cloud history controls and the Android releases link. The local package build, link checks and 67 tests passed. The existing public file allowlist, source revision marker and publishing workflow remain in force. Compare the PR’s aggregate check and deployed home and privacy pages with the actual candidate.

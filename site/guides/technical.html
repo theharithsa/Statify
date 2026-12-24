@@ -1,18 +1,21 @@
-<h2 id="pilot">Inside the Android closed test</h2>
-<p>The app uses Google sign-in, Firebase Authentication and App Check. Only the signed-in reader can ask the service for their account’s current edition. The public preview runs independently.</p>
-<h2 id="flow">From your city to one edition</h2>
-<p>With permission, Android identifies a city in the foreground. You can also search manually. The service uses <a href="https://www.geonames.org/">GeoNames</a> locality names, aliases, administrative regions, time zones and rounded city centres under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. It never needs a phone’s coordinates.</p>
-<h2 id="schedule">The local clock</h2>
-<p>At midnight, 6 am, noon and 6 pm the app starts a new window in the selected city. Cloud Scheduler checks for due readers every 15 minutes. Changing time zones can change the elapsed time between editions.</p>
+<h2 id="pilot">Which version this describes</h2>
+<p>The internal beta pairs the app and service updates. Android 0.3.4 (7) already displays a summary and publisher link. Update to build 8 for the new schedule, device saves and optional cloud history. The app uses Google sign-in, Firebase Authentication and App Check. A signed-in reader can request only their own editions.</p>
+<h2 id="flow">A city, with or without location access</h2>
+<p>Android uses foreground approximate location to match a city on the phone. You can search manually. The server uses <a href="https://www.geonames.org/">GeoNames</a> names, aliases, time zones and rounded city centres under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. It does not need your device coordinates.</p>
+<h2 id="schedule">Two local windows</h2>
+<p>At 6 am, the selected city’s morning edition begins. At 6 pm, its evening edition begins. The hours before 6 am belong to the previous evening, including for history. Clock changes can alter how long an edition lasts. Cloud Scheduler checks for due editions every 15 minutes. Opening the app can also prepare an edition without sending an alert.</p>
 <h2 id="sources">Local reporting and weather</h2>
-<p>Public news metadata from <a href="https://www.gdeltproject.org/">The GDELT Project</a> helps find recent local coverage across publishers. Bengaluru also has Press Information Bureau and Karnataka bulletin checks. Weather comes from <a href="https://open-meteo.com/">Open-Meteo</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Temperatures are rounded and conditions grouped. Weather can be missing.</p>
-<h2 id="decisions">Relevance and sensitivity</h2>
-<p>Gemini Decisions assesses geographic relevance, subject and sensitivity. The service checks the area and the candidate story. It may use a gentle thought or withhold an edition. This is not an emergency warning system.</p>
-<h2 id="ranking">Selection</h2>
-<p>Statify weighs your interests, local relevance, freshness and <a href="learning.html">optional learned preferences</a>. A regional match is labelled. A general local update can appear when there is no eligible match to an interest. If nothing qualifies, the app waits.</p>
-<h2 id="thought">Writing</h2>
-<p>Gemini drafts variations using public information. Statify screens the drafts and selects a thought for the reader. A short prewritten line can replace an unsuitable generation.</p>
+<p><a href="https://www.gdeltproject.org/">The GDELT Project</a> helps find nearby reporting across publishers. Bengaluru also has Press Information Bureau and Karnataka bulletin checks. Weather comes from <a href="https://open-meteo.com/">Open-Meteo</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Temperatures are rounded and conditions grouped. Coverage varies by city.</p>
+<h2 id="ranking">One story when it fits</h2>
+<p>When you sync interests, a report has to match one of them. That includes Politics if selected. Statify ranks matching stories by relevance, freshness and <a href="learning.html">optional learned preferences</a>. Without synced interests, a wider range of local topics is eligible.</p>
+<p>If a suitable report is missing locally, Statify can check nearby cities in the same country within 200 km, favouring the nearest available match. A nearby result identifies the reporting city. Your edition time stays tied to the city you chose. If no report qualifies, the edition contains the thought alone.</p>
+<h2 id="decisions">How a summary is made</h2>
+<p>Gemini Decisions helps screen relevance and sensitivity. The service looks up a shared summary in Firestore before asking AI to draft one. It recognises known tracking tags and separates changed headlines or publishers. Readers of the same report can reuse the approved brief across accounts and dates.</p>
+<p>For a new brief, the service checks that the publisher’s report is accessible. A separate model checks the draft against the source. If either check fails, that draft stays out of the edition. A summary can still contain errors. Open the publisher’s article for the original reporting.</p>
+<h2 id="thought">Choosing a thought</h2>
+<p>Statify selects a reviewed line from a library. An ordinary edition favours the story topic, synced interests and thought style. Recent identifiers reduce repeats separately for mornings and evenings. The service stores an edition even when there is no story.</p>
+<p>For distressing news or uncertain safety, a gentle line takes priority over matching. If there is no current edition available offline, the phone can choose a gentle line from its own copy. Statify does not infer your emotional state or send personal writing to a model.</p>
 <h2 id="delivery">Reminders</h2>
-<p>When reminders are enabled, Cloud Tasks asks Firebase Cloud Messaging to send a short alert. Delivery depends on network and device conditions. The app opens the latest eligible edition. A test reminder counts toward the limit of four in 24 hours.</p>
-<h2 id="rollout">What the test covers</h2>
-<p>Coverage depends on nearby publishers and the current time. Use Report a story or thought in the app to flag an issue. You can also <a href="privacy.html#support">contact Statify</a> or read the <a href="privacy.html">privacy policy</a>.</p>
+<p>With reminders enabled, Cloud Tasks and Firebase Cloud Messaging handle delivery. An approved ordinary thought may appear on the lock screen. A sensitive or uncertain edition uses a neutral alert. There are at most two reminders in any 24 hours, including test reminders. Network conditions, device settings and eligibility checks can delay or suppress delivery.</p>
+<h2 id="rollout">When you need help</h2>
+<p>Check <a href="settings.html">Settings</a> to confirm your city, interest sync and notification permissions. For an incorrect brief use Report a story or thought, or <a href="privacy.html#support">contact Statify</a>. See <a href="privacy.html#cloud-history">what history stores</a> and how to clear it.</p>

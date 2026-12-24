@@ -9,14 +9,16 @@ The repository owner `theharithsa` maintains this static GitHub Pages site. Read
 
 ## Change the preview
 
-- Edit `site/index.html`, `site/landing.css` and `site/statify.js` together when changing the preview. Each selected time has a single fictional story, one thought and corresponding weather. Keep the article readable in both themes.
+- Edit `site/index.html`, `site/landing.css` and `site/statify.js` together when changing the preview. Use one thought at 6 am and 6 pm. The two fictional samples include short briefs. The last History sample has a thought alone. Preserve the static morning sample when JavaScript is unavailable.
 - Use the [Android design source](https://github.com/theharithsa/statify-mobile-android/tree/ebf98bd8b01eb391a3dc686c4bc99d24652b5598) for the black and white C3 butterfly, Plus Jakarta Sans fonts, PDF and walkthrough in `site/media/`. Preserve the [font license](../../site/media/OFL-PlusJakartaSans.txt). Keep new files out of the public media directory until reviewed.
-- Match `site/orbit.js` to Android’s `Orbit.java`. Set CSS dimensions and text color on a decorative canvas. Set `data-orbit` to 0 through 3 for the four editions or use `data-orbit="history"` with `data-slot` for a ribbon. Respect reduced motion and the document’s `data-motion="off"` setting. Offscreen artwork should stop drawing.
-- Use only sample data. Keep reading choices and feedback in page memory. Limit session storage to theme and motion preferences. The website has no sign-in, geolocation request, model endpoint, analytics SDK, account store or migration. Keep proposed app permissions and retention rules clearly labeled in the guides.
+- Match `site/orbit.js` to Android’s `Orbit.java`. Set CSS dimensions and text color on a decorative canvas. Use art code 1 for morning and 3 for evening in Today, the History ribbon and the image export. The sample array index is not an art code. Respect reduced motion and the document’s `data-motion="off"` setting. Offscreen artwork should stop drawing.
+- Use only sample data. Keep reading choices and feedback in page memory. Limit session storage to theme and motion preferences. The website has no sign-in, geolocation request, model endpoint, analytics SDK, account store or migration. Label the Android version and separate the original video from the current guide. Never ship the private thought library in the website package.
 
 ## Change the guides
 
 Edit [the manifest](../../docs/public-guides.json) for navigation, metadata, sections and links. The product, technical, learning and privacy guides also use trusted HTML fragments in `site/guides/`. Review these as public HTML. Use `site/guides.css` for guide styles. Keep links relative to their pages so they work under `/statify/`. Check changes to packaging against the [tooling skill](../service-foundation-tooling/SKILL.md).
+
+For each app rollout, compare the product steps, history switches, private lines and reminder wording with the Android labels. Check service retention, location fallback and summary reuse against the matching backend. Keep cloud history off by default, explain that only a writing flag can sync, and distinguish clearing the account history, device saves, short-lived editions and learned preferences. Preserve `privacy.html#cloud-history` and `privacy.html#on-device`. Confirm the site’s footer leads to Android releases and never reveals a restricted tester link.
 
 ## Verify and publish
 

@@ -1,56 +1,40 @@
-// Fictional samples from the Android preview's Edition.java.
+// Fictional samples. The first two are today's editions. Earlier entries carry their own date.
 (() => {
   'use strict';
 
   const samples = [
     {
       "topic": "Nature",
-      "headline": "A rooftop garden opens its gates for a night bloom",
-      "thought": "Some things unfold while the city sleeps.",
-      "lead": "A few neighbours gathered on a terrace in Basavanagudi to watch a night-flowering cactus open. The first bud had been closed when the gardeners finished their evening rounds.",
-      "body": "They put a phone on a tripod beside the pot and took a picture every few minutes. By morning the group had a short film of the whole bloom."
-    },
-    {
-      "topic": "Nature",
       "headline": "A new walking trail winds beneath Cubbon Park’s rain trees",
       "thought": "Take the long way if it gives you room to think.",
-      "lead": "A short walking loop through Cubbon Park follows a line of old rain trees. The path bends around their exposed roots and passes two benches in the shade.",
-      "body": "Volunteers tested the route on early walks with neighbours. They moved the last turn to a quieter stretch where walkers could hear the birds above the morning traffic."
-    },
-    {
-      "topic": "Sports",
-      "headline": "A public court makes room for mixed doubles at lunch",
-      "thought": "Ask someone to play on your side.",
-      "lead": "Badminton players in Koramangala have opened a lunchtime doubles session to anyone who arrives without a partner. Players write their first names on a board and pair up in order.",
-      "body": "Short games keep the queue moving. A nearby sports shop has lent a few rackets for people dropping in from work."
+      "lead": "A short walking loop through Cubbon Park follows a line of old rain trees. The path bends around their exposed roots and passes two benches in the shade."
     },
     {
       "topic": "Nature",
       "headline": "Rain brings a chorus of frogs back to the lake",
       "thought": "Let the rain have the last word today.",
-      "lead": "After an evening shower, walkers heard a low chorus near the shallow end of a neighbourhood lake. The sound came from several patches of reeds just beyond the path.",
-      "body": "A group of students recorded short clips from the bank. They are building an audio diary of the lake through the seasons, with a minute of quiet before every recording."
+      "lead": "After an evening shower, walkers heard a low chorus near the shallow end of a neighbourhood lake. The sound came from several patches of reeds just beyond the path."
     },
     {
       "topic": "Philanthropy",
       "headline": "An equipment library lends school sports kits for a season",
       "thought": "What you’ve outgrown could be someone’s first pair.",
       "lead": "A group of parents in Bengaluru has turned a spare room into a lending library for sports equipment. Students can borrow a kit for a full school season.",
-      "body": "Volunteers sort the donations by size and repair straps and handles before each loan. The first rack to empty held small cricket pads."
-    },
-    {
-      "topic": "Nature",
-      "headline": "Volunteers plant shade trees along a lakeside path",
-      "thought": "Someone planted the shade you stand in.",
-      "lead": "A group of neighbours has planted saplings beside a stretch of lake path where walkers usually turn back in the midday heat. The group chose the spots by tracing the reach of existing shade.",
-      "body": "Each row has a pair of volunteers to look after it. The group plans to repeat its shade map every summer as the canopies grow."
+      "date": "Wed, 23 Dec",
+      "period": 1
     },
     {
       "topic": "Sports",
       "headline": "Runners add a walking group to a popular lake loop",
       "thought": "There’s a pace that lets you keep going.",
       "lead": "A running club in south Bengaluru has added a walking group to its lake circuit. The new group starts a little earlier, so everyone finishes at the same tea stall.",
-      "body": "Two volunteers take turns at the back of the pack. They chose the meeting point after members said the conversation after a run was what brought them back."
+      "date": "Wed, 23 Dec",
+      "period": 0
+    },
+    {
+      "thought": "Even a familiar street has something left to show you.",
+      "date": "Tue, 22 Dec",
+      "period": 1
     }
   ];
 
@@ -104,10 +88,12 @@
   displaySettings();
   if (!today) return;
 
-  const periods = ['Midnight', 'Morning', 'Noon', 'Evening'];
-  const times = ['midnight', '6 am', 'noon', '6 pm'];
-  const icons = ['night', 'mist', 'sun', 'rain'];
-  const conditions = ['19° Clear', '21° Mist', '28° Sunny', '23° Light rain'];
+  // Keep the Android art codes even though there are only two editions.
+  const periods = [
+    {name:'Morning', time:'6 am', orbit:1, icon:'mist', weather:'21° Mist'},
+    {name:'Evening', time:'6 pm', orbit:3, icon:'rain', weather:'23° Light rain'}
+  ];
+  const archive = samples.slice(periods.length);
   const buttons = [...document.querySelectorAll('.times [role=group] button')];
   const votes = [...document.querySelectorAll('.feedback [aria-pressed]')];
   const responses = new Map();
@@ -117,11 +103,13 @@
 
   function updateStory(section, item) {
     section.querySelector('.thought').textContent = item.thought;
+    const story = section.querySelector('.story');
+    story.hidden = !item.headline;
+    section.querySelector('details').open = false;
+    if (story.hidden) return;
     section.querySelector('.topic').textContent = 'Around you · ' + item.topic + ' · Sample';
     section.querySelector('summary span').textContent = item.headline;
-    const paragraphs = section.querySelectorAll('details p');
-    paragraphs[0].textContent = item.lead;
-    paragraphs[1].textContent = item.body;
+    section.querySelector('details p').textContent = item.lead;
   }
 
   function updateVotes() {
@@ -144,30 +132,34 @@
   function showEdition(index) {
     current = index;
     updateStory(today, samples[current]);
-    get('#today canvas').dataset.orbit = index;
-    get('.weather use').setAttribute('href', '#' + icons[index]);
-    get('.weather span').textContent = conditions[index];
-    get('#today .period').textContent = periods[index] + ' edition';
-    get('.next').textContent = 'Next edition at ' + times[(index + 1) % 4];
+    const edition = periods[index];
+    get('#today canvas').dataset.orbit = edition.orbit;
+    get('.weather use').setAttribute('href', '#' + edition.icon);
+    get('.weather span').textContent = edition.weather;
+    get('#today .period').textContent = edition.name + ' edition · ' + edition.time + ' · Sample';
+    get('.next').textContent = 'Next edition at ' + periods[(index + 1) % periods.length].time;
     buttons.forEach((button, n) => button.setAttribute('aria-pressed', n === index));
     updateVotes();
   }
 
   function showHistory(index) {
     past = index;
-    const slot = 3 - index;
-    updateStory(history, samples[4 + index]);
-    get('#history canvas').dataset.slot = slot;
-    get('.past-weather span').textContent = conditions[slot];
-    get('#history .period').textContent = 'Wed, 23 Dec · ' + periods[slot] + ' · Sample';
-    get('.pager span').textContent = (index + 1) + ' / 3';
+    const item = archive[index];
+    const edition = periods[item.period];
+    updateStory(history, item);
+    get('#history canvas').dataset.slot = edition.orbit;
+    get('.past-weather span').textContent = edition.weather;
+    get('#history .period').textContent = item.date + ' · ' + edition.name + ' · Sample';
+    get('.pager span').textContent = (index + 1) + ' / ' + archive.length;
     pager[0].disabled = index === 0;
-    pager[1].disabled = index === 2;
+    pager[1].disabled = index === archive.length - 1;
   }
 
+  showEdition(0);
+  showHistory(0);
   for (const control of document.querySelectorAll('.feedback,.times,.pager,.share')) control.hidden = false;
   buttons.forEach((button, n) => { button.onclick = () => showEdition(n); });
-  get('.next').onclick = () => showEdition((current + 1) % 4);
+  get('.next').onclick = () => showEdition((current + 1) % periods.length);
   pager[0].onclick = () => showHistory(past - 1);
   pager[1].onclick = () => showHistory(past + 1);
 
@@ -271,7 +263,7 @@
   }
   for (const section of [today, history]) {
     section.querySelector('.share').onclick = () => {
-      slot = section === today ? current : 3 - past;
+      slot = periods[section === today ? current : archive[past].period].orbit;
       thought = section.querySelector('.thought').textContent;
       card.setAttribute('aria-label', thought + ' — Statify');
       inverted = isDark();
