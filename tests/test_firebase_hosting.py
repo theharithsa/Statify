@@ -44,7 +44,8 @@ class FirebaseHostingTests(unittest.TestCase):
             {'source': '/api/' + name, 'run': {'serviceId': name.lower(), 'region': 'us-central1'}}
             for name in smoke.CALLABLES
         ])
-        self.assertEqual(len(set(smoke.CALLABLES)), 14)
+        self.assertEqual(len(set(smoke.CALLABLES)), 13)
+        self.assertNotIn('pausePresence', smoke.CALLABLES)
         self.assertTrue({'prepareEditions', 'deliverEdition', 'processLearning'}.isdisjoint(smoke.CALLABLES))
         self.assertCountEqual(hosting['redirects'], [
             {'source': path, 'destination': '/docs/product.html', 'type': 302}

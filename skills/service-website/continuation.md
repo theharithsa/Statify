@@ -63,3 +63,7 @@ Checked the final screen in Chromium at 390 px. The closing section has one Andr
 ## Studio and letter release · #32
 
 The studio shares the C3 flight and a bounded letter animation with the homepage editor. Only the studio exposes controls for individual effects. Checked 390 and 1280 px in the local Hosting emulator with keyboard switching, replay, pause, private release and reload. The first pass showed the letter particles crossing the label. The label now fades during release. Recheck the candidate, reduced motion and real Android performance. The studio has no analytics, storage or API integration.
+
+## Combined website release (#32)
+
+The owner approved the website and studio together. The 0.4.1 beta still supports nearby stories. Preserve its privacy and retention information alongside the 0.5.0 preview. Check that the studio and home editors never send text, the presence example stays local and the guide anchors still work on the deployed revision.

@@ -15,7 +15,11 @@
       "sections": [
         [
           "Share a thought",
-          "Tap Share thought. Choose Story, Portrait or Square, then save the image or pick a sharing app. Only the thought, artwork and butterfly go on the card."
+          "On an ordinary edition, tap Share thought. Choose Story, Portrait or Square, then save the image or pick a sharing app. Only the thought, artwork and butterfly go on the card. Private lines, the story and your location stay out. Sharing and ratings may be unavailable for gentle editions."
+        ],
+        [
+          "If something looks wrong",
+          "Check the city and interests in Settings, then reopen the app when connected. If a story or thought concerns you, use Report a story or thought in Settings within 24 hours of the edition being created."
         ],
         [
           "A question for testers",
@@ -24,7 +28,7 @@
       ]
     },
     "technical": {
-      "intro": "How Statify delivers a reviewed thought twice a day and counts people who choose to join a pause.",
+      "intro": "How the Android 0.4.1 beta delivers two daily editions and what the 0.5.0 preview changes.",
       "sections": [
         [
           "What the public site does",
@@ -33,7 +37,7 @@
       ]
     },
     "learning": {
-      "intro": "Choose the thoughts you’d like to see. You can change your choices without sharing private writing or turning on cloud history.",
+      "intro": "Choosing interests, saving history and learning from activity are separate decisions. You can use Statify with all three turned off.",
       "sections": [
         [
           "Shared training",
@@ -42,7 +46,7 @@
       ]
     },
     "settings": {
-      "intro": "These controls are for Android 0.5.0 (10). From Today, open Settings to check the installed version.",
+      "intro": "From Today, open Settings to check your version. These steps cover Android 0.4.1 (9). The changes planned for 0.5.0 (10) are listed at the end.",
       "sections": [
         [
           "City",
@@ -50,11 +54,11 @@
         ],
         [
           "Personalisation",
-          "Turn on Sync categories, choose thought categories and an optional style, then tap Save preferences. Turn it off and save to remove these choices from your account."
+          "Turn on Sync interests, choose topics and an optional Thought style, then tap Save preferences. With sync off, Statify uses a city edition without your chosen topics or style. Learn from my activity is off by default. Turning it off removes learned preferences separately from history."
         ],
         [
           "Notifications",
-          "Switch on Edition reminders, allow Android notifications and tap Save reminders. The morning and evening windows begin at 6 am and 6 pm in your city. You may see a thought on the lock screen. Reading works without notifications."
+          "Switch on Edition reminders, allow Android notifications and tap Save reminders. The morning and evening windows begin at 6 am and 6 pm in your city. You may see an ordinary thought on the lock screen. Sensitive or uncertain conditions use a neutral message. Reading works without notifications."
         ],
         [
           "Remember editions",
@@ -77,8 +81,8 @@
           "Sign out from Profile to stop reminders and erase this phone’s recent editions, bookmarks and private writing. Cloud history stays on your account. To remove the account, use Delete account in Profile or Privacy & history. The Privacy page explains how to request removal without the app."
         ],
         [
-          "Existing activity preferences",
-          "If you previously used learning, open Privacy & history and choose Remove past learned preferences."
+          "Planned for Android 0.5.0",
+          "Sync categories will replace Sync interests. Choose thought categories and an optional style, then tap Save preferences. Turning sync off and saving will remove those choices. To clear earlier activity scores, use Privacy & history → Remove past learned preferences."
         ]
       ]
     },
@@ -147,7 +151,7 @@
       ]
     },
     "privacy": {
-      "intro": "This policy covers the Statify Android app and website operated by theharithsa. The writing and count changes apply to the 0.5.0 update. Earlier installations may retain older data and settings.",
+      "intro": "Effective 25 December 2026. This policy covers the Statify Android 0.4.1 beta and public website, operated by theharithsa. Changes marked 0.5.0 are planned. The website uses samples only.",
       "sections": [
         [
           "Google sign-in",
@@ -155,31 +159,35 @@
         ],
         [
           "Approximate location",
-          "If you allow approximate location, Android obtains a foreground location and compares it with a directory of public city centres on your phone. Statify searches by city name and country. You can search manually instead. Firebase stores the selected city identifier and time zone. Our server receives no device coordinates. The selected city sets your clock. The app does not request background or precise location."
+          "If you allow approximate location, Android obtains a foreground location and compares it with a directory of public city centres on your phone. Statify searches by city name and country. You can search manually instead. Firebase stores the selected city identifier and time zone. Our server receives no device coordinates. We use a public city centre for weather. The app does not request background or precise location."
         ],
         [
           "Optional preferences",
-          "If you turn on Sync categories, Firestore keeps your chosen thought categories and optional style. You can use Statify without syncing them. Turning sync off removes these choices on the next successful update."
+          "If you choose Sync interests, we keep your chosen topics and optional thought style in your Firebase account to select editions. You can use a city edition without syncing either. Turning sync off removes these choices from the service on the next successful update."
         ],
         [
-          "Earlier versions",
-          "Old editions may have included a public story identifier or a link. Shared public summaries contain no reader identifiers and may remain after account deletion. This update does not request reporting or weather or generate content with AI."
+          "Public reports and AI",
+          "We use GDELT and publisher feeds, GeoNames city data and Open-Meteo weather. Google Gemini processes public reporting and local context to check relevance and sensitivity and to write and check briefs. Earlier versions also used AI to draft thoughts. We do not send your name, account identifier, notification token, feedback history or private lines to Gemini. Opening an original story takes you to the publisher, whose own privacy terms apply."
         ],
         [
-          "Earlier activity data",
-          "Older versions could save eligible views, article opens, reactions and saves alongside topic, slot and style. This update stops learning from activity. Remove past learned preferences under Privacy & history to clear the scores and queue deletion of activity records. We do not sell data, run ads or use activity for shared training."
+          "Reusable summaries",
+          "We retain public story details and approved summaries without a scheduled expiry so readers of the same report can share one brief. These records have no reader identifier, private writing or activity. Removing your account leaves that public material in place."
+        ],
+        [
+          "Optional learning",
+          "When enabled, eligible edition views, article opens, ratings and saves are stored with topic, time slot and style in Firestore. Scores personalise your own account. Sensitive, political, wellness and thought-only editions are excluded. Turning learning off clears learned scores and queues activity records for deletion. We do not sell data, run ads or train a shared model on your activity."
         ],
         [
           "Edition reminders",
-          "With reminders enabled, Firebase Cloud Messaging processes a device token and a reminder. A thought may appear on the lock screen. Switching reminders off removes the token on the next successful update. You can also block notifications in Android."
+          "With reminders enabled, Firebase Cloud Messaging processes a device token and a reminder. An ordinary thought may appear on the lock screen. Sensitive or unclear editions use generic wording. Switching reminders off removes the token on the next successful update. You can also block notifications in Android."
         ],
         [
           "Delivery and retention",
-          "We keep your profile, city and settings until changed or deleted. Editions expire after 24 hours and delivery records after seven days. We use a limited list of recent thought IDs for each time of day to reduce repeats even when cloud history is off. These lists are removed with your account."
+          "We keep your profile, city and settings until changed or deleted. Editions expire after 24 hours and delivery records after seven days. We retain up to 28 recent story IDs, the last ordinary thought ID and a bounded list of ordinary thought IDs by time of day to reduce repeats, even when cloud history and learning are off. These lists roll over and are removed with your account."
         ],
         [
           "Learning retention",
-          "Earlier activity records expire 30 days after the last recorded action for that edition. Previous scores can remain until removed or the account is deleted. Automated cleanup may take longer."
+          "Activity examples expire 30 days after the last recorded action for that edition. Learned scores lose weight over time and remain until you turn off learning or delete your account. Automated database cleanup can take longer than the expiry periods stated here."
         ],
         [
           "Data processors and security",
@@ -187,11 +195,15 @@
         ],
         [
           "Sharing and reports",
-          "Images are saved or shared only when you choose. Your selected destination handles the exported file. Use Report this thought in Statify to report a problem. We keep your chosen reason with the edition until it expires."
+          "Images are saved or shared only when you choose. Your selected destination handles the exported file. Use Report a story or thought in Statify to report a problem. We keep your chosen reason with the edition until it expires."
+        ],
+        [
+          "Planned for Android 0.5.0",
+          "New editions will use reviewed thoughts without news, weather or AI generation. Sync categories will store your chosen categories and optional style in Firestore until you turn off sync and save. Activity learning will stop. You’ll be able to clear existing scores and queue activity records for deletion under Privacy & history → Remove past learned preferences."
         ],
         [
           "While you browse",
-          "The preview keeps your writing, reactions and sample selections only in page memory. Leaving or reloading the page clears them. The light or dark theme and motion preference use session storage. The preview does not submit your writing or add you to a real count. There are no Statify analytics or advertising scripts."
+          "The preview keeps your writing, reactions and sample selections only in page memory. Leaving or reloading the page clears them. Session storage remembers your theme, motion preference and whether the welcome animation has played in this tab. The preview does not submit your writing or add you to a real count. There are no Statify analytics or advertising scripts."
         ],
         [
           "Hosting and sharing",

@@ -34,3 +34,7 @@ Applied App Launchpad candidate f074435 to the service check and Git fixtures. L
 ## Standalone studio · #32
 
 Reviewed the 97466f2 site package, the deployment workflow and the 14-callable contract. Added a static alias, a Pages subdirectory and source revision verification. The isolated demo Hosting emulator served the clean URL and redirected the trailing slash. All eight targeted Hosting tests passed, including a simulated missing studio. The full local suite passed 79 tests. Ruff and Node syntax checks passed. No Firebase resource was changed. Require the approved predecessor and its backend prerequisites before promotion.
+
+## Website release boundary (#32)
+
+The proposed pausePresence endpoint returned 404 before website publication. The site has no dependency on it. The combined change retains all 13 installed-client rewrites and adds only the studio alias and redirect. The earlier presence prerequisites apply when that API is added. Verify the published merge revision across the custom domain and all unsigned route denials using the [Hosting runbook](../../docs/firebase-hosting.md).

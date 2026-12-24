@@ -97,7 +97,8 @@ class PublicDocsTests(unittest.TestCase):
             for phrase in ('id="cloud-history"', 'id="on-device"', 'id="presence"', '48 hours', 'Cloud history starts off',
                            '365 days', '31 recorded days', 'We never upload your words',
                            '24 hours', 'seven days', '30 days', 'lock screen',
-                           'Delete%20my%20Statify%20cloud%20history'):
+                           'Delete%20my%20Statify%20cloud%20history', 'Sync interests', 'GDELT',
+                           'Open-Meteo', 'Gemini', 'Optional learning', '0.4.1', '0.5.0'):
                 self.assertIn(phrase, policy)
             for control in ('Retry removing cloud history', 'Clear cloud history',
                             'Delete device saves', 'Remember editions'):

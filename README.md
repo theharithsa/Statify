@@ -37,7 +37,7 @@ Open [the local preview](http://127.0.0.1:8000/). Visit each guide from the land
 
 - Edit the landing page and its browser interactions in [site](site/). Guide content lives in [the guide manifest](docs/public-guides.json) and [HTML fragments](site/guides/).
 - Link your pull request to an issue on the [Statify Project](https://github.com/users/theharithsa/projects/10). Follow the [contribution guide](CONTRIBUTING.md) and update the relevant [service skill](skills/catalog.json) and continuation with checks you ran.
-- The [Firebase Hosting workflow](.github/workflows/firebase-hosting.yml) publishes the checked root build on main. See [deployment and rollback](docs/firebase-hosting.md) for the short-lived GitHub identity, compatibility links and the 14 app API routes. Check the [published site](https://statify.today/) after delivery.
+- The [Firebase Hosting workflow](.github/workflows/firebase-hosting.yml) publishes the checked root build on main. See [deployment and rollback](docs/firebase-hosting.md) for the short-lived GitHub identity, compatibility links and the 13 app API routes. Check the [published site](https://statify.today/) after delivery.
 
 [Changelog](CHANGELOG.md) · [Report a vulnerability privately](SECURITY.md) · [MIT license](LICENSE) · [Font license](site/media/OFL-PlusJakartaSans.txt)
 

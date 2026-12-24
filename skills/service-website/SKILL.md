@@ -46,3 +46,7 @@ Keep the privacy guide reachable directly without sign-in. Preserve `privacy.htm
 [The studio](../../site/motion-studio.html) is a separate page reached from Inside Statify. Keep study controls off the home page. Use the shared [flight](../../site/flight.js) and [letter release](../../site/letter-release.js), local fonts and one texture. Do not publish authoring instructions, external font requests, generated example writing or the study file. Keep the clock local, replay deliberate and state ephemeral. A visit to the studio never consumes the homepage entrance.
 
 The studio editor has no Keep action. Clear text on release, exit and restoration. Cancel transient glyphs on motion changes, hide and scroll away. Test the [browser paths](../../docs/preview-checks.md#motion-studio) with synthetic text, then check the homepage confirmation flow after a change to either shared script.
+
+## Website and Android release boundaries
+
+Check the [privacy guide](../../site/guides/privacy.html) and [guide copy](../../docs/public-guides.json) against the beta that people can install. Keep city weather, news providers, Gemini, interest sync, learning and deletion disclosures while 0.4.1 is in use. Label 0.5.0 features as previews. Exercise the homepage and studio without credentials and verify no requests to app services.

@@ -9,7 +9,7 @@ import time
 from build_public_docs import GUIDES
 
 CALLABLES = (
-    'searchCities', 'reportEdition', 'pausePresence', 'pauseHistory', 'getProfile', 'registerDevice',
+    'searchCities', 'reportEdition', 'pauseHistory', 'getProfile', 'registerDevice',
     'unregisterDevice', 'updatePreferences', 'currentEdition', 'readArticle',
     'setTrainingConsent', 'recordEvent', 'deleteAccount', 'requestTestNotification',
 )
