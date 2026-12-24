@@ -152,7 +152,7 @@ def shell(config, title, content, prefix, hosting, revision, error=False, slug=N
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.1A9 9 0 1 1 10.9 3 7.4 7.4 0 0 0 21 13.1Z"/>
 <g><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg></button></nav></header>
 <main id="main" tabindex="-1">{content}</main>
-<footer class="wrap footer"><nav aria-label="Policies">{footer}<button id="usage" role="switch" aria-label="Usage analytics" aria-checked="false" type="button" hidden>Analytics off</button></nav>{primary_action(site, hosting)}</footer></body></html>"""
+<footer class="wrap footer"><nav aria-label="Policies">{footer}<span class="usage-choice"><button id="usage" role="switch" aria-label="Usage analytics" aria-describedby="usage-note" aria-checked="false" type="button" hidden>Analytics off</button><span id="usage-note" role="status" hidden></span></span></nav>{primary_action(site, hosting)}</footer></body></html>"""
 
 
 def render(slug, data, config, hosting, revision, fragment):

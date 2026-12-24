@@ -9,6 +9,8 @@ description: Maintain Statify repository checks, service registration, public si
 
 For [issue 36](https://github.com/theharithsa/statify/issues/36) keep [measurement](../../docs/usage.md) isolated from all writing and sample choices. Build both targets. Keep the measurement document exclusive to Hosting and its narrow CSP separate from the parent. Verify both origins against the local Hosting emulator and preserve the 13 production rewrites.
 
+Keep the switch and its linked status message together in the shared footer and standalone Studio. Run [both package assertions](../../tests/test_usage_hosting.py) and the [browser suite](../../qa/usage.cjs) using the [local prerequisites](../../docs/testing.md). Check the recovery page can change the site preference without starting a frame. Verify www, Pages and previews never start the providers.
+
 
 The repository owner `theharithsa` maintains the Python standard-library scripts and GitHub Actions workflows. Read the [catalog](../catalog.json), [continuation](continuation.md) and [service contract](../../.agents/skills/app-launchpad/references/services.md). For preview content and visual acceptance, use the [website skill](../service-website/SKILL.md).
 

@@ -3,6 +3,7 @@
 const {chromium} = require('playwright-core');
 const assert = require('node:assert/strict');
 const root = 'https://statify.today';
+const www = 'https://www.statify.today';
 const alias = 'https://statify-meet.web.app';
 const origin = process.env.HOSTING_EMULATOR || 'http://127.0.0.1:5002';
 if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hosting emulator');
@@ -10,12 +11,12 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hostin
 (async () => {
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM});
   try {
-    const context = await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+    const context = await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:844},reducedMotion:'reduce'});
     const calls = [], errors = [];
     const marker = 'private-canary-410';
     await context.route('**/*', async route => {
       const req = route.request(), url = new URL(req.url());
-      if ([root,alias].includes(url.origin)) {
+      if ([root,alias,www].includes(url.origin) && !url.pathname.startsWith('/api/')) {
         if (url.origin === alias) {
           assert.equal(req.headers().referer,undefined);
           assert(!url.href.includes(marker));
@@ -40,7 +41,8 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hostin
     const frame = page => page.frames().find(f => f.url().startsWith(alias + '/'));
     await p.goto(root + '/?source=' + marker + '#private');
     const child = frame(p);
-    await child.waitForFunction(() => window.actions?.length);
+    const waitForAction = page => frame(page).waitForFunction(() => window.actions?.length, null, {polling:50});
+    await waitForAction(p);
     assert.equal(await child.evaluate(() => {try {return !!parent.document;} catch {return false;}}),false);
     await p.locator('#theme').click();
     await p.locator('#try-writing').click();
@@ -59,11 +61,19 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hostin
     assert.equal(layer.find(cmd => cmd[0] === 'consent')[2].analytics_storage,'denied');
     const other = await context.newPage();
     await other.goto(root + '/docs/privacy.html');
-    await frame(other).waitForFunction(() => window.actions?.length);
-    await p.locator('#usage').scrollIntoViewIfNeeded();
+    await waitForAction(other);
+    const toggle = p.getByRole('switch', {name:'Usage analytics'});
+    assert.equal(await toggle.getAttribute('aria-checked'), 'true');
+    assert.match(await p.locator('#usage-note').innerText(), /default/);
+    await toggle.focus();
+    await toggle.scrollIntoViewIfNeeded();
+    assert((await toggle.boundingBox()).height >= 44);
     if (process.env.PREVIEW) await p.screenshot({path:process.env.PREVIEW});
-    await p.locator('#usage').click();
+    await context.setOffline(true);
+    await p.keyboard.press('Space');
     await other.waitForFunction(() => !document.querySelector('iframe'));
+    await context.setOffline(false);
+    assert.equal(await toggle.getAttribute('aria-checked'),'false');
     await other.close();
     const total = calls.length;
     for (const route of ['/','/motion-studio','/docs/product.html','/not-a-page']) {
@@ -76,7 +86,8 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hostin
     await p.goto(root + '/motion-studio');
     await p.click('#usage');
     await p.waitForSelector('iframe',{state:'attached'});
-    await p.frameLocator('iframe').locator('head script[src*=js-cdn]').waitFor({state:'attached'}); await frame(p).waitForFunction(() => window.actions?.length);
+    await p.frameLocator('iframe').locator('head script[src*=js-cdn]').waitFor({state:'attached'});
+    await waitForAction(p);
     assert.deepEqual(await frame(p).evaluate(() => actions),['statify.studio.page_view']);
     for (const [name,value] of [['globalPrivacyControl',true],['doNotTrack','1'],['storage',null]]) {
       const fresh = await context.newPage();
@@ -88,7 +99,93 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hostin
       assert(!frame(fresh));
       await fresh.close();
     }
+    // Unsupported origins cannot boot the frame, even with a fresh default.
+    const beforeAliases = calls.length;
+    const unsupported = await context.newPage();
+    for (const path of ['/','/motion-studio','/docs/privacy.html']) {
+      await unsupported.goto(www + path);
+      assert(!frame(unsupported));
+      assert(await unsupported.locator('#usage').isHidden());
+    }
+    await unsupported.close();
+    assert.equal(calls.length,beforeAliases);
+
+    // A readable localStorage object can still refuse writes.
+    const blocked = await context.newPage();
+    await blocked.addInitScript(() => {
+      const write = Storage.prototype.setItem;
+      Storage.prototype.setItem = function(...args) {
+        if (this === localStorage) throw new DOMException('Full', 'QuotaExceededError');
+        return write.apply(this,args);
+      };
+    });
+    await blocked.goto(root + '/docs/privacy.html');
+    assert(!frame(blocked));
+    assert(await blocked.locator('#usage').isDisabled());
+    assert.match(await blocked.locator('#usage-note').innerText(), /storage/);
+    await blocked.close();
+    assert.equal(calls.length,beforeAliases);
+
+    // Fill the test origin to Chromium's real limit. Growing 'on' into
+    // 'off' now fails, but revoking by removal must still persist.
+    const second = await context.newPage();
+    await second.goto(root + '/docs/privacy.html');
+    await waitForAction(second);
+    const quota = await p.evaluate(() => {
+      let low = 0, high = 16 * 1024 * 1024;
+      while (high - low > 1) {
+        const size = Math.floor((high + low) / 2);
+        try { localStorage.setItem('qa-fill','x'.repeat(size)); low = size; }
+        catch (e) { if (e.name !== 'QuotaExceededError') throw e; high = size; }
+      }
+      return low;
+    });
+    assert(quota > 0 && quota < 16 * 1024 * 1024 - 1);
+    const beforeOff = calls.length;
+    await context.setOffline(true);
+    await p.click('#usage');
+    await second.waitForFunction(() => !document.querySelector('iframe'));
+    assert.equal(await p.evaluate(() => localStorage.getItem('statify.usage')), null);
+    await context.setOffline(false);
+    await p.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
+    assert(!frame(p));
+    await p.reload();
+    assert(!frame(p));
+    await p.evaluate(() => localStorage.removeItem('qa-fill'));
+    await second.reload();
+    assert(!frame(second));
+    assert.equal(calls.length,beforeOff);
+    await p.click('#usage');
+    await second.waitForSelector('iframe',{state:'attached'});
+    await second.frameLocator('iframe').locator('head script[src*=js-cdn]').waitFor({state:'attached'});
+    await waitForAction(second);
+
+    // If policy forbids removal too, close the other tab's frame, keep
+    // the unsaved choice through a restore and persist it once possible.
+    for (const tab of [p,second]) {
+      await tab.evaluate(() => {
+        for (const method of ['setItem','removeItem']) {
+          const original = Storage.prototype[method];
+          Storage.prototype[method] = function(...args) {
+            if (this === localStorage) throw new DOMException('Denied','SecurityError');
+            return original.apply(this,args);
+          };
+        }
+      });
+    }
+    await p.click('#usage');
+    await second.waitForFunction(() => !document.querySelector('iframe'));
+    assert.match(await p.locator('#usage-note').innerText(), /could not save/);
+    await p.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
+    assert(!frame(p));
+    const beforeRecovery = calls.length;
+    await p.reload();
+    assert(!frame(p));
+    assert.equal(await p.evaluate(() => localStorage.getItem('statify.usage')), 'off');
+    await second.reload();
+    assert(!frame(second));
+    assert.equal(calls.length,beforeRecovery);
     assert.deepEqual(errors,[]);
-    console.log('Origin isolation, fixed events, cross-tab opt-out, reload, re-enable, GPC, DNT, blocked storage and canary passed.');
+    console.log('Isolation, canary, keyboard, offline withdrawal, cross-tab, reload, re-enable, GPC, DNT, unsupported hosts, blocked writes, full quota and recovery passed.');
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

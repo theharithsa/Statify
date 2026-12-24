@@ -2,7 +2,7 @@
 
 ## Website review for issue 36
 
-The [approved website tour](https://github.com/theharithsa/statify/actions/runs/51663786956) is live at revision `0142e949d7202363b71af5c8616a0ba5e01e5378`. The new [analytics candidate](usage.md) stays separate until review. It changes the footer, privacy guide, Hosting policy and browser storage. The open Android and backend proposals have independent checks and rollout decisions.
+The [approved website tour](https://github.com/theharithsa/statify/actions/runs/51663786956) is live at revision `0142e949d7202363b71af5c8616a0ba5e01e5378`. The new [analytics candidate](usage.md) stays separate until review. It changes the footer, privacy guide, Hosting policy and browser storage. Check withdrawal across two tabs, reconnection and exhausted storage before rollout. The open Android and backend proposals have independent checks and rollout decisions.
 
 
 Status: pending decisions and implementation. This is not deployment authorization.

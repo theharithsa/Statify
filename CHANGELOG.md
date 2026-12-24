@@ -7,6 +7,7 @@
 
 ## [Unreleased]
 
+- Kept website analytics off after offline withdrawal, including when the browser runs out of storage. The footer now explains the default, browser privacy controls and any unsaved change.
 - Added a browser-wide analytics switch, an isolated frame for performance monitoring and Google Analytics, and an updated privacy guide. Private writing, category choices and reactions stay outside measurement.
 - Kept the deployed site at [the approved tour](https://github.com/theharithsa/statify/pull/35). See the [review notes](docs/usage.md) for validation and recovery.
 

@@ -24,6 +24,8 @@ class UsageTests(unittest.TestCase):
                     page = path.read_text(encoding='utf-8')
                     self.assertEqual(page.count('id="usage"'), 1, path)
                     self.assertEqual(page.count('usage.js'), 1, path)
+                    self.assertEqual(page.count('aria-describedby="usage-note"'), 1, path)
+                    self.assertEqual(page.count('id="usage-note" role="status"'), 1, path)
                     self.assertNotIn('googletagmanager.com', page)
                     self.assertNotIn('dynatrace', page.casefold())
 

@@ -2,6 +2,8 @@
 
 ## Website usage controls
 
+The local follow-up to `7b8d41d610f9a5c39aa5b7c7aa78494ffa8820b3` addresses a failed preference write that could re-enable measurement after an offline withdrawal. The switch now explains storage failures. In a disposable Chromium context, the [browser regression suite](../../qa/usage.cjs) passed keyboard activation, cross-tab withdrawal with a genuinely full quota, complete denial of writes and removal, simulated page restoration and reload. The Hosting emulator used local responses and stub providers. Both public package builds passed, as did all 82 foundation tests. The footer switch and status message fit in 16 keyboard checks across widths of 320 and 1280 pixels, light and dark appearance, home, Studio, Privacy and the recovery page. Check the reviewed commit and regional privacy requirements before publication. Live delivery and ingestion are separate checks.
+
 For [issue 36](https://github.com/theharithsa/statify/issues/36) keep [measurement](../../docs/usage.md) isolated from all writing and sample choices. Build both targets. Keep the measurement document exclusive to Hosting and its narrow CSP separate from the parent. Verify both origins against the local Hosting emulator and preserve the 13 production rewrites. Confirm the [browser tests](../../qa/usage.cjs) and rerun them on the reviewed head before deploying. Only the preceding website revision was authorized for publication.
 
 

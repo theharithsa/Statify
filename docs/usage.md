@@ -4,7 +4,11 @@
 
 ## Data boundaries
 
-On the canonical site the [local controller](../site/usage.js) checks Do Not Track, Global Privacy Control, storage access and the saved preference before creating anything. The browser keeps only an on or off setting for this feature. A missing choice defaults to on. Storage failure prevents startup. Changing to off removes the frame across open tabs. Earlier events are unaffected.
+On the canonical site the [local controller](../site/usage.js) checks Do Not Track, Global Privacy Control, storage access and the saved preference before creating anything. A new browser starts with analytics on only when storage is writable. The footer shows the current setting, its default and a keyboard-accessible switch. Error pages allow changing the site preference without loading a frame. Unsupported origins including www keep both the frame and switch hidden.
+
+Turning analytics off removes the frame immediately and updates other tabs through browser storage events, even offline. Earlier events are unaffected. The controller keeps the preference in `statify.usage` and a setup flag in `statify.usage.configured`. When quota prevents writing “off”, removing “on” with the flag still present means off. This survives a reload, reconnect or a return through browser history. Clearing both entries resets the default.
+
+If the browser also refuses removal, the current tab stays off. A same-origin broadcast asks other open tabs to stop. The switch explains that the change could not be saved. A temporary session flag, where available, lets the tab retry when it comes back online or reopens. A browser blocking every form of storage cannot guarantee persistence after a tab closes. No identifier or page content goes into these settings.
 
 The [sandboxed document](../site/measure.html) loads from the separate Firebase Hosting origin. Only that document permits measurement scripts. The browser prevents it from reading the editor, cards and main document. The frame has no referrer. Exact origin and source checks run on both ends. Direct visits, arbitrary URLs, error pages, GitHub Pages and local previews do not start SDKs.
 
@@ -19,6 +23,8 @@ Build the [Hosting target](firebase-hosting.md) and start the Hosting emulator f
 ```sh
 HOSTING_EMULATOR=http://127.0.0.1:5002 node qa/usage.cjs
 ```
+
+The suite fills a disposable browser context to its real storage limit. It also simulates denied writes and removals, a restored page and offline withdrawal in two tabs. It uses keyboard activation and checks the unsupported www host.
 
 Check the footer at narrow widths, confirm the parent cannot load remote scripts, and confirm the frame cannot read the parent. Check the canary and cross-tab switch before testing a clean synthetic visit with the real tags. Separate accepted network responses from dashboard reports. Never use a real reader's session for verification.
 

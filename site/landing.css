@@ -350,7 +350,10 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
 
 /* Keep the browser-wide choice reachable at every width. */
 .footer nav,.studio footer{flex-wrap:wrap}
-#usage{color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;font:inherit;padding:7px 13px;min-height:40px;cursor:pointer}
+.usage-choice{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.usage-choice:has(#usage[hidden]){display:none}
+#usage-note{font-weight:500;font-size:14px;line-height:1.5}
+#usage{color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;font:inherit;padding:7px 13px;min-height:44px;cursor:pointer}
 #usage[hidden]{display:none}
 #usage:disabled{cursor:default}
 #usage:focus-visible{outline:2px solid currentColor;outline-offset:4px}
