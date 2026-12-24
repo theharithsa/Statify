@@ -62,7 +62,7 @@
         ],
         [
           "Account",
-          "Signing out stops reminders on this account. Delete your Statify account to request removal of cloud data. See Privacy for a second way to request deletion."
+          "Signing out stops reminders on this account. Choose Delete account in Profile or Settings to request removal of your Statify account and associated data. The Privacy page also explains how to request deletion by email."
         ]
       ]
     },
@@ -134,14 +134,6 @@
       "intro": "Statify privacy policy for Android and the public website. Effective 24 December 2026. Statify is an independent service operated by theharithsa.",
       "sections": [
         [
-          "Delete your Statify account",
-          "In the Android app, open Profile or Settings, choose Delete account and confirm with the same Google account. During the closed test, you can also request deletion without the app. Email the developer at the address under App support on Statify’s Google Play listing from your sign-in address with the subject “Delete my Statify account”. Never send a password or verification code. We may ask you to confirm ownership."
-        ],
-        [
-          "What deletion removes",
-          "After verification we disable delivery and queue removal of your Firebase sign-in, city, settings, push token, history, activity and learned preferences. The worker normally runs every 15 minutes. A temporary block on the deleted account expires after one day to prevent old sessions from writing again. Provider backup and security records may persist under their retention policies. Deletion leaves your Google account and any exported images on your devices intact."
-        ],
-        [
           "Google sign-in",
           "The Android app requires Google sign-in. Google and Firebase Authentication process your account identifier, name, email and profile information to authenticate you and protect access. The backend uses a Firebase account identifier to separate readers. Firebase App Check and Play Integrity use app and device signals to check requests."
         ],
@@ -167,7 +159,7 @@
         ],
         [
           "Sharing and reports",
-          "Images are saved or shared only when you choose. Your selected destination handles the exported file. Use Report a story or thought in Statify to report a problem. We keep your chosen reason with the edition until it expires. For privacy questions or deletion, email the developer at the address under App support on Statify’s Google Play listing."
+          "Images are saved or shared only when you choose. Your selected destination handles the exported file. Use Report a story or thought in Statify to report a problem. We keep your chosen reason with the edition until it expires."
         ],
         [
           "While you browse",

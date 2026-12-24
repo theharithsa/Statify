@@ -64,6 +64,20 @@ class PublicDocsTests(unittest.TestCase):
             self.assertIn('id="storage"', learning)
             self.assertIn('BigQuery', learning)
 
+    def test_deletion_and_support_are_accessible_without_the_app(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            output = Path(scratch) / 'out'
+            build(ROOT, output, publish_for='theharithsa/statify')
+            policy = (output / 'docs/privacy.html').read_text(encoding='utf-8')
+            self.assertIn('id="delete-account"', policy)
+            self.assertIn('id="support"', policy)
+            self.assertIn('Delete your Statify account', policy)
+            self.assertIn('What deletion removes', policy)
+            email = 'harithsaofficial@gmail.com'
+            self.assertIn(f'href="mailto:{email}?subject=Delete%20my%20Statify%20account">{email}</a>', policy)
+            self.assertIn(f'href="mailto:{email}">{email}</a>', policy)
+            self.assertNotIn('under App support', policy)
+
     def test_build_rejects_missing_anchor_without_touching_output(self):
         with tempfile.TemporaryDirectory() as scratch:
             parent = Path(scratch)

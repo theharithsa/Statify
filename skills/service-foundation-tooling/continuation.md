@@ -11,3 +11,5 @@ On the local working tree, `python3.12 scripts/check_foundation.py --ready` pass
 - Run the [tooling checks](SKILL.md) on the candidate commit and inspect the PR’s Linux and Windows results. Confirm the package targets `theharithsa/statify`.
 - Verify branch rules and [Project](https://github.com/users/theharithsa/projects/10) intake against GitHub. Use the actual PR, release and Pages records for delivery state. Local validation does not establish deployment or a published version.
 - There is no runtime telemetry or database migration for these tools. If publication fails, inspect the package run, Pages settings and deployment permissions before retrying.
+
+Issue #6 adds privacy to the builder’s explicit fragment list at the 5935788 base. The public documentation suite confirms the support and deletion mailto links, visible addresses, subject and anchors. The local build and link checks passed. Verify the published artifact separately from CI.
