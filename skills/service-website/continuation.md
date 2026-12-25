@@ -1,3 +1,9 @@
+## Optional writing backup · 26 December 2026
+
+[Issue #68](https://github.com/theharithsa/statify/issues/68) follows [website 0.8.0](https://github.com/theharithsa/statify/commit/95c87074ddf108c3b2b74e7e06cfbc07c45f3463). The [guide](../../site/guides/product.html#backup) and [privacy disclosure](../../site/guides/privacy.html#writing-backup) cover the shared setup choice on builds 20–22. Older notes below describe release-time behaviour. The [Hosting control](../../docs/firebase-hosting.md#closed-test-backup-availability) opens setup only. A reader still needs to choose backup and keep the key. No library bytes or agreement versions change.
+
+Repeat the [signed-out walkthrough](../../docs/preview-checks.md#android-build-22-guides) on both packages. Check setup, missing controls, existing-key restore, device conflicts, rotation, pending updates, deletion and 24-hour local recovery. Record any signed-in restore separately without reader content or keys.
+
 ## Website 0.8.0 and Android build 22 · 26 December 2026
 
 [Issue #66](https://github.com/theharithsa/statify/issues/66) follows [website 0.7.3](https://github.com/theharithsa/statify/commit/7d2046fc01b68ac7009ebf62d684a35d2409e353). The [Android change](https://github.com/theharithsa/statify-mobile-android/issues/60) uses agreement 5. The [signed-out policy](../../site/guides/privacy.html#saved-sync) and guides describe independent bookmark sync, how saved references can reveal beliefs, the 4,096 limit and deleting cloud copies without erasing phone saves. Settings offers **Check for updates** without a list of thoughts. New writing backup setup stays paused. The release changes neither Hosting routes nor analytics.

@@ -11,6 +11,12 @@ The repository owner `theharithsa` maintains the Python standard-library scripts
 
 Review [the deployment guide](../../docs/firebase-hosting.md), `firebase.json`, the Hosting workflow and `scripts/verify_hosting.py` together. Keep root recovery links and a canonical link on each guide. Verify matching routes in the Android client. The build job has no cloud identity. Reject stale deployment heads. Verify both the default origin and statify.today with the exact source SHA. Keep deployments limited to Hosting.
 
+### Writing backup availability
+
+Check the [Hosting control](../../docs/firebase-hosting.md#closed-test-backup-availability), [library tests](../../tests/test_library_hosting.py) and [live verifier](../../scripts/verify_hosting.py) together. Keep `X-Statify-Backup: restore-verified-v4` scoped to the exact `/library.json` response. Reject a missing, wrong or duplicated value. Check fresh and conditional GETs on both hosts, including 304 responses and exact bytes for 200 responses. Do not place this signal in HTML, the library content or the Pages package.
+
+Android builds 20–22 share the 30-minute setup window. Coordinate removal with guide and test changes. Verify expiry without disturbing existing backups or local recovery. Keep Hosting results separate from signed-in device evidence.
+
 ## Reading release and browser isolation
 
 Protect the live catalog using the [reader comparison](../../qa/compare_readers.py) and the [publishing sequence](../../docs/firebase-hosting.md#reading-library). Preserve the seven morning identities and Gentle entries. Use a hidden key for withdrawals. A verse correction or addition requires an independently verified service pin before publication. Keep the signed release’s limits on thoughts, reflection text, wisdom, and minimum rotation coverage. Check history on manual releases too.

@@ -44,7 +44,8 @@
         "source": "/library.json",
         "headers": [
           { "key": "Content-Type", "value": "application/json; charset=utf-8" },
-          { "key": "Cache-Control", "value": "no-cache, must-revalidate" }
+          { "key": "Cache-Control", "value": "no-cache, must-revalidate" },
+          { "key": "X-Statify-Backup", "value": "restore-verified-v4" }
         ]
       },
       {

@@ -149,7 +149,7 @@
         "sh scripts/check.sh"
       ],
       "continuation": "skills/service-foundation-tooling/continuation.md",
-      "lastReviewedRevision": "bd81b3533d1a15447c3ad8a18c13fdc98e252bf8"
+      "lastReviewedRevision": "95c87074ddf108c3b2b74e7e06cfbc07c45f3463"
     },
     {
       "id": "website",
@@ -196,7 +196,7 @@
         "node qa/usage.cjs"
       ],
       "continuation": "skills/service-website/continuation.md",
-      "lastReviewedRevision": "7d2046fc01b68ac7009ebf62d684a35d2409e353"
+      "lastReviewedRevision": "95c87074ddf108c3b2b74e7e06cfbc07c45f3463"
     }
   ]
 }

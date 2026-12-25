@@ -11,6 +11,12 @@ The repository owner `theharithsa` maintains the public site at statify.today. R
 
 Use one signed-out `/docs/privacy.html` page. [The guide data](../../docs/public-guides.json) supplies its version, date and privacy details. [The policy fragment](../../site/guides/privacy.html) holds the agreement, source disclosures and public anchors. Keep the Android link, report address, deletion and contact anchors stable. Change the agreement version only for a change in meaning. Coordinate that version and visible date with the app, age guidance, store listing and Play data safety answers before release.
 
+### Encrypted writing backup
+
+For builds 20–22, follow the [availability checks](../../docs/firebase-hosting.md#closed-test-backup-availability) on both Hosting domains. Keep the [setup steps](../../site/guides/product.html#backup) and [policy](../../site/guides/privacy.html#writing-backup) consistent. Explain off-by-default backup, key confirmation, restore with the same account, offline changes, rotation, conflicts and account-wide copy removal. A restored backup enables future backups on that phone. Distinguish the 24-hour local recovery window and separate bookmark and history settings. Keep recovery keys and writing out of the website.
+
+Check the [two public packages](../../docs/preview-checks.md#android-build-22-guides) and report device results separately. The control affects new setup only. A successful Hosting check provides no evidence of a signed-in restore.
+
 ### Android build 22 guides
 
 Use the [build 22 checks](../../docs/preview-checks.md#android-build-22-guides) for Android 0.11.0 (22) and agreement 5 dated 26 December 2026. Match **Settings → Check for updates** and **Profile → Saved** to the app. Keep the old catalogue and any complete list of thoughts out of the current user journey. A refresh can change the explanation without changing the edition.
@@ -19,11 +25,11 @@ Keep the signed-out [bookmark disclosure](../../site/guides/privacy.html#saved-s
 
 ### Android build 21 guides (historical)
 
-Use the [build 21 guide checks](../../docs/preview-checks.md#android-build-21-guides) on Hosting and Pages. Distinguish Today from **Reading library → From books** and **Read reflection** from private **Read writing**. Explain how to review an uncertain city match. Both build 21 tests pause new backup setup. Keep existing-key recovery available and label build 19 opt-in as historical. Retain agreement 4 and the existing [Hosting control](../../docs/firebase-hosting.md#closed-test-backup-availability).
+Use the [build 21 guide checks](../../docs/preview-checks.md#android-build-21-guides) on Hosting and Pages. Distinguish Today from **Reading library → From books** and **Read reflection** from private **Read writing**. Explain how to review an uncertain city match. Build 21 initially paused setup on both test tracks. Preserve agreement 4. Follow the [current setup rules](#encrypted-writing-backup) for readers still on this build.
 
-### Android build 20 closed test
+### Android build 20 closed test (historical)
 
-Use the [two-package checks](../../docs/preview-checks.md#android-build-20-guides) for agreement 4. Explain that build 20 pauses new encrypted backup setup pending a verified signed-in restore. Build 19 retains internal opt-in. Keep 24-hour device recovery separate from the existing cloud copy. Match **Already have a recovery key?**, **Restore** and **Delete copy** on fresh installs. Explain that a restore enables backup for kept notes on that phone. Public copy never activates this option. Leave [the rollout header](../../docs/firebase-hosting.md#closed-test-backup-availability) absent until a separate verified release.
+The original [build 20 checks](../../docs/preview-checks.md#android-build-20-guides) covered a pause in new setup. Keep the fallback actions **Already have a recovery key?**, **Restore** and **Delete copy** available in the guides. Use the [current availability checks](#encrypted-writing-backup) for ongoing tests.
 
 ### Android build 19 guide checks
 

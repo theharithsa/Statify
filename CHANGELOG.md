@@ -1,5 +1,11 @@
 # Statify website changelog
 
+## 0.8.1 · 26 December 2026
+
+- [Issue #68](https://github.com/theharithsa/statify/issues/68) makes [encrypted writing backup](site/guides/product.html#backup) available in Android builds 20–22. It stays off until a reader sets it up or restores an existing copy with a recovery key. Cloud history and bookmark sync remain separate choices.
+- The [guides](site/guides/privacy.html#writing-backup) cover key confirmation, restore, rotation, offline changes and deletion. Words a reader lets go remain recoverable only on the phone for 24 hours.
+- [Hosting checks](docs/firebase-hosting.md#closed-test-backup-availability) cover fresh and conditional library requests. The contents of library 6, API routes and agreement versions are unchanged.
+
 ## 0.8.0 · 26 December 2026
 
 - [Issue #66](https://github.com/theharithsa/statify/issues/66) updates the website for [Android 0.11.0 (22)](https://github.com/theharithsa/statify-mobile-android/issues/60). Settings offers one **Check for updates** button. Readers can still open a matching reflection from Today or Saved.

@@ -63,11 +63,17 @@ Follow the [guide checks](preview-checks.md#android-build-22-guides) and [readin
 
 ## Closed test backup availability
 
-Android build 22 keeps new backup setup paused. [Issue #64](https://github.com/theharithsa/statify/issues/64) documents the pause on new encrypted backup setup for both internal and closed tests of Android 0.10.2 (21). [Issue #60](https://github.com/theharithsa/statify/issues/60) covered the pause in closed build 20 and opt-in in internal build 19. Neither the guides nor the public library contents change the Android control. This release leaves the `X-Statify-Backup` response header absent on `/library.json`. Do not enable it as part of this documentation change.
+[Issue #68](https://github.com/theharithsa/statify/issues/68) makes new setup available in Android builds 20–22 on both test tracks. They use the same response header. The previous pauses in [closed build 20](https://github.com/theharithsa/statify/issues/60) and [build 21](https://github.com/theharithsa/statify/issues/64) describe those releases at launch. Internal build 19 offered setup independently.
 
-Before a separate activation, verify a successful restore with a signed-in test account on the intended Android build. Check that a new phone can open the synthetic kept note with the saved key, that the wrong key cannot restore it and that deletion leaves local notes intact. Record the tested revision and outcome without keys or writing. Confirm the [signed-out guides](preview-checks.md#android-build-22-guides), policy and Play disclosures match.
+Set `X-Statify-Backup: restore-verified-v4` only on the exact `/library.json` path in [Firebase Hosting](../firebase.json). The value is the Android client’s existing switch. It records no restore result. An accepted library response with this header offers setup for 30 minutes in memory. A subsequent accepted response with a missing or different value closes setup. A network failure does not renew the window. Library contents, guide text and GitHub Pages cannot open it.
 
-Build 20 recognises `restore-verified-v4` only from the library response. A matching response allows new setup for 30 minutes in memory. A missing or different value closes it. Removing the header does not revoke existing backups. Check fresh and revalidated responses before drawing conclusions about a cached client. Keep local recovery and management of existing copies available regardless of this signal.
+Backup starts off. Readers [save and confirm a key](../site/guides/product.html#backup) or restore a backup with the existing key and account. Keep the [policy](../site/guides/privacy.html#writing-backup), app notice and Play disclosures aligned. Check the [signed-out guides](preview-checks.md#android-build-22-guides) separately from the signed-in Android flow.
+
+1. Check the header rules and library tests before deploying. Preserve the exact library bytes, API rewrites and privacy routes.
+2. On `statify.today` and `statify-meet.web.app`, fetch the library without a validator. Require HTTP 200, the committed bytes, JSON, revalidation directives, an ETag and the exact setup header. Send that ETag in `If-None-Match`. Require the same setup header on HTTP 304 or a fresh HTTP 200 with the matching bytes. Check that other paths omit it.
+3. Record device evidence separately. With a signed-in test account and synthetic note, check that a wrong key fails, the correct key restores on a second device and deleting the backup leaves local writing in Saved. Record only the build and outcome. Keep keys and writing out of logs and screenshots.
+
+To pause new setup again, remove the library header and update the corresponding checks and guides in one reviewed change. Verify both response paths on both hosts and allow up to 30 minutes for already opened windows to expire. Preserve existing-key restore, deletion and the 24-hour local recovery area. This rollback must not erase any reader’s notes or backup.
 
 ## Android build 19 and the website
 
