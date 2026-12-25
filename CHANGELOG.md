@@ -1,5 +1,9 @@
 # Statify website changelog
 
+## Unreleased
+
+- The reader guides and policy notes distinguish the Android 0.6.0 (12) test for adults from build 11. They explain the seven January stories, evening readings, optional analytics and the controls that still apply outside the test week.
+
 ## 0.5.0 · 25 December 2026
 
 - [Issue #38](https://github.com/theharithsa/statify/issues/38) connects the optional Android shared count through `/api/pausePresence` and keeps all earlier service paths. The Hosting workflow verifies all 14 unsigned denials after publishing.

@@ -1,3 +1,9 @@
+## Android 0.6.0 test guides · 25 December 2026
+
+[Issue #44](https://github.com/theharithsa/statify/issues/44) builds on [website #43](https://github.com/theharithsa/statify/pull/43) at `67a721617acca9af079f38297ceb33bf3feaec38`. The signed-out guides distinguish build 12 from build 11. Keep version 1 and its date aligned with Android. Check the 18+ test audience, agreement before sign-in, separate usage choice and dates against the candidate. The disabled website file cannot turn off the seven stories bundled with the app.
+
+The [reader checks](../../docs/preview-checks.md#january-policy-notes) passed locally for both packages, as did all 99 tests, Ruff and whitespace checks. Recheck the published policy, Play declarations and signed Android behaviour separately before admitting testers. These changes do not enable website analytics or automatic publication.
+
 ## Policy notes · 25 December 2026
 
 [Issue #42](https://github.com/theharithsa/statify/issues/42) builds on website [draft #41](https://github.com/theharithsa/statify/pull/41) at `c0fd16dd60a5646d682ecb278838c44efb7adf1d`. Version 1 extends the existing signed-out privacy guide. The January test uses one default closed card and a separate, explicit choice for analytics. The site neither enables collection nor publishes content by itself. Keep the empty disabled file unchanged. Preserve the support, deletion, cloud history, learning and count anchors.

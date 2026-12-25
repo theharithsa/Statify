@@ -46,7 +46,7 @@
       ]
     },
     "settings": {
-      "intro": "From Today, open Settings. These steps cover Android 0.5.0 (11). The final section explains the proposed January test.",
+      "intro": "From Today, open Settings. These steps cover Android 0.5.0 (11) and the Android 0.6.0 (12) test. Check your version at the bottom of Settings.",
       "sections": [
         [
           "City",
@@ -85,8 +85,8 @@
           "Under Privacy & history, choose Remove past learned preferences if shown. This clears scores and requests deletion of earlier activity. Your chosen categories, private writing and cloud history stay in place."
         ],
         [
-          "January test only",
-          "Daily card starts on. Turning it off hides morning news and evening wisdom and stops new downloads. Analytics starts off. Declining analytics leaves the rest of Statify unchanged. Read Policy notes at the end of Settings or before signing in."
+          "Android 0.6.0 (12) test only",
+          "Daily card starts on. The card stays closed until you tap it. Turning it off hides morning news and evening wisdom and stops new downloads. Analytics starts off. Declining analytics leaves the rest of Statify unchanged. Read Policy notes at the end of Settings or before signing in."
         ]
       ]
     },
@@ -155,7 +155,7 @@
       ]
     },
     "privacy": {
-      "intro": "Policy notes · Version 1 · 25 December 2026. Statify is operated by theharithsa. These notes cover Android 0.5.0 (11), earlier versions and the public website. The January test changes described below are proposed.",
+      "intro": "Policy notes · Version 1 · 25 December 2026. Statify is operated by theharithsa. These notes cover the Android 0.6.0 (12) test, Android 0.5.0 (11), earlier versions and the public website.",
       "sections": [
         [
           "Google sign-in",
@@ -163,7 +163,7 @@
         ],
         [
           "Approximate location",
-          "If you allow approximate location, Android compares it with a directory of public city centres on your phone. You can search by city and country instead. Firebase stores your city identifier and time zone to schedule editions. The service receives no device coordinates. The app does not request background or precise location."
+          "If you allow approximate location, Android compares it with a directory of public city centres on your phone. Automatic mode can check again when you open the app and send the matching city and country to Statify. A manual search sends the city name you type. Choosing a city manually stops automatic checks. Firebase stores your city identifier and time zone to schedule editions. The service receives no device coordinates. The app does not request background or precise location."
         ],
         [
           "Optional preferences",
@@ -171,7 +171,7 @@
         ],
         [
           "Earlier editions",
-          "Android 0.5.0 uses a human-reviewed library. New editions do not fetch news or weather or generate text with AI. Earlier versions, including 0.4.1 and 0.4.2, could show stories from GDELT and publisher feeds. We used Open-Meteo weather for a public city centre and Gemini for public reporting and context. We did not send your account details, feedback history, notification token or private writing to Gemini. Publisher sites have their own privacy terms."
+          "Android 0.5.0 (11) uses a human-reviewed library. This version does not fetch news or weather or generate text with AI. Earlier versions, including 0.4.1 and 0.4.2, could show stories from GDELT and publisher feeds. We used Open-Meteo weather for a public city centre and Gemini for public reporting and context. We did not send your account details, feedback history, notification token or private writing to Gemini. Publisher sites have their own privacy terms."
         ],
         [
           "Older summaries",
@@ -238,7 +238,7 @@
       ]
     },
     "terms": {
-      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. The proposed January Android test is for people aged 18 and over. Statify does not provide medical or religious advice.",
+      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. The Android 0.6.0 (12) test is for people aged 18 and over. Statify does not provide medical or religious advice.",
       "sections": [
         [
           "Using the preview",

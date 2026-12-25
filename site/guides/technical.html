@@ -1,5 +1,5 @@
 <h2 id="pilot">Which version this describes</h2>
-<p>Android 0.5.0 (11) uses one reviewed thought per edition. Older apps can receive a thought without a story. Update through Google Play to join other readers or choose categories. Google sign-in, Firebase Authentication and App Check protect access to account information.</p>
+<p>Android 0.5.0 (11) and the Android 0.6.0 (12) test use one reviewed thought per edition. Older apps can receive a thought without a story. Update through Google Play to join other readers or choose categories. Google sign-in, Firebase Authentication and App Check protect access to account information.</p>
 <h2 id="flow">A city, with or without location access</h2>
 <p>Android uses foreground approximate location to match a city on the phone. You can search manually. The server uses <a href="https://www.geonames.org/">GeoNames</a> names, aliases, time zones and rounded city centres under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. It does not need your device coordinates.</p>
 <h2 id="schedule">Two local windows</h2>
@@ -20,6 +20,6 @@
 <p>Check <a href="settings.html">Settings</a> for your city, preferences and notifications. Use <strong>Report this thought</strong> while the edition is available or <a href="privacy.html#support">contact Statify</a>.</p>
 <h2 id="domain">How the app reaches Statify</h2>
 <p>The Android app uses named paths under <code>https://statify.today/api/</code>. Firebase Hosting routes each request to its service. The <code>pausePresence</code> route checks sign-in and app identity just like the other routes. Older clients retain their original addresses. Sign-in, device checks and notification delivery use their providers’ domains. The web preview never calls these services.</p>
-<h2 id="january-test">Proposed January test</h2>
-<p>Reviewed reflections can open offline. The daily card can use packaged material and a separate <a href="privacy.html#one-good-thing">public download</a> while the app is open. One setting hides the morning and evening card and stops new file requests. The daily card never enters the edition reminder.</p>
+<h2 id="january-test">January test in Android 0.6.0 (12)</h2>
+<p>Reflections, the seven morning stories for 1 to 7 January 2027 and evening readings from 1 January can open offline. Outside the test week, a morning story depends on a <a href="privacy.html#one-good-thing">public download</a> while the app is open. One setting hides the morning and evening card and stops new file requests. The daily card never enters the edition reminder.</p>
 <p>The <a href="privacy.html#policy-notes">agreement</a> precedes sign-in. After sign-in, the phone waits for a separate Yes before starting <a href="privacy.html#analytics">usage analytics</a>. These counts are separate from account records, optional history and the shared presence total. The website preview does not record any of them.</p>
