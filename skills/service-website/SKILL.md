@@ -11,11 +11,19 @@ The repository owner `theharithsa` maintains the public site at statify.today. R
 
 Use one signed-out `/docs/privacy.html` page. [The guide data](../../docs/public-guides.json) supplies its version, date and privacy details. [The policy fragment](../../site/guides/privacy.html) holds the agreement, source disclosures and public anchors. Keep the Android link, report address, deletion and contact anchors stable. Change the agreement version only for a change in meaning. Coordinate that version and visible date with the app, age guidance, store listing and Play data safety answers before release.
 
+### Android build 19 guide checks
+
+Follow the [signed-out walkthrough](../../docs/preview-checks.md#android-build-19-guides) in both packages. Match agreement 4 to 25 December 2026. Keep the distinction between a locally encrypted kept note, the 24-hour on-device recovery area, optional encrypted backup and optional cloud history. Document recovery keys, connection failures, deletion and the account, size, revision and time visible to the service. Never collect a key or writing in the preview. Verify the Android notice, backup behaviour and Play disclosures independently.
+
+Preserve the four widget names, exact thought tap and withdrawal fallback. A refresh never counts. Explain foreground city access, manual lock and the Android settings recovery path. Name sources on book-based readings. Keep factual AI disclosure in the policy. Maintain the existing [Hosting paths](../../docs/firebase-hosting.md#android-build-19-and-the-website) for public readings, signed checks and encrypted backup.
+
+### Earlier policy versions
+
 Policy version 3 covers automatic edition counting in Android 0.7.0 (14) after acceptance, sign-in and online opening. Preserve the manual control explanation for builds 11 and 13. Confirm the [signed-out checks](../../docs/preview-checks.md#january-policy-notes), the three-account threshold, cross-city scope, shared 48-hour expiry from the first join and removal of the private marker on deletion. Keep optional usage counts separate. Explain the December preview, January 1–7 schedule and separate daily download. A local visit starts at 6 am in the chosen city, even with analytics off. A 30-day report marker is separate from usage, private writing and the shared count. Keep the queued-action notice. Check both packages using the [reader walkthrough](../../docs/preview-checks.md#reading-library-and-website-privacy).
 
 ### Android build 17 guide checks
 
-Use the [guide walkthrough](../../docs/preview-checks.md#android-build-17-guides) and compare with the actual Android controls. Keep the [city and photo disclosure](../../site/guides/privacy.html#city-and-photo) clear about foreground permission, offline city lookup, ID registration, manual name search, the Google image request and the account-scoped thumbnail in memory. Keep the version 3 agreement and its date for this clarification. Never request an account photo or location from the public guides.
+Use the [guide walkthrough](../../docs/preview-checks.md#android-build-17-guides) and compare with the actual Android controls. Keep the [city and photo disclosure](../../site/guides/privacy.html#city-and-photo) clear about foreground permission, offline city lookup, ID registration, manual name search, the Google image request and the account-scoped thumbnail in memory. Version 3 applied to builds 14–18. Never request an account photo or location from the public guides.
 
 Keep [Writing](../../site/guides/product.html#saved) separate from a saved thought. Group notes by the original city-local save time when present and by the edition date for older notes. Distinguish private reading from editing, bookmarks and optional cloud flags. Check that the public guide describes the current Profile, Today actions, transition, motion control and dark background without changing the website preview.
 

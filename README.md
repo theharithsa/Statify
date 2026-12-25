@@ -4,11 +4,13 @@ Statify offers a thought each morning and evening. The Android beta includes pri
 
 ## Public reading library
 
-Android builds 13 and 14 check the [shared library](site/library.json) for corrections and withdrawals. The [hosting guide](docs/firebase-hosting.md#reading-library) explains release checks and recovery. [Optional website analytics](docs/usage.md) starts off and runs separately from the writing preview.
+Android builds 13 and later check the [shared library](site/library.json) for corrections and withdrawals. The [hosting guide](docs/firebase-hosting.md#reading-library) explains release checks and recovery. In Android build 19, the hidden-item check also delivers reviewed explanations from Firestore. Updating these readings does not require uploading an app bundle. [Optional website analytics](docs/usage.md) starts off and runs separately from the writing preview.
 
 ## Android beta
 
-The [Android guide](site/guides/product.html#home) covers the 0.8.1 (17) test and earlier builds for readers aged 18 and over. See [how to find an earlier note](site/guides/product.html#saved) and [how city matching and profile photos work](site/guides/privacy.html#city-and-photo). In builds 11 and 13 you join by tapping. Once you accept [policy version 3](site/guides/privacy.html#presence) and sign in, opening build 14 or later online counts your account once per edition. This is separate from optional usage analytics and days visited on this phone. Check your version in Settings. If you’re still on 0.4.2 (10), update through Google Play when available. The beta has space for 50 registered accounts.
+The [Android guide](site/guides/product.html#home) covers the 0.10.0 (19) test and earlier versions for readers aged 18 and over. The beta has space for 50 registered accounts. Check your version in Settings. The guide covers [home screen widgets](site/guides/product.html#widgets), [city matching](site/guides/product.html#city), [finding a note](site/guides/product.html#saved) and [encrypted backup](site/guides/privacy.html#writing-backup).
+
+Build 19 asks readers to accept [policy version 4](site/guides/privacy.html#policy-notes). The backup switch remains off until chosen separately. In builds 11 and 13 you join the shared count by tapping. In build 14 and later, opening the app online after agreement and sign-in counts your account once per edition. A widget refresh does not count. Usage analytics and days visited on this phone are separate.
 
 | Guide | What you can explore |
 | --- | --- |

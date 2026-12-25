@@ -1,5 +1,11 @@
 # Statify website changelog
 
+## 0.7.0 · 25 December 2026
+
+- [Issue #58](https://github.com/theharithsa/statify/issues/58) updates the signed-out guides for Android 0.10.0 (19) and agreement 4. It explains local encryption, optional end-to-end encrypted backup, key rotation, cloud removal and the separate 24-hour recovery period for writing you let go.
+- The app guide covers all four home screen widgets, tapping a thought after its edition changes, and fixing a failed city lookup. The technical guide describes reviewed Firestore updates alongside the public library.
+- The website preview remains temporary. The public library, Firebase routes and analytics settings are unchanged.
+
 ## 0.6.6 · 25 December 2026
 
 - [Issue #56](https://github.com/theharithsa/statify/issues/56) updates the product, technical and privacy guides for Android build 17. It covers the reader transition, Google account picture, city lookup, Saved and private writing. Agreement version 3 remains in effect.

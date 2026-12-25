@@ -28,7 +28,7 @@
       ]
     },
     "technical": {
-      "intro": "How the Android app chooses two thoughts a day, keeps a private notebook on your phone and counts readers without showing their names.",
+      "intro": "How Statify chooses two thoughts a day, protects your writing and counts readers without showing their names.",
       "sections": [
         [
           "What the public site does",
@@ -46,11 +46,19 @@
       ]
     },
     "settings": {
-      "intro": "Open Settings from Today. Check the Android version at the bottom. These steps cover build 17 and earlier tests, including Android 0.5.0 (11).",
+      "intro": "Open Settings from Today. Check the Android version at the bottom. These steps cover build 19 and earlier tests, including Android 0.5.0 (11).",
       "sections": [
         [
           "City",
-          "Open Your city. In build 17, tap Use approximate location and allow Android access while you use the app. Tap the nearest city if it looks right, check its time zone and finish setup. Automatic mode checks again when you open Statify and switches only on a clear match. Choose Keep this city manually to stop automatic checks. You can also type a city name, tap Search and select a result without granting permission."
+          "Open Your city. Tap Use approximate location and allow Android access while you use the app. Tap the nearest city if it looks right, check its time zone and finish setup. Automatic mode checks again when you open Statify and switches only on a clear match. If Profile shows Check location, open Your city for help with Android permissions or location settings. Choose Keep this city manually to stop automatic checks. You can also type a city name, tap Search and select a result without granting permission."
+        ],
+        [
+          "Home screen widgets",
+          "In build 19, choose Today’s thought, Days here, And you? or All in one. Confirm the pin or add the widget from your Android home screen. Opening the app counts a visit. Seeing a widget never does."
+        ],
+        [
+          "Writing & backup",
+          "In build 19, this is where you can recover writing you let go for 24 hours on this phone or delete it sooner. Optional encrypted backup starts off. Save the generated recovery key offline. Use it with your account to restore kept notes. You can rotate the key or delete the cloud copy here. Reconnect to finish updates and check your backup before signing out."
         ],
         [
           "Personalisation",
@@ -66,7 +74,7 @@
         ],
         [
           "Bookmarks and private writing",
-          "In build 17, tap your photo or initial on Today and choose Saved → Writing. Choose Read writing to open your words. You can switch between Timeline and Calendar. On earlier builds, look for Saved or Saved thoughts in Profile. To erase local copies, use Privacy & history → Delete device saves. A bookmark stored in the cloud may still appear."
+          "Tap your photo or initial on Today and choose Saved → Writing. Choose Read writing to open your words. You can switch between Timeline and Calendar. On earlier builds, look for Saved or Saved thoughts in Profile. To erase local copies, use Privacy & history → Delete device saves. A bookmark stored in the cloud may still appear."
         ],
         [
           "Cloud history",
@@ -78,7 +86,7 @@
         ],
         [
           "Account",
-          "Sign out from Profile to stop reminders and erase this phone’s recent editions, bookmarks and private writing. Cloud history stays on your account. To remove the account, use Delete account in Profile or Privacy & history. The Privacy page explains how to request removal without the app."
+          "Sign out from Profile to stop reminders and erase this phone’s recent editions, bookmarks and private writing. Check your encrypted backup before signing out. Cloud history and an existing writing backup stay on your account. To remove the account, use Delete account in Profile or Privacy & history. The Privacy page explains how to request removal without the app."
         ],
         [
           "Earlier preferences",
@@ -155,7 +163,7 @@
       ]
     },
     "privacy": {
-      "intro": "Policy notes · Version 3 · 25 December 2026. Statify is operated by theharithsa. These notes cover the Android 0.8.1 (17) test, earlier versions and the public website. Check your build in Settings.",
+      "intro": "Policy notes · Version 4 · 25 December 2026. Statify is operated by theharithsa. These notes cover the Android 0.10.0 (19) test, earlier versions and the public website. Check your build in Settings.",
       "sections": [
         [
           "Google sign-in",
@@ -163,7 +171,7 @@
         ],
         [
           "Approximate location",
-          "You can choose a city without granting location access. A manual search sends the name you type to Statify. Earlier automatic lookups sent the matched city name and country for confirmation. Build 17 looks up the nearest city on the phone and sends only the selected city identifier as location data. Firebase stores that identifier and the time zone for your editions. The service receives no device coordinates. The app does not request background or precise location."
+          "You can choose a city without granting location access. A manual search sends the name you type to Statify. Earlier automatic lookups sent the matched city name and country for confirmation. From build 17, Android looks up the nearest city on the phone and sends only the selected city identifier as location data. Firebase stores that identifier and the time zone for your editions. The service receives no device coordinates. The app does not request background or precise location."
         ],
         [
           "Optional preferences",
@@ -199,7 +207,7 @@
         ],
         [
           "Sharing and reports",
-          "Images are saved or shared only when you choose. Your selected destination handles the exported file. In Android builds 13 and 14, reporting an item sends its reference and a reason. See Report a mistake above for the fields and retention. Earlier versions recorded the reason with the edition until it expired."
+          "Images are saved or shared only when you choose. Your selected destination handles the exported file. From Android build 13, reporting an item sends its reference and a reason. See Report a mistake above for the fields and retention. Earlier versions recorded the reason with the edition until it expired."
         ],
         [
           "While you browse",
@@ -242,7 +250,7 @@
       ]
     },
     "terms": {
-      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. The Android 0.6.1 (13) and upcoming 0.7.0 (14) tests are for people aged 18 and over. Statify does not provide medical or religious advice.",
+      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. Android tests, including 0.10.0 (19), are for people aged 18 and over. Statify does not provide medical or religious advice.",
       "sections": [
         [
           "Using the preview",
