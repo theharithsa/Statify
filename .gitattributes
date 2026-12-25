@@ -1,0 +1,2 @@
+# Android verifies the canonical UTF-8 representation on each platform.
+site/library.json text eol=lf

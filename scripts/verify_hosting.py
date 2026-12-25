@@ -8,6 +8,7 @@ import time
 
 from build_public_docs import GUIDES, ROOT
 import good_things
+import reading_library
 
 CALLABLES = (
     'searchCities', 'reportEdition', 'pauseHistory', 'pausePresence', 'getProfile', 'registerDevice',
@@ -29,6 +30,13 @@ def request(host, path, *, post=False):
             cache = response.getheader('Cache-Control', '').lower().split(',')
             if mime != 'application/json' or 'no-store' not in (value.strip() for value in cache):
                 raise ValueError(f'{path} requires application/json and Cache-Control: no-store.')
+        if path == '/' + reading_library.FILE:
+            mime = response.getheader('Content-Type', '').split(';', 1)[0].strip().lower()
+            cache = {v.strip().lower() for v in response.getheader('Cache-Control', '').split(',')}
+            if (mime != 'application/json' or not {'no-cache', 'must-revalidate'} <= cache
+                    or not response.getheader('ETag')):
+                raise ValueError(f'{path} requires JSON, revalidation and an ETag.')
+            return response.status, response.read(reading_library.MAX_BYTES + 1)
         return response.status, response.read(512_000)
     finally:
         connection.close()
@@ -47,6 +55,12 @@ def verify_pages(host, revision):
     status, body = request(host, path)
     if status != 200 or body != good_things.read_batch(ROOT):
         raise ValueError(f'{path} returned {status}. Expected the exact checked file.')
+
+
+    for asset in (reading_library.FILE, 'usage.js', 'measure.html', 'measure.js'):
+        status, body = request(host, '/' + asset)
+        if status != 200 or body != (ROOT / 'site' / asset).read_bytes():
+            raise ValueError(f'/{asset} returned {status}. Expected the exact checked file.')
 
 
 def verify_denials(host, routes):
@@ -75,4 +89,4 @@ if __name__ == '__main__':
             time.sleep(5)
     routes = CALLABLES if args.all_routes else ('getProfile',)
     verify_denials(args.host, routes)
-    print(f'{args.host} served {args.revision}, including good-things.json and the 404 page. Unsigned calls denied: {len(routes)}.')
+    print(f'{args.host} served {args.revision}, including reading files, usage controls and the 404 page. Unsigned calls denied: {len(routes)}.')

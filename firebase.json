@@ -15,7 +15,13 @@
           { "key": "X-Content-Type-Options", "value": "nosniff" },
           { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
           { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-          { "key": "Content-Security-Policy", "value": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" }
+          { "key": "Content-Security-Policy", "value": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-src https://statify-meet.web.app/measure.html; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" }
+        ]
+      },
+      {
+        "source": "/measure.html",
+        "headers": [
+          { "key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'self' https://js-cdn.dynatrace.com/jstag/18b1df4492a/; connect-src https://bf12470wrz.bf.dynatrace.com; img-src https://bf12470wrz.bf.dynatrace.com; frame-ancestors https://statify.today; base-uri 'none'; form-action 'none'" }
         ]
       },
       {
@@ -33,6 +39,13 @@
       {
         "source": "/media/**",
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+      },
+      {
+        "source": "/library.json",
+        "headers": [
+          { "key": "Content-Type", "value": "application/json; charset=utf-8" },
+          { "key": "Cache-Control", "value": "no-cache, must-revalidate" }
+        ]
       },
       {
         "source": "/good-things.json",

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- [Issue #46](https://github.com/theharithsa/statify/issues/46) adds the public reading library, checks for stable IDs and increasing versions, separate bot verdicts and optional website analytics. Policy version 2 explains the Android 0.6.1 (13) preview, local visits and reporting.
+
 - The reader guides and policy notes distinguish the Android 0.6.0 (12) test for adults from build 11. They explain the seven January stories, evening readings, optional analytics and the controls that still apply outside the test week.
 
 ## 0.5.0 · 25 December 2026

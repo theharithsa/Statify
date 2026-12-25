@@ -92,9 +92,11 @@ class GoodThingsTests(unittest.TestCase):
         shutil.copyfile(ROOT / 'docs/public-guides.json', root / 'docs/public-guides.json')
         skill = root / 'skills/service-website'
         skill.mkdir(parents=True)
+        library = next(line for line in (ROOT / 'skills/service-website/SKILL.md').read_text(
+            encoding='utf-8').splitlines() if line.startswith('Library batch: '))
         status = f'2027-03-01 / {count}' if count else 'empty'
         for name in ('SKILL.md', 'continuation.md'):
-            (skill / name).write_text(batch.STATUS + status + '\n', encoding='utf-8')
+            (skill / name).write_text(batch.STATUS + status + '\n' + library + '\n', encoding='utf-8')
         (root / 'site' / batch.FILE).write_bytes(encode(packet(count, enabled)))
         return root
 
@@ -127,7 +129,8 @@ class GoodThingsTests(unittest.TestCase):
             with patch.dict('os.environ', GITHUB_EVENT_NAME='push'):
                 build(root, root / 'live', hosting=True)
                 build(root, root / 'legacy')
-            self.assertEqual(list((root / 'live').rglob('*.json')), [root / 'live' / batch.FILE])
+            self.assertCountEqual(list((root / 'live').rglob('*.json')),
+                                  [root / 'live' / batch.FILE, root / 'live/library.json'])
             self.assertEqual((root / 'live' / batch.FILE).read_bytes(), encode(packet(count, enabled)))
             self.assertFalse(list((root / 'legacy').rglob('*.json')))
             for slug in ('product', 'privacy'):

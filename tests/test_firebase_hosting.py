@@ -111,7 +111,7 @@ class FirebaseHostingTests(unittest.TestCase):
             self.assertNotIn('href="/statify/', recovery)
             source = (ROOT / 'site/good-things.json').read_bytes()
             expected = [output / 'good-things.json'] if len(json.loads(source)['items']) <= 7 else []
-            self.assertEqual(list(output.rglob('*.json')), expected)
+            self.assertCountEqual(list(output.rglob('*.json')), [*expected, output / 'library.json'])
             if expected:
                 self.assertEqual(expected[0].read_bytes(), source)
             for pattern in ('*.md', '.*', '*.key', '*.pem'):

@@ -1,3 +1,9 @@
+## Android 0.6.1 and website privacy · 25 December 2026
+
+[Issue #46](https://github.com/theharithsa/statify/issues/46) builds on [website #45](https://github.com/theharithsa/statify/pull/45) at `e497dde72360c6c06dd85909752c733b909a2a13`. The [walkthrough](../../docs/preview-checks.md#reading-library-and-website-privacy) covers the local package and browser checks. The [library](../../docs/firebase-hosting.md#reading-library) and two verdict paths remain independent of the [optional website measurement](../../docs/usage.md).
+
+All 109 local tests, Ruff and both package checks passed. The tests covered increasing versions, preserved identities, hidden records, canonical bytes, rejection of stale bot responses and opt-in isolation. No cloud deployment or live telemetry is established by these tests. Confirm the deployed revision, content bytes, revalidation, signed-in Android behaviour, private judge permissions and the separate receiver before reporting those as verified.
+
 ## Android 0.6.0 test guides · 25 December 2026
 
 [Issue #44](https://github.com/theharithsa/statify/issues/44) builds on [website #43](https://github.com/theharithsa/statify/pull/43) at `67a721617acca9af079f38297ceb33bf3feaec38`. The signed-out guides distinguish build 12 from build 11. Keep version 1 and its date aligned with Android. Check the 18+ test audience, agreement before sign-in, separate usage choice and dates against the candidate. The disabled website file cannot turn off the seven stories bundled with the app.
@@ -15,6 +21,8 @@ All 99 foundation tests, Ruff and diff whitespace checks passed. The local [read
 [Issue #40](https://github.com/theharithsa/statify/issues/40) adds a synchronous, keyless bot check. Seven local workflow tests passed using a fake HTTP transport, including refusal of forks and stale verdicts. Keep the live identity and required check setup for separately approved verification.
 
 Good things batch: empty
+
+Library batch: 1 / 171 / 11
 
 Reviewed from `19f423d6b7f1498ca2ef96dec9a2e60e3139443b`. The [public file](../../site/good-things.json) starts disabled. The initial opt-in download proposal for Android 0.5.0’s successor is superseded by the January policy notes above. Test Hosting and Pages separately. Keep delivery disabled through the dry run. Before activation verify the private judge, the exact deployed file, Android consent and saved copies, and the updated Play data safety declaration. Follow the [emergency procedure](../../docs/firebase-hosting.md#one-good-thing) to suspend new cards.
 

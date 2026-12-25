@@ -1,0 +1,79 @@
+name: Reading library verdict
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions: {}
+jobs:
+  verdict:
+    name: library
+    if: startsWith(github.head_ref, 'statify-bot/thoughts-') || startsWith(github.head_ref, 'statify-bot/wisdom-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 11
+    permissions:
+      id-token: write
+    env:
+      URL: ${{ startsWith(github.head_ref, 'statify-bot/thoughts-') && vars.THOUGHTS_JUDGE_URL || vars.WISDOM_JUDGE_URL }}
+      PR: ${{ github.event.pull_request.number }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Require the registered bot in this repository
+        env:
+          EXPECTED: ${{ vars.GOOD_THINGS_BOT_ID }}
+          AUTHOR: ${{ github.event.pull_request.user.id }}
+          ORIGIN: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == theharithsa/statify && "$ORIGIN" == "$GITHUB_REPOSITORY" ]] || exit 1
+          [[ "$EXPECTED" =~ ^[1-9][0-9]*$ && "$AUTHOR" == "$EXPECTED" && "$GITHUB_ACTOR_ID" == "$EXPECTED" ]] || exit 1
+          [[ "$GITHUB_HEAD_REF" =~ ^statify-bot/(thoughts|wisdom)-[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || exit 1
+          judge="judge${BASH_REMATCH[1]}"
+          [[ "$URL" =~ ^https://${judge}-[a-z0-9-]+(\.[a-z0-9-]+)?\.run\.app$ ]] || exit 1
+      - id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          workload_identity_provider: ${{ vars.GOOD_THINGS_PROVIDER }}
+          service_account: ${{ vars.LIBRARY_INVOKER }}
+          token_format: id_token
+          id_token_audience: ${{ env.URL }}
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Wait for this exact commit
+        env:
+          ID_TOKEN: ${{ steps.auth.outputs.id_token }}
+        run: |
+          set -euo pipefail
+          [[ -n "$ID_TOKEN" && "$HEAD" =~ ^[a-f0-9]{40}$ && "$PR" =~ ^[1-9][0-9]*$ ]] || exit 1
+          payload=$(jq -cn --argjson pr "$PR" --arg sha "$HEAD" '{pr:$pr,sha:$sha}')
+          status=$(curl --silent --show-error --fail --max-time 555 --max-filesize 4096 \
+            --header "Authorization: Bearer $ID_TOKEN" --header 'Content-Type: application/json' \
+            --data "$payload" --output verdict.json --write-out '%{http_code}' "$URL")
+          [[ "$status" == 200 ]] || exit 1
+          python3 - <<'PYTHON'
+          import json, os, re, sys
+          def unique_fields(pairs):
+              fields = dict(pairs)
+              if len(fields) != len(pairs):
+                  raise ValueError
+              return fields
+          try:
+              with open("verdict.json", "rb") as response:
+                  raw = response.read(4097)
+              if len(raw) > 4096:
+                  sys.exit(1)
+              data = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields)
+          except (ValueError, OSError, RecursionError):
+              sys.exit(1)
+          sha = os.environ["HEAD"]
+          if (type(data) is not dict or set(data) != {"drop", "pr", "sha", "verdict"}
+                  or type(data["pr"]) is not int or str(data["pr"]) != os.environ["PR"] or data["sha"] != sha):
+              sys.exit(1)
+          ids = data["drop"]
+          if data["verdict"] == "pass" and ids == []:
+              sys.exit(0)
+          if (data["verdict"] == "revise" and isinstance(ids, list) and 1 <= len(ids) <= 12
+                  and all(isinstance(i, str) and re.fullmatch(r"[a-z][a-z0-9-]{2,63}", i) for i in ids)
+                  and len(set(ids)) == len(ids)):
+              print(f"::error title=Editorial verdict::DROP:{sha}:{','.join(ids)}")
+          sys.exit(1)
+          PYTHON
