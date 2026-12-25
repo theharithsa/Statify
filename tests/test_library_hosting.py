@@ -230,7 +230,10 @@ class PublicLibraryTests(unittest.TestCase):
         headers = json.loads((ROOT / 'firebase.json').read_text(encoding='utf-8'))['hosting']['headers']
         expected = {h['key']: h['value'] for row in headers if row['source'] == path for h in row['headers']}
         self.assertEqual(expected, {'Content-Type': 'application/json; charset=utf-8',
-                                    'Cache-Control': 'no-cache, must-revalidate'})
+                                    'Cache-Control': 'no-cache, must-revalidate',
+                                    'X-Statify-Backup': 'restore-verified-v4'})
+        self.assertEqual([row['source'] for row in headers for h in row['headers']
+                          if h['key'].lower() == 'x-statify-backup'], [path])
         expected['ETag'] = '"fixture"'
         with patch.object(smoke.http.client, 'HTTPSConnection') as connect:
             response = connect.return_value.getresponse.return_value

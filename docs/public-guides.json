@@ -62,7 +62,7 @@
         ],
         [
           "Writing & backup",
-          "From build 19, use Restore to Saved or Delete now within 24 hours of letting writing go on this phone. In builds 21 and 22, new backup setup is paused in both internal and closed testing. The build 20 closed test also paused setup. To manage an existing backup on a new phone, choose Already have a recovery key? Then choose Restore or Delete copy. Restoring turns on backup for kept writing on this phone. The earlier internal build 19 offered optional setup, off by default. If you use backup, keep the recovery key offline. Sign in with the same account to restore, rotate the key or delete the cloud copy. Reconnect to finish pending changes."
+          "From build 19, use Restore to Saved or Delete now within 24 hours of letting writing go on this phone. Encrypted backup starts off. In builds 20–22, connect to refresh the app if setup is missing. Choose Generate recovery key, keep the key offline, enter it again and tap Turn on backup. On another phone, sign in with the same account and choose Restore with a key. Restoring turns on backup for kept notes on that phone. You can rotate the key or delete the cloud copy here. Reconnect and tap Retry backup for pending changes."
         ],
         [
           "Personalisation",

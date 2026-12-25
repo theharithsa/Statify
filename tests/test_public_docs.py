@@ -198,37 +198,43 @@ class PublicDocsTests(unittest.TestCase):
                     self.assertIn(term, section)
                 self.assertNotIn('365 days', section)
 
-    def test_both_build_22_tracks_keep_recovery_while_new_backup_setup_is_paused(self):
+    def test_optional_backup_setup_and_local_recovery_in_both_packages(self):
         with tempfile.TemporaryDirectory() as scratch:
             for hosting in (True, False):
                 out = Path(scratch) / str(hosting)
                 build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
                 for page, terms in {
-                    'index': ('build 22', 'new backup setup is paused in both internal and closed testing',
-                              'manage an existing backup'),
+                    'index': ('build 22', 'encrypted writing backup', 'docs/product.html#backup',
+                              'docs/privacy.html#writing-backup', 'starts off'),
                     'docs/product': ('Android 0.10.1 (20) closed test', 'Android 0.10.0 (19) internal test',
-                                     'New backup setup is paused in both internal and closed testing',
-                                     'Restore to Saved', 'Delete now',
-                                     '24 hours without a cloud backup', 'Restore with a key', 'only copy',
-                                     'Already have a recovery key?', 'Delete copy', 'turns on backup'),
-                    'docs/settings': ('build 20 closed test', 'existing backup',
-                                      'In builds 21 and 22, new backup setup is paused in both internal and closed testing'),
-                    'docs/privacy': ('Version 5 · 26 December 2026', 'manage an existing backup',
-                                     'Android 0.10.2 (21)', 'New backup setup is paused in both internal and closed testing',
-                                     'verify a signed-in restore', 'The 24-hour recovery window'),
-                    'docs/technical': ('Builds 21 and 22 pause new backup setup in both internal and closed testing',
-                                       'Existing backups can still be managed', 'agreement 4'),
+                                     'Restore to Saved', 'Delete now', '24 hours without a cloud backup',
+                                     'only copy', 'Already have a recovery key?', 'Delete copy'),
+                    'docs/settings': ('builds 20–22', 'Encrypted backup starts off',
+                                      'Generate recovery key', 'Turn on backup', 'Restore with a key',
+                                      'Retry backup'),
+                    'docs/privacy': ('Version 5 · 26 December 2026', 'builds 20–22',
+                                     'Android 0.10.2 (21)', 'The 24-hour recovery window',
+                                     'Accepting it does not turn on backup', 'Turn on backup',
+                                     'Neither Cloud history nor Sync saved readings'),
+                    'docs/technical': ('Builds 20–22', 'manage an existing backup', 'agreement 4',
+                                       'a separate choice to create or restore a backup'),
                 }.items():
                     html = (out / f'{page}.html').read_text(encoding='utf-8')
                     for term in terms:
                         self.assertIn(term, html, f'{page} needs {term}')
-                    self.assertNotIn('X-Statify-Backup', html)
+                    for stale in ('X-Statify-Backup', 'setup is paused', 'pause new backup setup',
+                                  'restore-verified-v4', 'signed-in restore is verified'):
+                        self.assertNotIn(stale, html)
                 guide = (out / 'docs/product.html').read_text(encoding='utf-8')
-                instructions = guide.split('<h2 id="backup">', 1)[1].split('<h2 id="one-good-thing">', 1)[0]
-                current, historical = instructions.split('Earlier internal test · build 19.', 1)
-                for action in ('Generate recovery key', 'Turn on backup'):
-                    self.assertNotIn(action, current)
-                    self.assertIn(action, historical)
+                steps = guide.split('<h2 id="backup">', 1)[1].split('<h2 id="one-good-thing">', 1)[0]
+                for step in ('Backup starts off', 'builds 20–22', 'Check for updates',
+                             'Generate recovery key', 'keep it offline', 'Enter the key again',
+                             'Turn on backup', 'Encrypted backup updated.', 'Restore with a key',
+                             'Restore &amp; back up', 'turns on backup', 'If a note differs',
+                             'Rotate recovery key', 'Keep both keys', 'Retry backup',
+                             'Delete cloud backup', 'Notes on this phone stay in Saved'):
+                    self.assertIn(step, steps, f'Backup guide needs {step}')
+                self.assertNotIn('<input', steps)
 
     def test_build_19_backup_widget_and_location_boundaries_in_both_packages(self):
         with tempfile.TemporaryDirectory() as scratch:

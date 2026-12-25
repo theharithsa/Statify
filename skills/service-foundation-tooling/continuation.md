@@ -1,3 +1,9 @@
+## Library response and backup availability · 26 December 2026
+
+[Issue #68](https://github.com/theharithsa/statify/issues/68) follows [website 0.8.0](https://github.com/theharithsa/statify/commit/95c87074ddf108c3b2b74e7e06cfbc07c45f3463). The [setup signal](../../docs/firebase-hosting.md#closed-test-backup-availability) belongs only to the Firebase Hosting library response. Builds 20–22 recognise it for 30 minutes. Deployment needs no new API rewrites or change to library 6.
+
+Run the [library checks](../../tests/test_library_hosting.py), both package builds and the [verifier](../../scripts/verify_hosting.py) against both origins at the merged revision. Check unconditional and ETag requests. During rollback, remove the signal, adjust tests and guides together, then check both domains again. Treat signed-in restore as a separate Android result.
+
 ## Publication compatibility · 25 December 2026
 
 [Issue #48](https://github.com/theharithsa/statify/issues/48) starts at [the 0.6.1 release](https://github.com/theharithsa/statify/commit/bd81b3533d1a15447c3ad8a18c13fdc98e252bf8). The [shared cases](../../tests/test_library_hosting.py) gave matching decisions on 22 edits in the publisher and both reader states. The independent pins matched. No library edit ships in this change. Recheck the deployed version and both origins after publication.

@@ -14,7 +14,9 @@ The [Android guide](site/guides/product.html#home) covers 0.11.0 (22) and earlie
 
 Build 22 uses [policy version 5](site/guides/privacy.html#policy-notes). [Sync saved readings](site/guides/product.html#saved-sync) starts off on each phone. A reader can sync existing and future public bookmarks, including wisdom, with the same signed-in account. This can reveal interests or beliefs. Deleting the cloud list leaves phone bookmarks intact. Writing, Cloud history and usage analytics have separate controls.
 
-Builds 19–21 use agreement 4. In builds 21 and 22, both internal and closed testing keep new encrypted backup setup paused pending a signed-in restore check. [Local recovery and management of existing backups](site/guides/product.html#backup) remain available. The earlier internal build 19 offered opt-in. Closed build 20 paused setup. In builds 11 and 13 you join the shared count by tapping. In build 14 and later, opening the app online after agreement and sign-in counts your account once per edition. A widget refresh does not count. Usage analytics and days visited on this phone are separate.
+In Android builds 20–22, open [Settings → Writing & backup](site/guides/product.html#backup) while connected. Encrypted backup starts off. Save your recovery key outside Statify and enter it again to turn on backup. To restore, use the same account and key. The [24-hour recovery window](site/guides/privacy.html#writing-backup) for words you let go stays on this phone. The [Hosting control](docs/firebase-hosting.md#closed-test-backup-availability) affects setup only.
+
+Builds 19–21 use agreement 4. In builds 11 and 13 you join the shared count by tapping. In build 14 and later, opening the app online after agreement and sign-in counts your account once per edition. A widget refresh does not count. Usage analytics and days visited on this phone are separate.
 
 | Guide | What you can explore |
 | --- | --- |

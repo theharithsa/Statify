@@ -36,6 +36,8 @@ def request(host, path, *, post=False):
             if (mime != 'application/json' or not {'no-cache', 'must-revalidate'} <= cache
                     or not response.getheader('ETag')):
                 raise ValueError(f'{path} requires JSON, revalidation and an ETag.')
+            if response.getheader('X-Statify-Backup') != 'restore-verified-v4':
+                raise ValueError(f'{path} is missing the Android backup availability header.')
             return response.status, response.read(reading_library.MAX_BYTES + 1)
         return response.status, response.read(512_000)
     finally:
