@@ -24,7 +24,7 @@ A pull request may carry up to 12 candidates. Batches above seven stay out of th
 
 **Emergency stop.** A maintainer can set only `enabled` to `false` in the file. Keep the items intact. In the same reviewed PR, document the reason and recovery checks in both website skill files without changing the batch lines. Check the current main revision before merging. After the Hosting workflow runs, [verify both origins](#verify-separately) from that checkout. Confirm that the response is the exact disabled file, with JSON content type and `Cache-Control: no-store`. Clients hide the daily card on their next check. A saved copy stays on its reader’s device. Preserve the disabled flag in later batches and check it before any rollback. Restore it only through a separate approved release.
 
-The initial batch stays disabled through the full dry run. Before enabling, verify the app’s opt-in and off switch, the source and AI label, local saves, offline behaviour, privacy policy and the Play data safety form. Public content remains readable by anyone even when disabled.
+The initial batch stays disabled through the full dry run. Before enabling, verify that **Daily card** starts on and closed, switching it off stops new file requests, and **Analytics** stays off until a separate Yes. Check the source and AI label, local saves, offline behaviour, [policy notes](preview-checks.md#january-policy-notes) and Play data safety form. Public content remains readable by anyone even when disabled.
 
 ### Required verdict for weekly bot updates
 

@@ -113,6 +113,41 @@ class PublicDocsTests(unittest.TestCase):
                     for term in ('/api/', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'gtag('):
                         self.assertNotIn(term, script, f'{path.name} must stay local')
 
+    def test_january_policy_is_one_signed_out_route_with_distinct_choices(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            for hosting in (True, False):
+                out = Path(scratch) / str(hosting)
+                build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
+                home = (out / 'index.html').read_text(encoding='utf-8')
+                self.assertIn('href="docs/privacy.html">Policy notes and privacy', home)
+                policy = (out / 'docs/privacy.html').read_text(encoding='utf-8')
+                self.assertEqual(policy.count('rel="canonical" href="https://statify.today/docs/privacy.html"'), 1)
+                for anchor in ('policy-notes', 'sources', 'report', 'one-good-thing', 'analytics',
+                               'on-device', 'support', 'presence', 'delete-account', 'contact'):
+                    self.assertEqual(policy.count(f'id="{anchor}"'), 1)
+                for term in ('Version 1 · 25 December 2026', '1 to 7 January 2027', '18 and over',
+                             'medical or religious advice', 'without signing in', 'Agree and continue',
+                             'Don’t agree', 'Declining alone deletes nothing', 'earlier versions',
+                             'Your private writing stays on this phone', 'no account ID, city',
+                             'named edition', 'AI never rewrites the quoted line', 'do not speak for any faith',
+                             'awaiting review stay out', 'Report a mistake', 'mailto:harithsaofficial@gmail.com',
+                             'Yes, share', 'No, thanks', 'only after you choose Yes',
+                             'device or session identifier', 'no name or account ID',
+                             'opening a reflection', 'opening the good news card', 'opening the wisdom card',
+                             'We stop recording now. A few actions already recorded may still be sent.'):
+                    self.assertIn(term, policy)
+                guide = (out / 'docs/product.html').read_text(encoding='utf-8')
+                for anchor in ('policy-notes', 'analytics', 'one-good-thing', 'sources', 'report'):
+                    self.assertIn(f'href="privacy.html#{anchor}"', guide)
+                for stale in ('after your second pause', 'only choosing <strong>Yes</strong>',
+                              'planned optional daily download'):
+                    self.assertNotIn(stale, guide + policy)
+                settings = (out / 'docs/settings.html').read_text(encoding='utf-8')
+                for phrase in ('Daily card starts on', 'Analytics starts off', 'Policy notes'):
+                    self.assertIn(phrase, settings)
+                for page in (out / 'docs').glob('*.html'):
+                    self.assertNotIn('dynatrace', page.read_text(encoding='utf-8').lower())
+
     def test_landing_tour_is_isolated_and_export_formats_match(self):
         with tempfile.TemporaryDirectory() as scratch:
             for hosting in (False, True):

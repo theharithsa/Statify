@@ -7,6 +7,12 @@ description: Maintain the Statify preview, guides and approved Android design as
 
 The repository owner `theharithsa` maintains the public site at statify.today. Read the [catalog](../catalog.json), [continuation](continuation.md) and [service contract](../../.agents/skills/app-launchpad/references/services.md). The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own release process.
 
+## Public policy notes
+
+Use one signed-out `/docs/privacy.html` page. [The guide data](../../docs/public-guides.json) supplies its version, date and privacy details. [The policy fragment](../../site/guides/privacy.html) holds the agreement, source disclosures and public anchors. Keep the Android link, report address, deletion and contact anchors stable. Change the agreement version only for a change in meaning. Coordinate that version and visible date with the app, age guidance, store listing and Play data safety answers before release.
+
+Distinguish Android 0.5.0 from the proposed January test. The daily card starts on and closed. Analytics stays off until a separate Yes after sign-in. Preserve the exact warning about queued actions, and never claim that a review has happened without evidence. Follow the [first-time reader checks](../../docs/preview-checks.md#january-policy-notes) with both package layouts. The website remains a static reader guide with no analytics or sign-in.
+
 ## One good thing
 
 Follow the [verdict and recovery steps](../../docs/firebase-hosting.md#required-verdict-for-weekly-bot-updates). A runtime bot PR changes only the JSON and one batch line in each website skill file. Keep the switch independent of item updates. Check Firebase origin bytes, JSON type and no-store policy on publication.

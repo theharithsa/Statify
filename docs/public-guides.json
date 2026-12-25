@@ -23,7 +23,7 @@
         ],
         [
           "A question for testers",
-          "After your pause, did you feel a little lighter? You can share feedback through Contact Statify in Settings. Keep your private writing to yourself."
+          "Did you feel a little lighter afterwards? You can share feedback through Contact Statify in Settings. Keep your private writing to yourself."
         ]
       ]
     },
@@ -46,7 +46,7 @@
       ]
     },
     "settings": {
-      "intro": "From Today, open Settings. Check your version at the bottom of the screen. These steps cover Android 0.5.0 (11).",
+      "intro": "From Today, open Settings. These steps cover Android 0.5.0 (11). The final section explains the proposed January test.",
       "sections": [
         [
           "City",
@@ -83,6 +83,10 @@
         [
           "Earlier preferences",
           "Under Privacy & history, choose Remove past learned preferences if shown. This clears scores and requests deletion of earlier activity. Your chosen categories, private writing and cloud history stay in place."
+        ],
+        [
+          "January test only",
+          "Daily card starts on. Turning it off hides morning news and evening wisdom and stops new downloads. Analytics starts off. Declining analytics leaves the rest of Statify unchanged. Read Policy notes at the end of Settings or before signing in."
         ]
       ]
     },
@@ -151,7 +155,7 @@
       ]
     },
     "privacy": {
-      "intro": "Effective 25 December 2026. This policy covers the Statify Android beta and the public website, operated by theharithsa. It describes Android 0.5.0 (11), data retained from earlier versions and a planned optional daily download. The website preview uses samples only.",
+      "intro": "Policy notes · Version 1 · 25 December 2026. Statify is operated by theharithsa. These notes cover Android 0.5.0 (11), earlier versions and the public website. The January test changes described below are proposed.",
       "sections": [
         [
           "Google sign-in",
@@ -234,7 +238,7 @@
       ]
     },
     "terms": {
-      "intro": "Statify offers short reflections and a space to write privately. The public website is a preview.",
+      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. The proposed January Android test is for people aged 18 and over. Statify does not provide medical or religious advice.",
       "sections": [
         [
           "Using the preview",
