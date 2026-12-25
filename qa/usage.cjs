@@ -50,11 +50,24 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hostin
     });
     await p.reload();
     assert.equal(calls.length,0);
+    // Exercise real keyboard and pointer activations without contacting Google.
+    await p.evaluate(() => {
+      document.addEventListener('click', e => {
+        if (e.target.closest('.play-badge,#beta-group,#beta-enrol,.beta-feedback a')) e.preventDefault();
+      });
+    });
+    await p.click('#beta-group');
+    assert.equal(calls.length,0);
+    assert(!frame(p));
     await toggle.click();
     await p.waitForSelector('iframe',{state:'attached'});
-    const child = frame(p);
-    const waitForAction = page => frame(page).waitForFunction(() => window.actions?.length, null, {polling:50});
+    const waitForAction = async page => {
+      // Element attachment can precede iframe navigation to the isolated origin.
+      await page.frameLocator('iframe').locator('head script[src*=js-cdn]').waitFor({state:'attached'});
+      await frame(page).waitForFunction(() => window.actions?.length, null, {polling:50});
+    };
     await waitForAction(p);
+    const child = frame(p);
     assert.equal(await child.evaluate(() => {try {return !!parent.document;} catch {return false;}}),false);
     await p.locator('#theme').click();
     await p.locator('#try-writing').click();
@@ -62,8 +75,18 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hostin
     await p.click('#keep');
     await p.evaluate(() => document.querySelector('iframe').contentWindow.postMessage(
       {page:'home',action:'private-canary-410'},'https://statify-meet.web.app'));
-    await child.waitForFunction(() => window.actions.length >= 2);
+    await child.waitForFunction(() => window.actions.length >= 2, null, {polling:50});
     assert.deepEqual(await child.evaluate(() => actions), ['statify.home.page_view','statify.home.theme_changed']);
+    await p.click('.beta-pair .enter');
+    await p.locator('#beta-group').press('Enter');
+    await p.click('#beta-enrol');
+    await p.click('.beta-feedback summary');
+    await p.click('.beta-feedback a');
+    await p.evaluate(() => document.querySelector('.play-badge').click());
+    await p.click('.beta-steps .play-badge img');
+    await child.waitForFunction(() => window.actions.length >= 6, null, {polling:50});
+    assert.deepEqual(await child.evaluate(() => actions), ['statify.home.page_view','statify.home.theme_changed',
+      'statify.home.test_steps','statify.home.group_link','statify.home.opt_in_link','statify.home.store_link']);
     assert.equal(await child.evaluate(() => typeof window.dataLayer), 'undefined');
     for (const path of ['/docs/privacy.html','/docs/product.html#talk','/docs/learning.html','/not-a-page']) {
       const doc = await context.newPage();

@@ -1,5 +1,11 @@
 # Release impact and verification plan
 
+## 0.9.0 · Android closed test
+
+[Issue #70](https://github.com/theharithsa/statify/issues/70) covers the [public test invitation](../site/index.html#closed-test), optional [measurement](usage.md), Android 23 guides and [policy version 6](../site/guides/privacy.html#policy-notes). Verify the 100-account service limit and tester group before inviting readers. Confirm the [two packages](preview-checks.md#android-build-23-guides), all 14 routes and the correct policy revision on both hosts. Keep the Android notice, device access, service and Play disclosures in step before release. Verify actual enrolment, signed-in sync, key transfer and removal on devices separately. Confirm each Play track before announcing availability.
+
+If an invitation breaks, retain the app guide, support and policy. Correct the affected link or withdraw the invitation using a reviewed change. Do not revert policy 6 once build 23 is distributed. The test uses the existing Group and Play test track. The website does not create memberships, grant accounts or install the app.
+
 ## 0.5.0 · Android reader companion
 
 [Issue #38](https://github.com/theharithsa/statify/issues/38) updates the site, nine-guide package and Hosting routing. It does not change app code, enable usage tracking, migrate user data or change permissions. The website maintainer verifies the callable, its expiry policies and service lookup permission before merging. On main, Firebase Hosting publishes automatically. Keep the previous 13 routes alongside the new one.

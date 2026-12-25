@@ -69,6 +69,12 @@ For [issue #58](https://github.com/theharithsa/statify/issues/58), build both [w
 
 Read the four widget controls, the delayed tap and withdrawal behaviour, day counting, writing privacy and the Android settings recovery path. Check that the website stays signed out and requests no location, writing, keys or app data. At 320 px disable scripts. At 390 px use the dark scheme. At desktop width check the layout and navigation. Enlarge policy text to 200% and verify no horizontal scroll. Check Android and the live site separately.
 
+## Android build 23 guides
+
+For [Issue #70](https://github.com/theharithsa/statify/issues/70), build the [Hosting and legacy packages](firebase-hosting.md#check-a-change). Check the launch screen and **Join the Android test** by keyboard and touch at 320 px without scripts, 390 px in dark mode and 1280 px in light mode. Check the whole invitation at 200% text. Confirm that the group precedes Play opt-in, both badges lead to the correct app listing and all steps work without scripts. Preserve the badge aspect ratio and clear space. Confirm the 100-account limit, the same-account instruction, age guidance and a private feedback path. Do not submit a real membership or feedback while testing.
+
+Read the preselected **Sync my saves** choice under [agreement 6](../site/guides/privacy.html#policy-notes). Check that a reader can find device limits and removal, bookmark disclosure, QR and key privacy, opt-outs and offline recovery. Verify **Saved & sync**, **Manage devices**, **About Statify**, sharing and the earlier version labels. Check [analytics isolation](usage.md) in the demo emulator, including consent withdrawal, fake actions and unmeasured writing and feedback.
+
 ## Android build 22 guides
 
 For [issue #66](https://github.com/theharithsa/statify/issues/66), build both [public packages](firebase-hosting.md#check-a-change). Compare with [the Android change](https://github.com/theharithsa/statify-mobile-android/issues/60). At 320 px with scripts off, 390 px in dark mode and 1280 px on desktop, start at the homepage. Open **How to sync saved readings**. Use the keyboard to reach the privacy details and return. Check agreement 5 dated 26 December 2026, off by default on each phone, possible disclosure of beliefs, account-wide deletion, offline retry and retained phone bookmarks. Navigate to Settings, technical details and the Android guide. Enlarge text to 200% and check for horizontal overflow. The pages must make no outside requests or Android calls.

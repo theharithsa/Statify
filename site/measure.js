@@ -6,6 +6,7 @@
   if (self === top || parent !== top || location.href !== 'https://statify-meet.web.app/measure.html') return;
   const pages = new Set(['home', 'studio']);
   const actions = new Set(['edition_preview', 'theme_changed', 'motion_changed', 'intro_replayed', 'navigation']);
+  const homeLinks = new Set(['test_steps', 'group_link', 'opt_in_link', 'store_link']);
   const queue = [];
   let page;
   function load(src, done) {
@@ -41,7 +42,8 @@
     if (!page && name === 'page_view') {
       page = e.data.page;
       start();
-    } else if (!page || page !== e.data.page || !actions.has(name)) return;
+    } else if (!page || page !== e.data.page ||
+        !(actions.has(name) || (page === 'home' && homeLinks.has(name)))) return;
     action(name);
   });
   parent.postMessage('ready', origin);

@@ -1,3 +1,9 @@
+## Closed test packaging · 26 December 2026
+
+[Issue #70](https://github.com/theharithsa/statify/issues/70) follows [website 0.8.1](https://github.com/theharithsa/statify/commit/2d9205b16727c35ca798651d8b5a77b996190adc). Verify the public test links and the local badge on both Hosting and Pages with [public guide checks](../../tests/test_public_docs.py). Run [consent checks](../../docs/usage.md) with the Hosting emulator. The home page has four new permitted labels for the invitation and outbound links. No completion or account result is inferred. Keep both policy versions accessible, verify app-side actions separately and preserve the existing routes and library header.
+
+Local Python 3.12 checks passed with 120 tests and Ruff. The demo Hosting emulator and Chromium 160 passed consent, isolation, forged action rejection, feedback exclusion, offline withdrawal, cross-tab and blocked storage tests with a stub receiver. This run sent no real analytics. Verify live ingestion separately.
+
 ## Library response and backup availability · 26 December 2026
 
 [Issue #68](https://github.com/theharithsa/statify/issues/68) follows [website 0.8.0](https://github.com/theharithsa/statify/commit/95c87074ddf108c3b2b74e7e06cfbc07c45f3463). The [setup signal](../../docs/firebase-hosting.md#closed-test-backup-availability) belongs only to the Firebase Hosting library response. Builds 20–22 recognise it for 30 minutes. Deployment needs no new API rewrites or change to library 6.

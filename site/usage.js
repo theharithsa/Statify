@@ -63,8 +63,8 @@
     control.setAttribute('aria-checked', String(enabled));
     control.textContent = 'Analytics ' + (enabled ? 'on' : 'off');
     notice.textContent = {
-      on: page ? 'Counts visits and preview controls in this browser.' : 'On for previews only. This page is never measured.',
-      off: 'Allow visits and preview controls to be counted. Writing stays private.',
+      on: page ? 'Counts visits, preview controls and test links.' : 'On for previews only. This page is never measured.',
+      off: 'Allow counts of visits, preview controls and test links. Writing stays private.',
       private: 'Your browser privacy setting keeps analytics off.',
       blocked: 'Analytics needs writable browser storage.',
       pending: 'Off in this tab. Your browser could not save the change.'
@@ -110,12 +110,17 @@
     update();
   });
   document.addEventListener('click', e => {
-    const action = e.target.closest?.('#theme,#motion,#again,#morning,#evening,.clock,#switcher button,.tour a');
+    const action = e.target.closest?.('#theme,#motion,#again,#morning,#evening,.clock,#switcher button,.tour a,.see-preview,.enter,.android-link,#beta-group,#beta-enrol,.play-badge');
     if (!action || !e.isTrusted) return;
     if (action.matches('#theme')) send('theme_changed');
     else if (action.matches('#motion')) send('motion_changed');
     else if (action.matches('#again')) send('intro_replayed');
-    else if (action.matches('.tour a')) send('navigation');
+    else if (action.matches('.tour a,.see-preview')) send('navigation');
+    // Count link activations only, never claim that someone joined or installed.
+    else if (action.matches('.enter,.android-link')) send('test_steps');
+    else if (action.matches('#beta-group')) send('group_link');
+    else if (action.matches('#beta-enrol')) send('opt_in_link');
+    else if (action.matches('.play-badge')) send('store_link');
     else send('edition_preview');
   });
   addEventListener('storage', e => { if (!e.key || e.key === key || e.key === configured) update(); });

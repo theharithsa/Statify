@@ -15,7 +15,7 @@
       "sections": [
         [
           "Share a thought",
-          "Tap Share thought when available. Choose Story, Portrait or Square, then save the image or pick a sharing app. Only the thought, artwork and butterfly go on the card. Your writing and location stay out."
+          "Tap Share thought to preview the card. Choose Share to pick an app, or Save image to keep a copy. Use Story for a vertical 9:16 image when the format choices appear. Only the thought, artwork and butterfly go on the card. Your writing and location stay out."
         ],
         [
           "If something looks wrong",
@@ -23,7 +23,7 @@
         ],
         [
           "A question for testers",
-          "Did you feel a little lighter afterwards? You can share feedback through Contact Statify in Settings. Keep your private writing to yourself."
+          "Did you feel a little lighter afterwards? You can share feedback through Contact Statify in Settings. Leave out your private writing, recovery keys and QR codes."
         ]
       ]
     },
@@ -46,7 +46,7 @@
       ]
     },
     "settings": {
-      "intro": "Open Settings from Today. Check the Android version at the bottom. These steps cover build 22 and earlier tests, including Android 0.5.0 (11).",
+      "intro": "Open Settings from Today. Check the Android version at the bottom. These steps cover build 23, build 22 and earlier tests, including Android 0.5.0 (11).",
       "sections": [
         [
           "City",
@@ -58,11 +58,15 @@
         ],
         [
           "Check for updates",
-          "In build 22, tap this button in Settings while connected. Return to Today and tap the thought to read its reflection. The explanation can change while the first line stays the same. Offline, the last checked copy is still available."
+          "Look under About Statify at the bottom of Settings in build 23. In build 22, tap this button in Settings while connected. Return to Today and tap the thought to read its reflection. The explanation can change while the first line stays the same. Offline, the last checked copy is still available."
+        ],
+        [
+          "Saved & sync in build 23",
+          "Sync my saves is checked by default in the agreement. Clear it before agreeing to keep new saves on this phone. Earlier choices to stop sync stay in effect. In Saved & sync, change Sync saved readings and Writing & backup separately. Choose Manage devices to see up to four linked phones. Verify your Google account to Remove device or Link this phone. Removing a phone stops sync and leaves its local data intact."
         ],
         [
           "Writing & backup",
-          "From build 19, use Restore to Saved or Delete now within 24 hours of letting writing go on this phone. Encrypted backup starts off. In builds 20–22, connect to refresh the app if setup is missing. Choose Generate recovery key, keep the key offline, enter it again and tap Turn on backup. On another phone, sign in with the same account and choose Restore with a key. Restoring turns on backup for kept notes on that phone. You can rotate the key or delete the cloud copy here. Reconnect and tap Retry backup for pending changes."
+          "From build 19, use Restore to Saved or Delete now within 24 hours of letting writing go on this phone. In build 23, open Saved & sync, then Writing & backup. When syncing, the first phone creates your recovery key as you keep your first note and connect. Choose Link another phone to see the key. Keep a copy offline before signing out. To use another phone, choose Link another phone and Scan a code, or use Restore with a key. In builds 19–22, encrypted backup starts off. In builds 20–22, connect to refresh the app if setup is missing. Choose Generate recovery key, keep the key offline, enter it again and tap Turn on backup. On another phone, sign in with the same account and choose Restore with a key. Restoring turns on backup for kept notes on that phone. You can rotate the key or delete the cloud copy here. Reconnect and tap Retry backup for pending changes."
         ],
         [
           "Personalisation",
@@ -82,7 +86,7 @@
         ],
         [
           "Sync saved readings",
-          "Under Privacy & history in build 22, this starts off on each phone. Choose Turn on to sync existing and future bookmarks with the same signed-in account. Saved references can reveal interests or beliefs. Your writing stays separate. Open Saved while connected or tap Retry syncing readings if shown. To stop and delete the cloud list for the account, tap the setting again and confirm Delete. Your phone keeps its bookmarks. If needed, reconnect and tap Retry deleting synced readings."
+          "In build 23, open Saved & sync to change your bookmark setting. Under Privacy & history in build 22, this starts off on each phone. Choose Turn on to sync existing and future bookmarks with the same signed-in account. Saved references can reveal interests or beliefs. Your writing stays separate. Open Saved while connected or tap Retry syncing readings if shown. To stop and delete the cloud list for the account, tap the setting again and confirm Delete. Your phone keeps its bookmarks. If needed, reconnect and tap Retry deleting synced readings."
         ],
         [
           "Cloud history",
@@ -175,11 +179,11 @@
       ]
     },
     "privacy": {
-      "intro": "Policy notes · Version 5 · 26 December 2026. Statify is operated by theharithsa. These notes cover Android 0.11.0 (22), Android 0.10.2 (21), earlier versions and the public website. Check your build in Settings.",
+      "intro": "Policy notes · Version 6 · 26 December 2026. Statify is operated by theharithsa. These notes cover Android 0.12.0 (23), Android 0.11.0 (22), Android 0.10.2 (21), earlier versions and the public website. Check your build in Settings.",
       "sections": [
         [
           "Google sign-in",
-          "The Android app requires Google sign-in. Google and Firebase Authentication process your account identifier, name, email and profile information. Statify uses a Firebase account identifier to separate readers. Firebase App Check and Play Integrity use app and device signals to check requests."
+          "The Android app requires Google sign-in. Google Groups handles closed test membership, and Google Play handles enrolment, downloads and tester feedback. Membership alone does not create a Statify account. Google and Firebase Authentication process your account identifier, name, email and profile information. Statify uses a Firebase account identifier to separate readers. Firebase App Check and Play Integrity use app and device signals to check requests."
         ],
         [
           "Approximate location",
@@ -227,7 +231,7 @@
         ],
         [
           "Optional website analytics",
-          "Website analytics starts off. Use the Analytics switch in the footer to allow visits and preview controls to be counted on the home page and Motion Studio. The choice stays in this browser until you change it or clear site storage. It is separate from Android analytics. Guides and support pages are never measured. The analytics service may receive network and session information. It cannot read your writing or selections. Turn the switch off to stop new recording. Earlier events may already have been sent."
+          "Website analytics starts off. Use the Analytics switch in the footer to allow counts of visits and preview controls on the home page and Motion Studio. The home page can count clicks on the closed test steps, Google Group, Play invitation and store links. Those counts tell us nothing about who joined or installed. We do not measure feedback, writing, sharing or which readings you chose. The choice stays in this browser until you change it or clear site storage. It is separate from Android analytics. Guides and support pages are never measured. The analytics service may receive network and session information. It cannot read your writing or selections. Turn the switch off to stop new recording. Earlier events may already have been sent."
         ],
         [
           "Hosting and sharing",
@@ -262,19 +266,19 @@
       ]
     },
     "terms": {
-      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. Android tests, including 0.11.0 (22), are for people aged 18 and over. Statify does not provide medical or religious advice.",
+      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. Android tests, including 0.12.0 (23) and 0.11.0 (22), are for people aged 18 and over. Statify does not provide medical or religious advice.",
       "sections": [
         [
           "Using the preview",
-          "Your writing disappears when you leave the page or reload it. Use the Android app to keep writing on your phone."
+          "Your writing disappears when you leave the page or reload it. Use the Android app to keep writing. Review sync choices before agreeing."
         ],
         [
           "Saved readings on Android",
-          "In build 22 you can choose to sync saved readings on each phone. The list can reveal personal interests, including beliefs. You can use the app without syncing and delete the cloud list without deleting your account. Private writing has a separate backup setting. See Policy notes and privacy for the details."
+          "In Android build 23, Sync my saves is checked by default before you agree. It covers existing and new bookmarks and end-to-end encrypted kept writing across up to four phones. Clear the box to keep new saves on this phone. Previous opt-outs stay in effect. In build 22 you can choose to sync saved readings on each phone. The list can reveal personal interests, including beliefs. You can use the app without syncing and delete the cloud list without deleting your account. Private writing has a separate backup setting. See Policy notes and privacy for the details."
         ],
         [
           "Sharing and reuse",
-          "A shared thought image omits private writing and location. The repository contains the code licence. Plus Jakarta Sans is distributed with its SIL Open Font License."
+          "A shared thought image omits private writing and location. Android, Google Play and the Google Play logo are trademarks of Google LLC. The repository contains the code licence. Plus Jakarta Sans is distributed with its SIL Open Font License."
         ],
         [
           "Support",

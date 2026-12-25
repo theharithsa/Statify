@@ -84,7 +84,7 @@
       effect.onfinish = () => entrances.delete(effect);
     });
     heading.replaceChildren(fragment);
-    for (const [index, element] of document.querySelectorAll('.welcome p,.enter').entries()) {
+    for (const [index, element] of document.querySelectorAll('.welcome p,.beta-pair,.beta-return').entries()) {
       const effect = element.animate([
         {opacity:0, transform:'translateY(10px)'}, {opacity:1, transform:'translateY(0)'}
       ], {duration:850, delay:(studio ? 1910 : 650) + index * 140, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'});

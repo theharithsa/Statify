@@ -1,5 +1,11 @@
 # Statify website changelog
 
+## 0.9.0 · 26 December 2026
+
+- [Issue #70](https://github.com/theharithsa/statify/issues/70) adds a [closed test walkthrough](site/index.html#closed-test) with the Google Group, Play opt-in and official store badge. It explains the limit of 100 unique accounts and how to share private feedback.
+- [Agreement 6](site/guides/privacy.html#policy-notes) and the Android 0.12.0 (23) guides explain the preselected sync choice, earlier opt-outs, encrypted writing, key transfer, four linked phones, device removal and the updated share and settings controls. Earlier instructions stay labelled by build.
+- Optional website analytics can count clicks on the test steps and three outbound links. The [isolated tests](qa/usage.cjs) exclude feedback and private actions. The library and API routes remain unchanged.
+
 ## 0.8.1 · 26 December 2026
 
 - [Issue #68](https://github.com/theharithsa/statify/issues/68) makes [encrypted writing backup](site/guides/product.html#backup) available in Android builds 20–22. It stays off until a reader sets it up or restores an existing copy with a recovery key. Cloud history and bookmark sync remain separate choices.
