@@ -4,15 +4,15 @@ Statify offers a thought each morning and evening. The Android beta includes pri
 
 ## Public reading library
 
-Library 5 adds short passages from 17 authors to 49 explanations. Each has four short paragraphs and names the work, and Android builds 19 and 20 can open the source when the matching online revision arrives. The other 111 explanations stay as they were.
+Library 5 adds short passages from 17 authors to 49 explanations. Each has four short paragraphs and names the work, and Android builds 19 and 20 can open the source when the matching online revision arrives. Build 21 makes these [book reflections](site/guides/product.html#library) available offline. The other 111 explanations stay as they were.
 
 Android builds 13 and later check the [shared library](site/library.json) for corrections and withdrawals. The [hosting guide](docs/firebase-hosting.md#reading-library) explains release checks and recovery. In Android build 19, the hidden-item check also delivers reviewed explanations from Firestore. Updating these readings does not require uploading an app bundle. [Optional website analytics](docs/usage.md) starts off and runs separately from the writing preview.
 
 ## Android beta
 
-The [Android guide](site/guides/product.html#home) covers the 0.10.1 (20) closed test, 0.10.0 (19) internal test and earlier versions for readers aged 18 and over. The beta has space for 50 registered accounts. Check your version in Settings. The guide covers [home screen widgets](site/guides/product.html#widgets), [city matching](site/guides/product.html#city), [finding a note](site/guides/product.html#saved) and [encrypted backup](site/guides/privacy.html#writing-backup).
+The [Android guide](site/guides/product.html#home) covers 0.10.2 (21) and earlier versions for readers aged 18 and over. The beta has space for 50 registered accounts. Check your version in Settings. The guide covers [home screen widgets](site/guides/product.html#widgets), [city matching](site/guides/product.html#city), [saved reflections and writing](site/guides/product.html#saved) and [encrypted backup](site/guides/privacy.html#writing-backup).
 
-Both builds use [policy version 4](site/guides/privacy.html#policy-notes). The closed test keeps new encrypted backup setup paused pending a signed-in restore check. [Local recovery and management of existing backups](site/guides/product.html#backup) remain available. The internal build allows separate opt-in. In builds 11 and 13 you join the shared count by tapping. In build 14 and later, opening the app online after agreement and sign-in counts your account once per edition. A widget refresh does not count. Usage analytics and days visited on this phone are separate.
+Builds 19–21 use [policy version 4](site/guides/privacy.html#policy-notes). In build 21, both internal and closed testing keep new encrypted backup setup paused pending a signed-in restore check. [Local recovery and management of existing backups](site/guides/product.html#backup) remain available. The earlier internal build 19 offered opt-in. Closed build 20 paused setup. In builds 11 and 13 you join the shared count by tapping. In build 14 and later, opening the app online after agreement and sign-in counts your account once per edition. A widget refresh does not count. Usage analytics and days visited on this phone are separate.
 
 | Guide | What you can explore |
 | --- | --- |
