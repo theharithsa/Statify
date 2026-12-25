@@ -30,8 +30,13 @@ def reader_cases(seed):
         return doc['thoughts']['thoughts']
 
     def ordinary(doc):
-        return [t for t in lines(doc) if t['active'] and t['tone'] == 'ordinary'
-                and t['id'] not in doc['reflections']]
+        return [t for t in lines(doc) if t['active'] and t['tone'] == 'ordinary']
+
+    def revise(doc, row, value):
+        row['text'] = value
+        # Isolate thought validation from the exact-match check on its companion.
+        if row['id'] in doc['reflections']:
+            doc['reflections'][row['id']]['thought'] = value
 
     for field, value in (('text', 'Changed for this test.'), ('active', False), ('id', 'gentle-999999')):
         doc = candidate()
@@ -53,11 +58,12 @@ def reader_cases(seed):
     for label, value, expected in [('121', 'x' * 121, False), ('120', '🌤' * 120, True),
                                    ('link', 'See HTTPS here.', False), ('newline', 'One.\nTwo.', False)]:
         doc = candidate()
-        ordinary(doc)[0]['text'] = value
+        revise(doc, ordinary(doc)[0], value)
         yield f'thought {label}', doc, expected
     doc = candidate()
     a, b = ordinary(doc)[:2]
-    a['text'], b['text'] = "What's here?", "WHAT’S  HERE?"
+    revise(doc, a, "What's here?")
+    revise(doc, b, "WHAT’S  HERE?")
     yield 'normalized duplicate', doc, False
 
     doc = candidate()
@@ -89,7 +95,8 @@ def reader_cases(seed):
     doc['hidden'] = ['wisdom:wisdom-river', 'thought:life-001', 'reflection:life-004', 'news:jan27-roman']
     yield 'withdrawals', doc, True
     doc = candidate()
-    new = ordinary(doc)[0]
+    new = {**ordinary(doc)[0], 'id': 'life-999989', 'text': 'A new line for a new companion.'}
+    lines(doc).append(new)
     doc['reflections'][new['id']] = {'thought': new['text'], 'reflection': 'One paragraph.\n\nA question?',
                                      'reviewed': True}
     yield 'new reviewed reflection', doc, True

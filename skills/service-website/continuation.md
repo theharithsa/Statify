@@ -1,3 +1,7 @@
+## Android 0.8.1 (17) guides · 25 December 2026
+
+[Issue #56](https://github.com/theharithsa/statify/issues/56) builds on [website #55](https://github.com/theharithsa/statify/commit/cefef32360a355bff5f6d4fe8259875b06b82e7f). Follow the [build 17 guide checks](../../docs/preview-checks.md#android-build-17-guides). Library version 4 pairs each of the 160 active thoughts with its own reviewed explanation. All 59 earlier pairs are unchanged. The 101 additions passed a separate editorial review. Sensitive editions and withdrawn reflections still omit the explanation. Compare both live domains with the validated JSON and the Android assets. Retain the seven morning items, eleven wisdom entries, retirement flags and version history. Policy version 3 is unchanged. The guides explain what the city lookup sends, the Google image request and in-memory photo, and how to find a note by its first save date. Keep app verification separate from public guide and deployment checks.
+
 ## Policy version 3 and Android home · 25 December 2026
 
 [Issue #54](https://github.com/theharithsa/statify/issues/54) follows [website 0.6.4](https://github.com/theharithsa/statify/commit/103bec8ee933c95922f7b329c50d7049ffa37a34). The [signed-out policy](../../site/guides/privacy.html#presence) explains automatic counting in the upcoming build 14 and manual joining in builds 11 and 13. The preview no longer simulates joining. No shared library, analytics configuration or Android service route changes.
@@ -40,7 +44,7 @@ All 99 foundation tests, Ruff and diff whitespace checks passed. The local [read
 
 Good things batch: empty
 
-Library batch: 3 / 171 / 11
+Library batch: 4 / 171 / 11
 
 Reviewed from `19f423d6b7f1498ca2ef96dec9a2e60e3139443b`. The [public file](../../site/good-things.json) starts disabled. The initial opt-in download proposal for Android 0.5.0’s successor is superseded by the January policy notes above. Test Hosting and Pages separately. Keep delivery disabled through the dry run. Before activation verify the private judge, the exact deployed file, Android consent and saved copies, and the updated Play data safety declaration. Follow the [emergency procedure](../../docs/firebase-hosting.md#one-good-thing) to suspend new cards.
 

@@ -8,7 +8,7 @@ Android builds 13 and 14 check the [shared library](site/library.json) for corre
 
 ## Android beta
 
-The guides cover Android 0.5.0 (11), Android 0.6.1 (13) and the [upcoming build 14 home](site/guides/product.html#home) for readers aged 18 and over. In builds 11 and 13 you join by tapping. Once you accept [policy version 3](site/guides/privacy.html#presence) and sign in, opening build 14 online counts your account once per edition. This is separate from optional usage analytics and days visited on this phone. Check your version in Settings. If you’re still on 0.4.2 (10), update through Google Play when available. The beta has space for 50 registered accounts.
+The [Android guide](site/guides/product.html#home) covers the 0.8.1 (17) test and earlier builds for readers aged 18 and over. See [how to find an earlier note](site/guides/product.html#saved) and [how city matching and profile photos work](site/guides/privacy.html#city-and-photo). In builds 11 and 13 you join by tapping. Once you accept [policy version 3](site/guides/privacy.html#presence) and sign in, opening build 14 or later online counts your account once per edition. This is separate from optional usage analytics and days visited on this phone. Check your version in Settings. If you’re still on 0.4.2 (10), update through Google Play when available. The beta has space for 50 registered accounts.
 
 | Guide | What you can explore |
 | --- | --- |

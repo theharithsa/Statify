@@ -136,9 +136,32 @@ class PublicDocsTests(unittest.TestCase):
                 self.assertIn('separate from the shared edition total and the optional January usage count', policy)
                 self.assertIn('We don’t record your screen', policy)
                 guide = (out / 'docs/product.html').read_text(encoding='utf-8')
-                for phrase in ('upcoming 0.7.0 (14)', 'Stay with this thought', 'One good thing',
-                               'One wise line', 'full page', 'Some thoughts stand alone', 'butterfly'):
+                for phrase in ('0.7.0 (14)', 'Stay with this thought', 'One good thing',
+                               'One wise line', 'full page', 'Some thoughts stand alone', 'all 160 active thoughts', 'butterfly'):
                     self.assertIn(phrase, guide)
+
+    def test_build_17_city_writing_and_photo_in_both_signed_out_guides(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            for hosting in (True, False):
+                out = Path(scratch) / str(hosting)
+                build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
+                for slug, terms in {
+                    'product': ('Android 0.8.1 (17)', 'Use approximate location', 'Keep this city manually',
+                                'privacy.html#city-and-photo', 'status bar', 'Animate artwork',
+                                'Profile → Saved → Writing', 'Read writing', 'Edit writing',
+                                '2 am on Friday', 'Older notes', 'Timeline', 'Calendar'),
+                    'privacy': ('Version 3 · 25 December 2026', 'id="city-and-photo"', 'product.html#city',
+                                'directly from Google', 'thumbnail in memory', 'your network address',
+                                'only the selected city identifier', 'no device coordinates',
+                                'Profile → Saved → Writing', 'product.html#saved', 'first local save'),
+                    'technical': ('city ID', 'Manual searches', 'first saved the note'),
+                    'settings': ('Use approximate location', 'Read writing', 'Animate artwork'),
+                }.items():
+                    html = (out / 'docs' / f'{slug}.html').read_text(encoding='utf-8')
+                    for term in terms:
+                        self.assertIn(term, html, f'{slug} needs {term}')
+                    self.assertNotIn('upcoming 0.7.0', html)
+                    self.assertNotRegex(html, r'(?i)navigator[.]geolocation|googleusercontent[.]com|ggpht[.]com')
 
     def test_january_policy_is_one_signed_out_route_with_distinct_choices(self):
         with tempfile.TemporaryDirectory() as scratch:
