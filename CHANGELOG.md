@@ -1,5 +1,10 @@
 # Statify website changelog
 
+## 0.7.3 · 26 December 2026
+
+- [Issue #64](https://github.com/theharithsa/statify/issues/64) updates the guides for [Android 0.10.2 (21)](https://github.com/theharithsa/statify-mobile-android/pull/59). Readers can find book reflections offline, reopen the explanation for a saved thought and check nearby city suggestions.
+- New backup setup remains paused in both build 21 tests. The guides retain earlier instructions for existing backups and 24-hour local recovery. Agreement 4, library 5 and Hosting settings are unchanged.
+
 ## 0.7.2 · 26 December 2026
 
 - [Issue #62](https://github.com/theharithsa/statify/issues/62) updates 49 explanations in reading library 5. Each pairs the same thought with a passage, its source, a plain-language explanation and a question. The 111 other explanations keep their previous wording.

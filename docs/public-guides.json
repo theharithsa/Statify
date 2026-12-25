@@ -46,19 +46,23 @@
       ]
     },
     "settings": {
-      "intro": "Open Settings from Today. Check the Android version at the bottom. These steps cover build 20 and earlier tests, including Android 0.5.0 (11).",
+      "intro": "Open Settings from Today. Check the Android version at the bottom. These steps cover build 21 and earlier tests, including Android 0.5.0 (11).",
       "sections": [
         [
           "City",
-          "Open Your city. Tap Use approximate location and allow Android access while you use the app. Tap the nearest city if it looks right, check its time zone and finish setup. Automatic mode checks again when you open Statify and switches only on a clear match. If Profile shows Check location, open Your city for help with Android permissions or location settings. Choose Keep this city manually to stop automatic checks. You can also type a city name, tap Search and select a result without granting permission."
+          "Open Your city. Tap Use approximate location and allow Android access while you use the app. Tap the nearest city if it looks right, check its time zone and finish setup. In build 21, Wi-Fi and mobile networks can help find a recent position. If the suggestions differ, check the region and time zone. Automatic mode checks again when you open Statify and switches only on a clear match. If Profile shows Check location, open Your city for help with Android permissions or location settings. Choose Keep this city manually to stop automatic checks. You can also type a city name, tap Search and select a result without granting permission."
         ],
         [
           "Home screen widgets",
           "From build 19, choose Today’s thought, Days here, And you? or All in one. Confirm the pin or add the widget from your Android home screen. Opening the app counts a visit. Seeing a widget never does."
         ],
         [
+          "Reading library",
+          "In build 21, choose a thought under From books to read its explanation offline without changing Today. Choose Check for updates to refresh the library. The explanation can change while the first line stays the same."
+        ],
+        [
           "Writing & backup",
-          "In builds 19 and 20, use Restore to Saved or Delete now within 24 hours of letting writing go on this phone. In the build 20 closed test, new backup setup is paused. To manage an existing backup on a new phone, choose Already have a recovery key? Then choose Restore or Delete copy. Restoring turns on backup for kept writing on this phone. In internal build 19, setup is optional and starts off. If you use backup, keep the recovery key offline. Sign in with the same account to restore, rotate the key or delete the cloud copy. Reconnect to finish pending changes."
+          "From build 19, use Restore to Saved or Delete now within 24 hours of letting writing go on this phone. In build 21, new backup setup is paused in both internal and closed testing. The build 20 closed test also paused setup. To manage an existing backup on a new phone, choose Already have a recovery key? Then choose Restore or Delete copy. Restoring turns on backup for kept writing on this phone. The earlier internal build 19 offered optional setup, off by default. If you use backup, keep the recovery key offline. Sign in with the same account to restore, rotate the key or delete the cloud copy. Reconnect to finish pending changes."
         ],
         [
           "Personalisation",
@@ -163,7 +167,7 @@
       ]
     },
     "privacy": {
-      "intro": "Policy notes · Version 4 · 25 December 2026. Statify is operated by theharithsa. These notes cover the Android 0.10.1 (20) closed test, the Android 0.10.0 (19) internal test, earlier versions and the public website. Check your build in Settings.",
+      "intro": "Policy notes · Version 4 · 25 December 2026. Statify is operated by theharithsa. These notes cover Android 0.10.2 (21), the Android 0.10.1 (20) closed test, the Android 0.10.0 (19) internal test, earlier versions and the public website. Check your build in Settings.",
       "sections": [
         [
           "Google sign-in",
@@ -250,7 +254,7 @@
       ]
     },
     "terms": {
-      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. Android tests, including 0.10.1 (20), are for people aged 18 and over. Statify does not provide medical or religious advice.",
+      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. Android tests, including 0.10.2 (21), are for people aged 18 and over. Statify does not provide medical or religious advice.",
       "sections": [
         [
           "Using the preview",

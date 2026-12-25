@@ -57,9 +57,9 @@ After an approved release, verify that `https://statify.today/motion-studio` ser
 
 ## Closed test backup availability
 
-[Issue #60](https://github.com/theharithsa/statify/issues/60) keeps new encrypted backup setup paused for Android 0.10.1 (20). The internal 0.10.0 (19) test retains opt-in. Neither the guides nor the public library contents change the Android control. This release leaves the `X-Statify-Backup` response header absent on `/library.json`. Do not enable it as part of this documentation change.
+[Issue #64](https://github.com/theharithsa/statify/issues/64) documents the pause on new encrypted backup setup for both internal and closed tests of Android 0.10.2 (21). [Issue #60](https://github.com/theharithsa/statify/issues/60) covered the pause in closed build 20 and opt-in in internal build 19. Neither the guides nor the public library contents change the Android control. This release leaves the `X-Statify-Backup` response header absent on `/library.json`. Do not enable it as part of this documentation change.
 
-Before a separate activation, verify a successful restore with a signed-in test account on the intended Android build. Check that a new phone can open the synthetic kept note with the saved key, that the wrong key cannot restore it and that deletion leaves local notes intact. Record the tested revision and outcome without keys or writing. Confirm the [signed-out guides](preview-checks.md#android-build-20-guides), policy and Play disclosures match.
+Before a separate activation, verify a successful restore with a signed-in test account on the intended Android build. Check that a new phone can open the synthetic kept note with the saved key, that the wrong key cannot restore it and that deletion leaves local notes intact. Record the tested revision and outcome without keys or writing. Confirm the [signed-out guides](preview-checks.md#android-build-21-guides), policy and Play disclosures match.
 
 Build 20 recognises `restore-verified-v4` only from the library response. A matching response allows new setup for 30 minutes in memory. A missing or different value closes it. Removing the header does not revoke existing backups. Check fresh and revalidated responses before drawing conclusions about a cached client. Keep local recovery and management of existing copies available regardless of this signal.
 

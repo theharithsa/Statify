@@ -69,6 +69,12 @@ For [issue #58](https://github.com/theharithsa/statify/issues/58), build both [w
 
 Read the four widget controls, the delayed tap and withdrawal behaviour, day counting, writing privacy and the Android settings recovery path. Check that the website stays signed out and requests no location, writing, keys or app data. At 320 px disable scripts. At 390 px use the dark scheme. At desktop width check the layout and navigation. Enlarge policy text to 200% and verify no horizontal scroll. Check Android and the live site separately.
 
+## Android build 21 guides
+
+For [issue #64](https://github.com/theharithsa/statify/issues/64), compare both public packages with [Android PR #59](https://github.com/theharithsa/statify-mobile-android/pull/59). At 320, 390 and 1280 px follow the guide links for city suggestions, **Reading library** and **Saved**. Check that offline reading leaves Today in place, updated explanations can keep the same first line, and a sensitive or withdrawn explanation can leave a saved line alone. Verify that the signed-out guides make no outside requests.
+
+Repeat the [recovery checks](#android-build-20-guides). Build 21 pauses setup on both test tracks. Only the historical build 19 instructions offer new setup. Preserve policy version 4, its date, the public library and the existing Hosting configuration. Signed-in restore still needs a separate device check.
+
 ## Android build 20 guides
 
 For [issue #60](https://github.com/theharithsa/statify/issues/60), repeat the [build 19 guide checks](#android-build-19-guides) on both packages. Verify that the closed-test instructions lead to **Restore to Saved** or **Delete now** within 24 hours. Confirm **Already have a recovery key?** leads to **Restore** or **Delete copy** for an existing backup. Explain that restoring turns backup on for kept writing. Only the internal build 19 instructions offer new setup. Check agreement 4 and its original date, the absence of the [rollout header](firebase-hosting.md#closed-test-backup-availability) in Hosting configuration and an unchanged public library. A guide check cannot prove a signed-in restore.

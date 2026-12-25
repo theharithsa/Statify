@@ -1,3 +1,9 @@
+## Website 0.7.3 and Android build 21 · 26 December 2026
+
+[Issue #64](https://github.com/theharithsa/statify/issues/64) follows [website 0.7.2](https://github.com/theharithsa/statify/commit/df18ae46d0b3bcc3b10c0c4f2baf43a839153114). The [Android changes](https://github.com/theharithsa/statify-mobile-android/pull/59) add offline book reflections, reopen matching explanations from Saved and improve nearby city suggestions. New backup setup remains paused in both build 21 tests. The guides distinguish existing-key restore from local recovery and retain earlier build 19 opt-in instructions.
+
+Repeat the [two-package checks](../../docs/preview-checks.md#android-build-21-guides). Preserve agreement 4, library 5 and the absent backup header. Signed-in restore remains a separate Android check.
+
 ## Reading library 5 · 26 December 2026
 
 [Issue #62](https://github.com/theharithsa/statify/issues/62) follows [website 0.7.1](https://github.com/theharithsa/statify/commit/c01b703dd80943730887b61edbaa14c5c6a30187). Only 49 reflection bodies change. Compare each approved ID and its words to the private publication record. Preserve all 111 other readings, all eleven retired entries, every thought, wisdom pin, story and withdrawal. The website carries no unpublished drafts.
