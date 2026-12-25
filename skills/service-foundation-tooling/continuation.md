@@ -1,3 +1,7 @@
+## Android route and verification · 25 December 2026
+
+Website 0.5.0, [issue #38](https://github.com/theharithsa/statify/issues/38), reviewed from `0142e949d7202363b71af5c8616a0ba5e01e5378`. The exact `pausePresence` rewrite joins the previous 13 paths. The post-deploy job verifies every unsigned denial. Confirm the deployed service and scoped lookup before main, then [check both origins](../../docs/firebase-hosting.md#verify-separately) against the merge and record the result. No live writes are part of the verification. 82 foundation tests passed, including the simulated missing presence route and both package layouts.
+
 # Statify tooling continuation
 
 [Website issue 1](https://github.com/theharithsa/statify/issues/1) covers adoption of the [App Launchpad 1.20.0 source](https://github.com/theharithsa/app-launchpad-template/tree/ca35d3a7728cf3b42d1317639dc1c9efc7b8f6d7) in the public website repository. The inspected base is `fca7e52d609a9543ee4d370920f160336867873b`.

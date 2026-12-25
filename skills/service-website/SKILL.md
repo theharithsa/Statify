@@ -49,7 +49,7 @@ The studio editor has no Keep action. Clear text on release, exit and restoratio
 
 ## Website and Android release boundaries
 
-Check the [privacy guide](../../site/guides/privacy.html) and [guide copy](../../docs/public-guides.json) against the beta that people can install. Keep city weather, news providers, Gemini, interest sync, learning and deletion disclosures while 0.4.1 is in use. Label 0.5.0 features as previews. Exercise the homepage and studio without credentials and verify no requests to app services.
+Check the [privacy guide](../../site/guides/privacy.html) and [guide copy](../../docs/public-guides.json) against the beta that people can install. For Android 0.5.0 (11), describe reviewed thoughts, explicit categories and support without new reporting or activity learning. Retain provider and deletion disclosures for older records. Explain that unsaved drafts can disappear and that only an explicit tap joins the count. Do not imply Google Play availability before verifying it. Exercise the homepage and studio without credentials and verify no requests to app services.
 
 
 ## Homepage tour

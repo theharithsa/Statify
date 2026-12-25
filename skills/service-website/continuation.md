@@ -1,3 +1,7 @@
+## Android reader companion · 25 December 2026
+
+Website 0.5.0, [issue #38](https://github.com/theharithsa/statify/issues/38), reviewed from `0142e949d7202363b71af5c8616a0ba5e01e5378`. The public guides cover the signed-in Android 0.5.0 (11) edition and earlier records. The animated homepage still uses local samples. Reviewed documentation, testing, deployment, handoff and both service skills. Test writing and count isolation, privacy deletion anchors and both package layouts. Check the release revision and browser behaviour after the coordinated backend update. The local preview passed browser checks at 320, 390, 768 and 1366 px and without scripts. The checks covered both editions, private writing, sharing, the optional sample count and the nine guides. No request reached an app service.
+
 # Statify website continuation
 
 [Website issue 1](https://github.com/theharithsa/statify/issues/1) tracks the landing page and guides on the [Statify Project](https://github.com/users/theharithsa/projects/10). [Android PR 3](https://github.com/theharithsa/statify-mobile-android/pull/3) belongs to the separate Android repository.

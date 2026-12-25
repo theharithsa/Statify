@@ -84,9 +84,33 @@ class PublicDocsTests(unittest.TestCase):
             self.assertNotRegex((home + script).lower(), r'\b(midnight|midday|noon|six hours)\b')
             self.assertFalse(any(output.rglob('thoughts.json')))
             guide = (output / 'docs/product.html').read_text(encoding='utf-8')
-            for phrase in ('0.5.0 (10)', 'I’m here', '6 am and 6 pm', 'Saved thoughts',
+            for phrase in ('0.5.0 (11)', 'I’m here', '6 am and 6 pm', 'Saved thoughts',
                            'Write privately', 'Keep it', 'Let it go', 'tel:14416', 'https://findahelpline.com/', 'Original design preview', 'historical'):
                 self.assertIn(phrase, guide)
+
+    def test_build_eleven_guides_match_the_reader_and_keep_the_preview_local(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            for hosting in (True, False):
+                output = Path(scratch) / str(hosting)
+                build(ROOT, output, hosting=hosting, publish_for='theharithsa/statify')
+                for name, phrases in {
+                    'product': ['50 registered accounts', 'Skip for now', 'Only words you keep are saved',
+                                'Report this thought', 'privacy.html#presence'],
+                    'learning': ['Use these categories', 'every third edition', 'no longer learns'],
+                    'technical': ['pausePresence', 'without joining', 'no news'],
+                    'settings': ['0.5.0 (11)', 'Remove past learned preferences', 'Sync categories'],
+                    'privacy': ['48 hours after the first person', 'Sync categories', 'Android backup',
+                                'no Statify analytics', 'earlier versions'],
+                }.items():
+                    page = (output / 'docs' / f'{name}.html').read_text(encoding='utf-8')
+                    for phrase in phrases:
+                        self.assertIn(phrase, page)
+                    self.assertNotIn('0.5.0 (10)', page)
+                    self.assertNotIn('planned 0.5.0', page)
+                for path in output.rglob('*.js'):
+                    script = path.read_text(encoding='utf-8')
+                    for term in ('/api/', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'gtag('):
+                        self.assertNotIn(term, script, f'{path.name} must stay local')
 
     def test_landing_tour_is_isolated_and_export_formats_match(self):
         with tempfile.TemporaryDirectory() as scratch:

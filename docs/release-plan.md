@@ -1,6 +1,12 @@
 # Release impact and verification plan
 
-Status: pending decisions and implementation. This is not deployment authorization.
+## 0.5.0 · Android reader companion
+
+[Issue #38](https://github.com/theharithsa/statify/issues/38) updates the site, nine-guide package and Hosting routing. It does not change app code, enable usage tracking, migrate user data or change permissions. The website maintainer verifies the callable, its expiry policies and service lookup permission before merging. On main, Firebase Hosting publishes automatically. Keep the previous 13 routes alongside the new one.
+
+Check the [preview](preview-checks.md) and [Hosting procedure](firebase-hosting.md#verify-separately). Record the merge SHA, workflow, source revision on both hosts and all 14 unsigned denials in the release handoff. Hold the Android rollout if verification fails. Before build 11 reaches testers, the previous site revision is `0142e949d7202363b71af5c8616a0ba5e01e5378`. Afterwards a recovery must keep the new route.
+
+## Release checklist
 
 Record the maintainer model and [delivery path](../.agents/skills/app-launchpad/references/github-release.md#choose-the-delivery-path).
 When the owner chooses a weekly cadence, record the window and time zone,

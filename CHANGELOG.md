@@ -1,5 +1,10 @@
 # Statify website changelog
 
+## 0.5.0 · 25 December 2026
+
+- [Issue #38](https://github.com/theharithsa/statify/issues/38) connects the optional Android shared count through `/api/pausePresence` and keeps all earlier service paths. The Hosting workflow verifies all 14 unsigned denials after publishing.
+- The guides now cover Android build 11, including the 50-account limit, category choices, draft loss, local writing, past activity removal and optional cloud history. The website preview remains independent of the signed-in app.
+
 ## 25 December 2026 · statify.today
 
 - Added a moving C3 butterfly, 6 am and 6 pm links, a light and dark Android preview and reduced motion support.
