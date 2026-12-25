@@ -1,6 +1,11 @@
 # Statify website changelog
 
-## 0.6.5 · Unreleased
+## 0.6.6 · 25 December 2026
+
+- [Issue #56](https://github.com/theharithsa/statify/issues/56) updates the product, technical and privacy guides for Android build 17. It covers the reader transition, Google account picture, city lookup, Saved and private writing. Agreement version 3 remains in effect.
+- Library version 4 pairs each of the 160 active thoughts with its own reviewed explanation. All 59 earlier pairs are unchanged. The 101 additions passed a separate editorial review. Sensitive editions and withdrawn reflections still omit the explanation.
+
+## 0.6.5 · 25 December 2026
 
 - [Issue #54](https://github.com/theharithsa/statify/issues/54) introduces policy version 3 and a guide to the upcoming Android build 14 home. It explains automatic edition counts after agreement, the earlier manual control, local visits and optional analytics. The website preview no longer simulates joining.
 

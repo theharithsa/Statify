@@ -13,11 +13,17 @@ Use one signed-out `/docs/privacy.html` page. [The guide data](../../docs/public
 
 Policy version 3 covers automatic edition counting in Android 0.7.0 (14) after acceptance, sign-in and online opening. Preserve the manual control explanation for builds 11 and 13. Confirm the [signed-out checks](../../docs/preview-checks.md#january-policy-notes), the three-account threshold, cross-city scope, shared 48-hour expiry from the first join and removal of the private marker on deletion. Keep optional usage counts separate. Explain the December preview, January 1–7 schedule and separate daily download. A local visit starts at 6 am in the chosen city, even with analytics off. A 30-day report marker is separate from usage, private writing and the shared count. Keep the queued-action notice. Check both packages using the [reader walkthrough](../../docs/preview-checks.md#reading-library-and-website-privacy).
 
+### Android build 17 guide checks
+
+Use the [guide walkthrough](../../docs/preview-checks.md#android-build-17-guides) and compare with the actual Android controls. Keep the [city and photo disclosure](../../site/guides/privacy.html#city-and-photo) clear about foreground permission, offline city lookup, ID registration, manual name search, the Google image request and the account-scoped thumbnail in memory. Keep the version 3 agreement and its date for this clarification. Never request an account photo or location from the public guides.
+
+Keep [Writing](../../site/guides/product.html#saved) separate from a saved thought. Group notes by the original city-local save time when present and by the edition date for older notes. Distinguish private reading from editing, bookmarks and optional cloud flags. Check that the public guide describes the current Profile, Today actions, transition, motion control and dark background without changing the website preview.
+
 ## Public reading library and website controls
 
 Protect the live catalog using the [reader comparison](../../qa/compare_readers.py) and the [publishing sequence](../../docs/firebase-hosting.md#reading-library). Preserve the seven morning identities and Gentle entries. Use a hidden key for withdrawals. A verse correction or addition requires an independently verified service pin before publication. Keep the signed release’s limits on thoughts, reflection text, wisdom, and minimum rotation coverage. Check history on manual releases too.
 
-Library version 3 contains 59 reflections. Keep all six earlier pairs intact. Check the exact active thought ID, wording, slots and editorial decision before adding a new pair. A reviewed reflection on a Gentle thought must never relax the separate restrictions on sensitive editions. Verify that each approved text still opens only with its matching thought, survives an offline restart and disappears on withdrawal. No reflection is expected on the other thoughts. Keep any unreviewed or held draft out of this file.
+Library version 4 pairs each of the 160 active thoughts with its own reviewed explanation. All 59 earlier pairs are unchanged. The 101 additions passed a separate editorial review. Sensitive editions and withdrawn reflections still omit the explanation. Check the exact active thought ID, wording, slots and editorial decision before adding a new pair. A reviewed reflection on a Gentle thought must never relax the separate restrictions on sensitive editions. Verify that each approved text still opens only with its matching thought, survives an offline restart and disappears on withdrawal. The 11 retired thoughts stay retired. Keep any unreviewed or held draft out of this file.
 
 Check Android field limits and reflection structure before a correction. A reflection uses at least two paragraphs, one blank line between them, up to 200 words and one closing question. A malformed row can invalidate the whole update.
 
@@ -31,7 +37,7 @@ Follow the [verdict and recovery steps](../../docs/firebase-hosting.md#required-
 
 Good things batch: empty
 
-Library batch: 3 / 171 / 11
+Library batch: 4 / 171 / 11
 
 Keep the [daily file](../../site/good-things.json) independent of the website preview. Include no account data, interests selected by readers, private writing or tracking parameters. Check the [publishing and emergency instructions](../../docs/firebase-hosting.md#one-good-thing) before changing the switch. Only a human may change `enabled`. The bot replaces items and the single batch line here and in [continuation](continuation.md). Leave both lines identical. Review the app guide and privacy section when the Android release changes.
 

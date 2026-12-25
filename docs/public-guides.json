@@ -46,11 +46,11 @@
       ]
     },
     "settings": {
-      "intro": "Open Settings from the home screen. Check your version at the bottom. These steps cover Android 0.5.0 (11), Android 0.6.1 (13) and the upcoming 0.7.0 (14) test.",
+      "intro": "Open Settings from Today. Check the Android version at the bottom. These steps cover build 17 and earlier tests, including Android 0.5.0 (11).",
       "sections": [
         [
           "City",
-          "Search for a city manually or allow approximate location while the app is in use. Automatic mode checks your city when you open the app. The city sets the clock for your editions."
+          "Open Your city. In build 17, tap Use approximate location and allow Android access while you use the app. Tap the nearest city if it looks right, check its time zone and finish setup. Automatic mode checks again when you open Statify and switches only on a clear match. Choose Keep this city manually to stop automatic checks. You can also type a city name, tap Search and select a result without granting permission."
         ],
         [
           "Personalisation",
@@ -66,7 +66,7 @@
         ],
         [
           "Bookmarks and private writing",
-          "Open Profile → Saved thoughts to find your bookmarks and private writing. To remove all local copies, choose Settings → Privacy & history → Delete device saves. A bookmark stored in the cloud may still appear."
+          "In build 17, tap your photo or initial on Today and choose Saved → Writing. Choose Read writing to open your words. You can switch between Timeline and Calendar. On earlier builds, look for Saved or Saved thoughts in Profile. To erase local copies, use Privacy & history → Delete device saves. A bookmark stored in the cloud may still appear."
         ],
         [
           "Cloud history",
@@ -74,7 +74,7 @@
         ],
         [
           "Appearance",
-          "Match your device or choose a light or dark theme. Pause the artwork if you prefer. The web preview has its own controls for colour and motion."
+          "Choose Match device, Light or Dark. Turn Animate artwork off if you prefer a still page. Statify also respects Android’s animation setting. The web preview has separate controls for colour and motion."
         ],
         [
           "Account",
@@ -85,8 +85,8 @@
           "Under Privacy & history, choose Remove past learned preferences if shown. This clears scores and requests deletion of earlier activity. Your chosen categories, private writing and cloud history stay in place."
         ],
         [
-          "Android 0.6.1 (13) and 0.7.0 (14) tests",
-          "Daily card starts on. The card stays closed until you tap it. Turning it off hides morning news and evening wisdom and stops the separate morning story request. The shared reading library can still update. Analytics starts off. Declining analytics leaves the rest of Statify unchanged. Read Policy notes at the end of Settings or before signing in. In build 14, opening the app online after agreement and sign-in joins the shared edition count even with analytics off."
+          "Daily card and analytics in builds 13 and later",
+          "Daily card starts on. The card stays closed until you tap it. Turning it off hides morning news and evening wisdom and stops the separate morning story request. The shared reading library can still update. Analytics starts off. Declining analytics leaves the rest of Statify unchanged. Read Policy notes at the end of Settings or before signing in. From build 14, opening the app online after agreement and sign-in joins the shared edition count even with analytics off."
         ]
       ]
     },
@@ -155,15 +155,15 @@
       ]
     },
     "privacy": {
-      "intro": "Policy notes · Version 3 · 25 December 2026. Statify is operated by theharithsa. These notes cover the upcoming Android 0.7.0 (14) test, Android 0.6.1 (13), Android 0.5.0 (11), earlier versions and the public website. Check your build in Settings.",
+      "intro": "Policy notes · Version 3 · 25 December 2026. Statify is operated by theharithsa. These notes cover the Android 0.8.1 (17) test, earlier versions and the public website. Check your build in Settings.",
       "sections": [
         [
           "Google sign-in",
-          "The Android app requires Google sign-in. Google and Firebase Authentication process your account identifier, name, email and profile information to authenticate you and protect access. The backend uses a Firebase account identifier to separate readers. Firebase App Check and Play Integrity use app and device signals to check requests."
+          "The Android app requires Google sign-in. Google and Firebase Authentication process your account identifier, name, email and profile information. Statify uses a Firebase account identifier to separate readers. Firebase App Check and Play Integrity use app and device signals to check requests."
         ],
         [
           "Approximate location",
-          "If you allow approximate location, Android compares it with a directory of public city centres on your phone. Automatic mode can check again when you open the app and send the matching city and country to Statify. A manual search sends the city name you type. Choosing a city manually stops automatic checks. Firebase stores your city identifier and time zone to schedule editions. The service receives no device coordinates. The app does not request background or precise location."
+          "You can choose a city without granting location access. A manual search sends the name you type to Statify. Earlier automatic lookups sent the matched city name and country for confirmation. Build 17 looks up the nearest city on the phone and sends only the selected city identifier as location data. Firebase stores that identifier and the time zone for your editions. The service receives no device coordinates. The app does not request background or precise location."
         ],
         [
           "Optional preferences",
