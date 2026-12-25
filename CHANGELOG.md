@@ -2,7 +2,7 @@
 
 ## 0.7.2 · 26 December 2026
 
-- [Issue #62](https://github.com/theharithsa/statify/issues/62) updates 88 explanations in reading library 5. Each pairs the same thought with a passage from a named work and a question. The 72 other explanations keep their previous wording.
+- [Issue #62](https://github.com/theharithsa/statify/issues/62) updates 49 explanations in reading library 5. Each pairs the same thought with a passage, its source, a plain-language explanation and a question. The 111 other explanations keep their previous wording.
 - No changes to the 160 thoughts, morning stories, wisdom readings, sharing, privacy choices or backup availability.
 
 ## 0.7.1 · 25 December 2026

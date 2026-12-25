@@ -1,6 +1,6 @@
 ## Reading library 5 · 26 December 2026
 
-[Issue #62](https://github.com/theharithsa/statify/issues/62) follows [website 0.7.1](https://github.com/theharithsa/statify/commit/c01b703dd80943730887b61edbaa14c5c6a30187). Only 88 reflection bodies change. Compare each approved ID and its words to the private publication record. Preserve all 72 other readings, all eleven retired entries, every thought, wisdom pin, story and withdrawal. The website carries no unpublished drafts.
+[Issue #62](https://github.com/theharithsa/statify/issues/62) follows [website 0.7.1](https://github.com/theharithsa/statify/commit/c01b703dd80943730887b61edbaa14c5c6a30187). Only 49 reflection bodies change. Compare each approved ID and its words to the private publication record. Preserve all 111 other readings, all eleven retired entries, every thought, wisdom pin, story and withdrawal. The website carries no unpublished drafts.
 
 Use the [reading release checks](../../docs/firebase-hosting.md#reading-library). Verify version 5 and the exact file on both Hosting domains before applying the matching Firestore revision. Test a held item, offline lookup, cold and warm catalog loads, and a poem on Android. Roll back content with a new version and higher reflection revision. Leave backup availability unchanged.
 
