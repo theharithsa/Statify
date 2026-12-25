@@ -2,9 +2,13 @@
 
 Statify offers a thought each morning and evening. The Android beta includes private writing, saved thoughts and an optional shared pause. Explore the [interactive preview](https://statify.today/) or [start with the app guide](https://statify.today/docs/product.html). This repository owns the public website and documentation. The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own releases.
 
+## Public reading library
+
+Android 0.6.1 checks the [shared library](site/library.json) for corrections and withdrawals. The [hosting guide](docs/firebase-hosting.md#reading-library) explains release checks and recovery. [Optional website analytics](docs/usage.md) starts off and runs separately from the writing preview.
+
 ## Android beta
 
-The guides cover Android 0.5.0 (11) and the Android 0.6.0 (12) test for readers aged 18 and over. Check your version in Settings. If you’re still on 0.4.2 (10), update through Google Play when available. The beta has space for 50 registered accounts.
+The guides cover Android 0.5.0 (11) and the Android 0.6.1 (13) test for readers aged 18 and over. Check your version in Settings. If you’re still on 0.4.2 (10), update through Google Play when available. The beta has space for 50 registered accounts.
 
 | Guide | What you can explore |
 | --- | --- |

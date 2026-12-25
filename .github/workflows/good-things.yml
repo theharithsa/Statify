@@ -7,7 +7,9 @@ permissions: {}
 jobs:
   verdict:
     name: good-things
-    if: startsWith(github.head_ref, 'statify-bot/') || (vars.GOOD_THINGS_BOT_ID != '' && github.event.pull_request.user.id == vars.GOOD_THINGS_BOT_ID)
+    if: >-
+      (startsWith(github.head_ref, 'statify-bot/') || (vars.GOOD_THINGS_BOT_ID != '' && github.event.pull_request.user.id == vars.GOOD_THINGS_BOT_ID)) &&
+      !(startsWith(github.head_ref, 'statify-bot/thoughts-') || startsWith(github.head_ref, 'statify-bot/wisdom-'))
     runs-on: ubuntu-latest
     timeout-minutes: 11
     permissions:

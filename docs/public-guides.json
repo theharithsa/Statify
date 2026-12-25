@@ -46,7 +46,7 @@
       ]
     },
     "settings": {
-      "intro": "From Today, open Settings. These steps cover Android 0.5.0 (11) and the Android 0.6.0 (12) test. Check your version at the bottom of Settings.",
+      "intro": "From Today, open Settings. These steps cover Android 0.5.0 (11) and the Android 0.6.1 (13) test. Check your version at the bottom of Settings.",
       "sections": [
         [
           "City",
@@ -85,8 +85,8 @@
           "Under Privacy & history, choose Remove past learned preferences if shown. This clears scores and requests deletion of earlier activity. Your chosen categories, private writing and cloud history stay in place."
         ],
         [
-          "Android 0.6.0 (12) test only",
-          "Daily card starts on. The card stays closed until you tap it. Turning it off hides morning news and evening wisdom and stops new downloads. Analytics starts off. Declining analytics leaves the rest of Statify unchanged. Read Policy notes at the end of Settings or before signing in."
+          "Android 0.6.1 (13) test only",
+          "Daily card starts on. The card stays closed until you tap it. Turning it off hides morning news and evening wisdom and stops the separate morning story request. The shared reading library can still update. Analytics starts off. Declining analytics leaves the rest of Statify unchanged. Read Policy notes at the end of Settings or before signing in."
         ]
       ]
     },
@@ -155,7 +155,7 @@
       ]
     },
     "privacy": {
-      "intro": "Policy notes · Version 1 · 25 December 2026. Statify is operated by theharithsa. These notes cover the Android 0.6.0 (12) test, Android 0.5.0 (11), earlier versions and the public website.",
+      "intro": "Policy notes · Version 2 · 25 December 2026. Statify is operated by theharithsa. These notes cover the Android 0.6.1 (13) test, Android 0.5.0 (11), earlier versions and the public website.",
       "sections": [
         [
           "Google sign-in",
@@ -195,15 +195,19 @@
         ],
         [
           "Data processors and security",
-          "Google Firebase and Google Cloud process data on our behalf. Data travels over encrypted connections and can be processed outside your country, including in the United States. Server functions verify sign-in and app identity. Cloud providers may process IP addresses and diagnostic records for operation and abuse prevention."
+          "Google Firebase and Google Cloud process data on our behalf. Data travels over encrypted connections and can be processed outside your country, including in the United States. Server functions verify sign-in and app identity. Cloud providers may process IP addresses and diagnostic records for operation and abuse prevention. The service records operational timings, outcomes and failures separately from optional app analytics. These measurements exclude private writing and account details."
         ],
         [
           "Sharing and reports",
-          "Images are saved or shared only when you choose. Your selected destination handles the exported file. Report this thought sends the edition identifier and the reason you choose. The reason stays with the edition until it expires."
+          "Images are saved or shared only when you choose. Your selected destination handles the exported file. In Android 0.6.1, reporting an item sends its reference and a reason. See Report a mistake above for the fields and retention. Earlier versions recorded the reason with the edition until it expired."
         ],
         [
           "While you browse",
-          "The preview keeps your writing, reactions and sample selections only in page memory. Leaving or reloading the page clears them. Session storage remembers your theme, motion preference and whether the welcome animation has played in this tab. The preview does not submit your writing or add you to a real count. There are no Statify analytics or advertising scripts."
+          "The preview keeps your writing, reactions and sample selections only in page memory. Leaving or reloading the page clears them. Session storage remembers your theme, motion preference and whether the welcome animation has played in this tab. The preview does not submit your writing or add you to a real count. There are no advertising scripts."
+        ],
+        [
+          "Optional website analytics",
+          "Website analytics starts off. Use the Analytics switch in the footer to allow visits and preview controls to be counted on the home page and Motion Studio. The choice stays in this browser until you change it or clear site storage. It is separate from Android analytics. Guides and support pages are never measured. The analytics service may receive network and session information. It cannot read your writing or selections. Turn the switch off to stop new recording. Earlier events may already have been sent."
         ],
         [
           "Hosting and sharing",
@@ -238,7 +242,7 @@
       ]
     },
     "terms": {
-      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. The Android 0.6.0 (12) test is for people aged 18 and over. Statify does not provide medical or religious advice.",
+      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. The Android 0.6.1 (13) test is for people aged 18 and over. Statify does not provide medical or religious advice.",
       "sections": [
         [
           "Using the preview",

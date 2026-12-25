@@ -11,6 +11,14 @@ The repository owner `theharithsa` maintains the Python standard-library scripts
 
 Review [the deployment guide](../../docs/firebase-hosting.md), `firebase.json`, the Hosting workflow and `scripts/verify_hosting.py` together. Keep root recovery links and a canonical link on each guide. Verify matching routes in the Android client. The build job has no cloud identity. Reject stale deployment heads. Verify both the default origin and statify.today with the exact source SHA. Keep deployments limited to Hosting.
 
+## Reading release and browser isolation
+
+Check Android field limits and reflection structure before a correction. A reflection uses at least two paragraphs, one blank line between them, up to 200 words and one closing question. A malformed row can invalidate the whole update.
+
+Validate [reading history](../../scripts/reading_library.py) against the actual PR base and push predecessor. Keep the reviewed seed digest fixed, IDs stable and prior inactive lines intact. Verify a release with exact bytes for both files, the controller and isolated frame. Keep the [library verdict](../../.github/workflows/library.yml) separate from the news verdict. Authorize the registered same-repository actor and intended judge before requesting a short-lived identity. These jobs must never check out PR code or receive editorial credentials.
+
+Run the [history checks](../../tests/test_library_hosting.py), [verdict fixtures](../../tests/test_library_action.py), [isolation tests](../../tests/test_usage_hosting.py) and [browser suite](../../qa/usage.cjs) before publication. Verify both package layouts. Never move the measurement script into the main document or exempt analytics from the policy page.
+
 ## One good thing
 
 Review the [bot verdict](../../.github/workflows/good-things.yml) with its [offline guard tests](../../tests/test_good_things_action.py). Authenticate only that bot in this repository. Fail on missing, stale, conflicting or non-200 replies. Keep the judge independent of Hosting, without checkout, GitHub writes or a second service call.

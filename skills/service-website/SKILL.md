@@ -11,13 +11,23 @@ The repository owner `theharithsa` maintains the public site at statify.today. R
 
 Use one signed-out `/docs/privacy.html` page. [The guide data](../../docs/public-guides.json) supplies its version, date and privacy details. [The policy fragment](../../site/guides/privacy.html) holds the agreement, source disclosures and public anchors. Keep the Android link, report address, deletion and contact anchors stable. Change the agreement version only for a change in meaning. Coordinate that version and visible date with the app, age guidance, store listing and Play data safety answers before release.
 
-Keep Android 0.5.0 (11) instructions available alongside the Android 0.6.0 (12) test for adults. The seven bundled morning stories and distinct-day total apply to 1–7 January 2027. Evening readings start on 1 January. Outside that week, morning file requests and consented open events can still occur. Verify this distinction against the test build before changing the dates or scope. The daily card starts on and closed. Analytics stays off until a separate Yes after sign-in. Preserve the exact warning about queued actions, and never claim that a review has happened without evidence. Follow the [first-time reader checks](../../docs/preview-checks.md#january-policy-notes) with both package layouts. The website remains a static reader guide with no analytics or sign-in.
+Keep Android 0.5.0 (11) instructions alongside the 0.6.1 (13) test for adults. Explain the December preview, January 1–7 schedule and separate daily download. A local visit starts at 6 am in the chosen city, even with analytics off. A 30-day report marker is separate from usage, private writing and the shared count. Keep the queued-action notice. Check both packages using the [reader walkthrough](../../docs/preview-checks.md#reading-library-and-website-privacy).
+
+## Public reading library and website controls
+
+Check Android field limits and reflection structure before a correction. A reflection uses at least two paragraphs, one blank line between them, up to 200 words and one closing question. A malformed row can invalidate the whole update.
+
+Use [the reading release procedure](../../docs/firebase-hosting.md#reading-library) when changing the [shared library](../../site/library.json). Keep prior IDs and retired lines. Every change advances the top-level version and both Library batch receipts. Distinguish a withdrawal in the shared catalog from the independent morning feed switch.
+
+Follow [the website analytics boundary](../../docs/usage.md). Only the canonical home and studio can load a measurement frame after explicit opt-in. Keep guides and support unmeasured. Test the isolated frame and withdrawal with [the local browser suite](../../qa/usage.cjs). No third-party script can run in the editor. Never expose free text, action targets, identifiers or URLs in messages.
 
 ## One good thing
 
 Follow the [verdict and recovery steps](../../docs/firebase-hosting.md#required-verdict-for-weekly-bot-updates). A runtime bot PR changes only the JSON and one batch line in each website skill file. Keep the switch independent of item updates. Check Firebase origin bytes, JSON type and no-store policy on publication.
 
 Good things batch: empty
+
+Library batch: 1 / 171 / 11
 
 Keep the [daily file](../../site/good-things.json) independent of the website preview. Include no account data, interests selected by readers, private writing or tracking parameters. Check the [publishing and emergency instructions](../../docs/firebase-hosting.md#one-good-thing) before changing the switch. Only a human may change `enabled`. The bot replaces items and the single batch line here and in [continuation](continuation.md). Leave both lines identical. Review the app guide and privacy section when the Android release changes.
 
@@ -28,7 +38,7 @@ Keep the [daily file](../../site/good-things.json) independent of the website pr
 - Edit `site/index.html`, `site/landing.css` and `site/statify.js` together when changing the preview. Use one thought at 6 am and 6 pm. Use reviewed copy for each edition and archive sample. Pair the voluntary presence control with a preview notice. Do not display a simulated total. Keep and discard writing separately for each window, confirm erasing earlier text and clear drafts on dialog exit. A page exit clears saved examples and writing, including during back/forward navigation. Preserve the static morning sample when JavaScript is unavailable.
 - Use the [Android design source](https://github.com/theharithsa/statify-mobile-android/tree/ebf98bd8b01eb391a3dc686c4bc99d24652b5598) for the black and white C3 butterfly, Plus Jakarta Sans fonts, PDF and walkthrough in `site/media/`. Preserve the [font license](../../site/media/OFL-PlusJakartaSans.txt). Keep new files out of the public media directory until reviewed.
 - Match `site/orbit.js` to Android’s `Orbit.java`. Set CSS dimensions and text color on a decorative canvas. Use art code 1 for morning and 3 for evening in Today, the History ribbon and the image export. The sample array index is not an art code. Respect reduced motion and the document’s `data-motion="off"` setting. Offscreen artwork should stop drawing.
-- Use only sample data. Keep reading choices and feedback in page memory. Limit session storage to theme, motion and one boolean arrival marker. Keep the headline visible in the HTML. Once per tab, start with partially traced wings and reveal the headline in parallel, with 130 ms between words. Preserve the full trace followed by the headline for Studio replay. On interruption, show the finished art and words. The website has no sign-in, geolocation request, model endpoint, analytics SDK, account store or migration. Label the Android version and separate the original video from the current guide. Never ship the private thought library in the website package.
+- Use only sample data. Keep reading choices and feedback in page memory. Keep the session settings limited to theme, motion, one arrival marker and a pending analytics withdrawal flag. Keep the headline visible in the HTML. Once per tab, start with partially traced wings and reveal the headline in parallel, with 130 ms between words. Preserve the full trace followed by the headline for Studio replay. On interruption, show the finished art and words. Keep all sign-in, geolocation, account and model calls out of the website. Load analytics only in the isolated frame after consent. Label the Android version and separate the original video from the current guide. Ship only the reviewed public library on Firebase Hosting. Exclude all drafts.
 
 ## Change the guides
 

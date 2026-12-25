@@ -132,7 +132,9 @@
         "scripts/add_service_skill.py",
         "scripts/repository_ruleset.py",
         "scripts/verify_hosting.py",
-        ".github/workflows/firebase-hosting.yml"
+        ".github/workflows/firebase-hosting.yml",
+        "scripts/reading_library.py",
+        ".github/workflows/library.yml"
       ],
       "owner": "theharithsa",
       "status": "active",
@@ -147,7 +149,7 @@
         "sh scripts/check.sh"
       ],
       "continuation": "skills/service-foundation-tooling/continuation.md",
-      "lastReviewedRevision": "19f423d6b7f1498ca2ef96dec9a2e60e3139443b"
+      "lastReviewedRevision": "e497dde72360c6c06dd85909752c733b909a2a13"
     },
     {
       "id": "website",
@@ -169,7 +171,11 @@
         "site/letter-release.js",
         "site/motion-studio.html",
         "site/motion-studio.js",
-        "site/motion-studio.css"
+        "site/motion-studio.css",
+        "site/library.json",
+        "site/usage.js",
+        "site/measure.html",
+        "site/measure.js"
       ],
       "owner": "theharithsa",
       "status": "active",
@@ -177,15 +183,19 @@
         "foundation-tooling"
       ],
       "contracts": [
-        "docs/public-guides.json"
+        "docs/public-guides.json",
+        "site/library.json",
+        "docs/usage.md"
       ],
       "testCommands": [
         "python3.12 scripts/build_public_docs.py --hosting --publish-for theharithsa/statify",
         "PYTHON=python3.12 sh scripts/check.sh",
-        "python3.12 -m unittest discover -s tests -p 'test_public_docs.py'"
+        "python3.12 -m unittest discover -s tests -p 'test_public_docs.py'",
+        "python3.12 -m unittest discover -s tests -p 'test_*hosting*.py'",
+        "node qa/usage.cjs"
       ],
       "continuation": "skills/service-website/continuation.md",
-      "lastReviewedRevision": "67a721617acca9af079f38297ceb33bf3feaec38"
+      "lastReviewedRevision": "e497dde72360c6c06dd85909752c733b909a2a13"
     }
   ]
 }

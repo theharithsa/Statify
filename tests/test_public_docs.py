@@ -101,7 +101,7 @@ class PublicDocsTests(unittest.TestCase):
                     'technical': ['pausePresence', 'without joining', 'no news'],
                     'settings': ['0.5.0 (11)', 'Remove past learned preferences', 'Sync categories'],
                     'privacy': ['48 hours after the first person', 'Sync categories', 'Android backup',
-                                'no Statify analytics', 'earlier versions'],
+                                'Website analytics starts off', 'earlier versions'],
                 }.items():
                     page = (output / 'docs' / f'{name}.html').read_text(encoding='utf-8')
                     for phrase in phrases:
@@ -125,10 +125,12 @@ class PublicDocsTests(unittest.TestCase):
                 for anchor in ('policy-notes', 'sources', 'report', 'one-good-thing', 'analytics',
                                'on-device', 'support', 'presence', 'delete-account', 'contact'):
                     self.assertEqual(policy.count(f'id="{anchor}"'), 1)
-                for term in ('Version 1 · 25 December 2026', '1 to 7 January 2027', '18 and over',
+                for term in ('Version 2 · 25 December 2026', '1 to 7 January 2027', '18 and over',
                              'medical or religious advice', 'without signing in', 'Agree and continue',
                              'Don’t agree', 'Declining alone deletes nothing', 'earlier versions',
                              'Your private writing stays on this phone', 'no account ID, city',
+                             '30 days to prevent duplicate reports', 'month you joined', 'no advertising scripts',
+                             'Android 0.6.1 (13)', 'last good copy', 'harmful, incorrect or other',
                              'named edition', 'AI never rewrites the quoted line', 'do not speak for any faith',
                              'awaiting review stay out', 'Report a mistake', 'mailto:harithsaofficial@gmail.com',
                              'Yes, share', 'No, thanks', 'only after you choose Yes',
