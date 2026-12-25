@@ -46,23 +46,23 @@
       ]
     },
     "settings": {
-      "intro": "Open Settings from Today. Check the Android version at the bottom. These steps cover build 21 and earlier tests, including Android 0.5.0 (11).",
+      "intro": "Open Settings from Today. Check the Android version at the bottom. These steps cover build 22 and earlier tests, including Android 0.5.0 (11).",
       "sections": [
         [
           "City",
-          "Open Your city. Tap Use approximate location and allow Android access while you use the app. Tap the nearest city if it looks right, check its time zone and finish setup. In build 21, Wi-Fi and mobile networks can help find a recent position. If the suggestions differ, check the region and time zone. Automatic mode checks again when you open Statify and switches only on a clear match. If Profile shows Check location, open Your city for help with Android permissions or location settings. Choose Keep this city manually to stop automatic checks. You can also type a city name, tap Search and select a result without granting permission."
+          "Open Your city. Tap Use approximate location and allow Android access while you use the app. Tap the nearest city if it looks right, check its time zone and finish setup. From build 21, Wi-Fi and mobile networks can help find a recent position. If the suggestions differ, check the region and time zone. Automatic mode checks again when you open Statify and switches only on a clear match. If Profile shows Check location, open Your city for help with Android permissions or location settings. Choose Keep this city manually to stop automatic checks. You can also type a city name, tap Search and select a result without granting permission."
         ],
         [
           "Home screen widgets",
           "From build 19, choose Today’s thought, Days here, And you? or All in one. Confirm the pin or add the widget from your Android home screen. Opening the app counts a visit. Seeing a widget never does."
         ],
         [
-          "Reading library",
-          "In build 21, choose a thought under From books to read its explanation offline without changing Today. Choose Check for updates to refresh the library. The explanation can change while the first line stays the same."
+          "Check for updates",
+          "In build 22, tap this button in Settings while connected. Return to Today and tap the thought to read its reflection. The explanation can change while the first line stays the same. Offline, the last checked copy is still available."
         ],
         [
           "Writing & backup",
-          "From build 19, use Restore to Saved or Delete now within 24 hours of letting writing go on this phone. In build 21, new backup setup is paused in both internal and closed testing. The build 20 closed test also paused setup. To manage an existing backup on a new phone, choose Already have a recovery key? Then choose Restore or Delete copy. Restoring turns on backup for kept writing on this phone. The earlier internal build 19 offered optional setup, off by default. If you use backup, keep the recovery key offline. Sign in with the same account to restore, rotate the key or delete the cloud copy. Reconnect to finish pending changes."
+          "From build 19, use Restore to Saved or Delete now within 24 hours of letting writing go on this phone. In builds 21 and 22, new backup setup is paused in both internal and closed testing. The build 20 closed test also paused setup. To manage an existing backup on a new phone, choose Already have a recovery key? Then choose Restore or Delete copy. Restoring turns on backup for kept writing on this phone. The earlier internal build 19 offered optional setup, off by default. If you use backup, keep the recovery key offline. Sign in with the same account to restore, rotate the key or delete the cloud copy. Reconnect to finish pending changes."
         ],
         [
           "Personalisation",
@@ -78,11 +78,15 @@
         ],
         [
           "Bookmarks and private writing",
-          "Tap your photo or initial on Today and choose Saved → Writing. Choose Read writing to open your words. You can switch between Timeline and Calendar. On earlier builds, look for Saved or Saved thoughts in Profile. To erase local copies, use Privacy & history → Delete device saves. A bookmark stored in the cloud may still appear."
+          "Tap your photo or initial on Today and open Saved. Choose Thoughts, Good things or Wisdom to find a bookmark. Tap a thought marked Read reflection to open its explanation. Choose Writing → Read writing to open your own words. You can switch between Timeline and Calendar. Privacy & history → Delete device saves removes bookmarks and writing on this phone. Cloud copies can bring bookmarks back."
+        ],
+        [
+          "Sync saved readings",
+          "Under Privacy & history in build 22, this starts off on each phone. Choose Turn on to sync existing and future bookmarks with the same signed-in account. Saved references can reveal interests or beliefs. Your writing stays separate. Open Saved while connected or tap Retry syncing readings if shown. To stop and delete the cloud list for the account, tap the setting again and confirm Delete. Your phone keeps its bookmarks. If needed, reconnect and tap Retry deleting synced readings."
         ],
         [
           "Cloud history",
-          "Under Privacy & history, this separate option starts off. Turn it on to keep a record of editions and pauses in your account. Clear cloud history deletes the synced records and leaves future syncing on. Turn Cloud history off to delete those records and stop syncing. If removal is pending, reconnect and tap Retry removing cloud history."
+          "Under Privacy & history, this separate option starts off. Turn it on to keep a record of editions and pauses in your account. Clear cloud history deletes the synced records and leaves future syncing on. Turn Cloud history off to delete those records and stop syncing. These controls leave synced readings and writing backup alone. If removal is pending, reconnect and tap Retry removing cloud history."
         ],
         [
           "Appearance",
@@ -90,7 +94,7 @@
         ],
         [
           "Account",
-          "Sign out from Profile to stop reminders and erase this phone’s recent editions, bookmarks and private writing. Without a backup, you lose your only copy of your writing. If you already use backup, check its status before signing out. Cloud history and an existing writing backup stay on your account. To remove the account, use Delete account in Profile or Privacy & history. The Privacy page explains how to request removal without the app."
+          "Sign out from Profile to stop reminders and erase this phone’s recent editions, bookmarks and private writing. Without a backup, you lose your only copy of your writing. If you already use backup, check its status before signing out. Synced readings, Cloud history and an existing writing backup stay on your account. To remove the account, use Delete account in Profile or Privacy & history. The Privacy page explains how to request removal without the app."
         ],
         [
           "Earlier preferences",
@@ -141,6 +145,10 @@
           "Run python3.12 scripts/build_public_docs.py --hosting --output dist/public-docs --publish-for theharithsa/statify with an empty output directory. Serve dist/public-docs on localhost and open the root page."
         ],
         [
+          "Updates to readings",
+          "Proposed thought and wisdom updates from the registered publishing bot have a separate GitHub Actions check. It asks a private service to review that exact revision and waits for a verdict. A missing or failed verdict blocks the bot update. This check does not schedule new readings or publish to Firestore."
+        ],
+        [
           "After publication",
           "Check that the homepage and a guide show the expected revision. Verify the recovery page, private writing controls and all 14 mobile routes. A rollback must preserve the routes used by installed versions."
         ]
@@ -167,7 +175,7 @@
       ]
     },
     "privacy": {
-      "intro": "Policy notes · Version 4 · 25 December 2026. Statify is operated by theharithsa. These notes cover Android 0.10.2 (21), the Android 0.10.1 (20) closed test, the Android 0.10.0 (19) internal test, earlier versions and the public website. Check your build in Settings.",
+      "intro": "Policy notes · Version 5 · 26 December 2026. Statify is operated by theharithsa. These notes cover Android 0.11.0 (22), Android 0.10.2 (21), earlier versions and the public website. Check your build in Settings.",
       "sections": [
         [
           "Google sign-in",
@@ -254,11 +262,15 @@
       ]
     },
     "terms": {
-      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. Android tests, including 0.10.2 (21), are for people aged 18 and over. Statify does not provide medical or religious advice.",
+      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. Android tests, including 0.11.0 (22), are for people aged 18 and over. Statify does not provide medical or religious advice.",
       "sections": [
         [
           "Using the preview",
           "Your writing disappears when you leave the page or reload it. Use the Android app to keep writing on your phone."
+        ],
+        [
+          "Saved readings on Android",
+          "In build 22 you can choose to sync saved readings on each phone. The list can reveal personal interests, including beliefs. You can use the app without syncing and delete the cloud list without deleting your account. Private writing has a separate backup setting. See Policy notes and privacy for the details."
         ],
         [
           "Sharing and reuse",
