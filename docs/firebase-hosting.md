@@ -27,7 +27,7 @@ The deployment uses [Google Workload Identity Federation](https://github.com/goo
 | `FIREBASE_WORKLOAD_IDENTITY_PROVIDER` | Full provider resource name starting with the Google Cloud project number under `projects/` |
 | `FIREBASE_DEPLOY_SERVICE_ACCOUNT` | Dedicated Hosting deployer service account email |
 
-Restrict the provider to this owner and repository using numeric IDs, the workflow on `refs/heads/main`, and push or manual events. Grant that principal Workload Identity User on the deployment account. Give the account Firebase Hosting Admin in the target project. The only additional permission required for these Cloud Run rewrites is `run.services.get`, granted on each of the 13 public services using the custom role `statifyHostingRouteReader`. Reconcile the service-level bindings whenever the route list changes. Exclude both scheduled workers and the task handler. The publisher does not need permission to deploy functions or read user records. Keep credentials out of Git and the build. For an access incident, disable the provider or remove its impersonation grant. Inspect IAM and release history before reenabling deployment.
+Restrict the provider to this owner and repository using numeric IDs, the workflow on `refs/heads/main`, and push or manual events. Grant that principal Workload Identity User on the deployment account. Give the account Firebase Hosting Admin in the target project. The only additional permission required for these Cloud Run rewrites is `run.services.get`, granted on each of the 14 public services using the custom role `statifyHostingRouteReader`. Reconcile the service-level bindings whenever the route list changes. Exclude both scheduled workers and the task handler. The publisher does not need permission to deploy functions or read user records. Keep credentials out of Git and the build. For an access incident, disable the provider or remove its impersonation grant. Inspect IAM and release history before reenabling deployment.
 
 ## Motion Studio
 
@@ -35,29 +35,31 @@ The [standalone page](../site/motion-studio.html) uses a static rewrite at `/mot
 
 After an approved release, verify that `https://statify.today/motion-studio` serves the exact revision alongside the home page and guides. Test the [browser paths](preview-checks.md#motion-studio) without real writing. Keep the original design study and review notes outside the site.
 
-## Future presence route
+## Shared pause route for Android 0.5.0
 
-The website demonstrates the pause locally. Neither the homepage nor the studio sends a join request. Keep the 13 existing app routes unchanged for this release.
+Before publishing, deploy the authenticated `pausePresence` callable in `us-central1`. Verify both Firestore expiry policies and the publisher’s service-level lookup on `pausepresence`. The exact `/api/pausePresence` rewrite preserves authentication checks and the existing no-store header. Keep the previous 13 paths, including `readArticle` and `recordEvent`, for installed clients. The website’s sample button stays local.
 
-For a future app release, deploy the separately approved function, verify both expiry policies and check the publisher’s service-level lookup on `pausepresence`. Then add its exact rewrite, update the callable list in `scripts/verify_hosting.py` and revise the route test in the same change. Confirm an unsigned POST to `/api/pausePresence` is rejected before distributing Android 0.5.0. Keep earlier routes for installed clients. Never use a live join to test Hosting.
+The publishing job checks all 14 unsigned routes on its selected origin. Confirm both hosts respond with HTTP 401 and `UNAUTHENTICATED` before distributing build 11. Never perform a live join to test Hosting.
 
 ## Verify separately
 
 Check the [workflow run](https://github.com/theharithsa/statify/actions/workflows/firebase-hosting.yml) and the Hosting release marked with the merge commit. The job checks the Firebase origin during setup. When `STATIFY_FORWARD_PAGES` is enabled, the same job checks statify.today directly. The website and its nine guides must match the merged commit. A separate request to a nonexistent path must return the recovery page with status 404. When the custom domain is connected, run the following from that merged revision.
 
 ```sh
-python3.12 scripts/verify_hosting.py --host statify.today --revision "$(git rev-parse HEAD)" --all-routes
+for host in statify.today statify-meet.web.app; do
+  python3.12 scripts/verify_hosting.py --host "$host" --revision "$(git rev-parse HEAD)" --all-routes || exit 1
+done
 ```
 
 The [verification script](../scripts/verify_hosting.py) requires a valid TLS certificate, matching source revisions on the home, Motion Studio, guide, privacy and recovery pages, and an HTTP 401 with the callable error code for unsigned POSTs. It sends no credentials or user IDs. These probes can incur invocation costs. Check signed-in Android behaviour separately before releasing a client which depends on the domain.
 
 ## Routing and recovery
 
-The thirteen case-sensitive `/api/<callable>` paths use [Hosting rewrites](https://firebase.google.com/docs/hosting/full-config) to the existing second-generation functions’ Cloud Run service IDs in `us-central1`. This keeps the Hosting job independent of function deployment privileges. The mobile SDK still supplies Firebase Auth and App Check. The static preview never calls these routes. Push workers and schedules have no rewrite. The [Hosting timeout](https://firebase.google.com/docs/hosting/cloud-run) is 60 seconds. Investigate a 504 against total request time, including cold starts and external providers.
+The fourteen case-sensitive `/api/<callable>` paths use [Hosting rewrites](https://firebase.google.com/docs/hosting/full-config) to the existing second-generation functions’ Cloud Run service IDs in `us-central1`. This keeps the Hosting job independent of function deployment privileges. The mobile SDK still supplies Firebase Auth and App Check. The static preview never calls these routes. Push workers and schedules have no rewrite. The [Hosting timeout](https://firebase.google.com/docs/hosting/cloud-run) is 60 seconds. Investigate a 504 against total request time, including cold starts and external providers.
 
 A completed file upload is only an intermediate step. A 403 mentioning `run.services.get` during finalisation means Hosting could not inspect a destination. Compare the named service and region with the explicit allowlist. Correct the missing service binding and rerun the failed job on the current main revision. The [first deployment](https://github.com/theharithsa/statify/actions/runs/51649091986) required this correction.
 
-If a release check fails, verify the deployed revision before retrying. A failed check after a successful upload can leave the new release live. Repeat the read-back directly using the recorded SHA. For a broken release, restore a known good Hosting version with compatible API rewrites, revert the source through a reviewed PR and verify both origins again. Rolling back the website leaves stored data and function revisions unchanged.
+If a release check fails, verify the deployed revision before retrying. A failed check after a successful upload can leave the new release live. Repeat the read-back directly using the recorded SHA. For a broken release, restore a known good Hosting version with compatible API rewrites, revert the source through a reviewed PR and verify both origins again. Rolling back the website leaves stored data and function revisions unchanged. Once build 11 is distributed, keep the presence route even if you restore earlier page content. An old Hosting version without that route would break joining.
 
 ## Custom domain
 

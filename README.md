@@ -1,16 +1,16 @@
 # Statify
 
-Statify offers a thought each morning and evening. The Android beta includes private notes and saved thoughts. The website also previews a shared pause. Explore the [interactive preview](https://statify.today/) or [start with the app guide](https://statify.today/docs/product.html). This repository owns the public website and documentation. The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own releases.
+Statify offers a thought each morning and evening. The Android beta includes private writing, saved thoughts and an optional shared pause. Explore the [interactive preview](https://statify.today/) or [start with the app guide](https://statify.today/docs/product.html). This repository owns the public website and documentation. The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own releases.
 
 ## Android internal beta
 
-The guides preview Android 0.5.0 (10) and the accompanying service update. Check your installed version before looking for the new controls.
+The guides cover Android 0.5.0 (11). Check your version in Settings. If you’re still on 0.4.2 (10), update through Google Play when available. The beta has space for 50 registered accounts.
 
 | Guide | What you can explore |
 | --- | --- |
 | [Product](https://statify.today/docs/product.html) | Choose a city and categories, save a thought or write privately |
 | [Backend design](https://statify.today/docs/technical.html) | Follow the 6 am and 6 pm schedule, category selection and optional participation |
-| [Learning and data](https://statify.today/docs/learning.html) | Understand optional personalisation and delete learned preferences |
+| [Learning and data](https://statify.today/docs/learning.html) | Choose categories and remove earlier learned preferences |
 | [Settings](https://statify.today/docs/settings.html) | Change notifications, the on-device archive, cloud history and prior preferences independently |
 | [Privacy](https://statify.today/docs/privacy.html) | See retention periods, [erase cloud history](https://statify.today/docs/privacy.html#cloud-history) or [delete an account](https://statify.today/docs/privacy.html#delete-account) |
 
@@ -39,7 +39,7 @@ Open [the local preview](http://127.0.0.1:8000/). Visit each guide from the land
 
 - Edit the landing page and its browser interactions in [site](site/). Guide content lives in [the guide manifest](docs/public-guides.json) and [HTML fragments](site/guides/).
 - Link your pull request to an issue on the [Statify Project](https://github.com/users/theharithsa/projects/10). Follow the [contribution guide](CONTRIBUTING.md) and update the relevant [service skill](skills/catalog.json) and continuation with checks you ran.
-- The [Firebase Hosting workflow](.github/workflows/firebase-hosting.yml) publishes the checked root build on main. See [deployment and rollback](docs/firebase-hosting.md) for the short-lived GitHub identity, compatibility links and the 13 app API routes. Check the [published site](https://statify.today/) after delivery.
+- The [Firebase Hosting workflow](.github/workflows/firebase-hosting.yml) publishes the checked root build on main. See [deployment and rollback](docs/firebase-hosting.md) for the short-lived GitHub identity, compatibility links and the 14 app API routes. Check the [published site](https://statify.today/) after delivery.
 
 [Changelog](CHANGELOG.md) · [Report a vulnerability privately](SECURITY.md) · [MIT license](LICENSE) · [Font license](site/media/OFL-PlusJakartaSans.txt)
 

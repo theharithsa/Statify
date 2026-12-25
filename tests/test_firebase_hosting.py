@@ -44,8 +44,14 @@ class FirebaseHostingTests(unittest.TestCase):
             {'source': '/api/' + name, 'run': {'serviceId': name.lower(), 'region': 'us-central1'}}
             for name in smoke.CALLABLES
         ])
-        self.assertEqual(len(set(smoke.CALLABLES)), 13)
-        self.assertNotIn('pausePresence', smoke.CALLABLES)
+        self.assertCountEqual(smoke.CALLABLES, [
+            'searchCities', 'reportEdition', 'pauseHistory', 'getProfile', 'registerDevice',
+            'unregisterDevice', 'updatePreferences', 'currentEdition', 'setTrainingConsent',
+            'deleteAccount', 'requestTestNotification', 'pausePresence',
+            'readArticle', 'recordEvent',  # Required for older installations.
+        ])
+        self.assertIn({'key': 'Cache-Control', 'value': 'private, no-store'},
+                      next(row['headers'] for row in hosting['headers'] if row['source'] == '/api/**'))
         self.assertTrue({'prepareEditions', 'deliverEdition', 'processLearning'}.isdisjoint(smoke.CALLABLES))
         self.assertCountEqual(hosting['redirects'], [
             {'source': path, 'destination': '/docs/product.html', 'type': 302}
@@ -121,6 +127,20 @@ class FirebaseHostingTests(unittest.TestCase):
                 smoke.verify_denials('example.invalid', ['getProfile'])
         with patch.object(smoke, 'request', return_value=(401, b'{"error":{"status":"UNAUTHENTICATED"}}')):
             smoke.verify_denials('example.invalid', ['getProfile'])
+
+    def test_presence_must_reject_unknown_clients_without_reading_or_joining(self):
+        rejection = (401, b'{"error":{"status":"UNAUTHENTICATED"}}')
+        with patch.object(smoke, 'request', return_value=rejection) as probe:
+            smoke.verify_denials('example.invalid', smoke.CALLABLES)
+            probe.assert_any_call('example.invalid', '/api/pausePresence', post=True)
+            self.assertEqual(probe.call_count, 14)
+
+        def missing_presence(host, path, *, post=False):
+            return (404, b'') if path == '/api/pausePresence' else rejection
+
+        with patch.object(smoke, 'request', side_effect=missing_presence):
+            with self.assertRaisesRegex(ValueError, 'pausePresence'):
+                smoke.verify_denials('example.invalid', smoke.CALLABLES)
 
     def test_a_stale_nested_guide_blocks_the_release_check(self):
         revision = 'a' * 40
