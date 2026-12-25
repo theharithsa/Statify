@@ -1,5 +1,9 @@
 # Statify website changelog
 
+## 0.6.4 · 25 December 2026
+
+- [Issue #52](https://github.com/theharithsa/statify/issues/52) adds 53 reviewed reflections in library version 3. The 59 available texts include the six already published. Readers keep the previous copy until the new download passes validation.
+
 ## 0.6.3 · 25 December 2026
 
 - [Issue #50](https://github.com/theharithsa/statify/issues/50) adds five separately reviewed reflections to existing Love, Emotions and Life thoughts in library version 2. Build 13 can read the six reflections after a successful refresh.
