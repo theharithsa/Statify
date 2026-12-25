@@ -13,6 +13,8 @@ Review [the deployment guide](../../docs/firebase-hosting.md), `firebase.json`, 
 
 ## Reading release and browser isolation
 
+Protect the live catalog using the [reader comparison](../../qa/compare_readers.py) and the [publishing sequence](../../docs/firebase-hosting.md#reading-library). Preserve the seven morning identities and Gentle entries. Use a hidden key for withdrawals. A verse correction or addition requires an independently verified service pin before publication. Keep the signed release’s limits on thoughts, reflection text, wisdom, and minimum rotation coverage. Check history on manual releases too.
+
 Check Android field limits and reflection structure before a correction. A reflection uses at least two paragraphs, one blank line between them, up to 200 words and one closing question. A malformed row can invalidate the whole update.
 
 Validate [reading history](../../scripts/reading_library.py) against the actual PR base and push predecessor. Keep the reviewed seed digest fixed, IDs stable and prior inactive lines intact. Verify a release with exact bytes for both files, the controller and isolated frame. Keep the [library verdict](../../.github/workflows/library.yml) separate from the news verdict. Authorize the registered same-repository actor and intended judge before requesting a short-lived identity. These jobs must never check out PR code or receive editorial credentials.

@@ -15,6 +15,8 @@ Keep Android 0.5.0 (11) instructions alongside the 0.6.1 (13) test for adults. E
 
 ## Public reading library and website controls
 
+Protect the live catalog using the [reader comparison](../../qa/compare_readers.py) and the [publishing sequence](../../docs/firebase-hosting.md#reading-library). Preserve the seven morning identities and Gentle entries. Use a hidden key for withdrawals. A verse correction or addition requires an independently verified service pin before publication. Keep the signed release’s limits on thoughts, reflection text, wisdom, and minimum rotation coverage. Check history on manual releases too.
+
 Check Android field limits and reflection structure before a correction. A reflection uses at least two paragraphs, one blank line between them, up to 200 words and one closing question. A malformed row can invalidate the whole update.
 
 Use [the reading release procedure](../../docs/firebase-hosting.md#reading-library) when changing the [shared library](../../site/library.json). Keep prior IDs and retired lines. Every change advances the top-level version and both Library batch receipts. Distinguish a withdrawal in the shared catalog from the independent morning feed switch.

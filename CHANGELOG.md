@@ -1,6 +1,10 @@
 # Statify website changelog
 
-## Unreleased
+## 0.6.2 · 25 December 2026
+
+- [Issue #48](https://github.com/theharithsa/statify/issues/48) prevents a reading correction from leaving phones and the report service on different versions. It also protects independently verified passages and extends the history check to manual releases. Library version 1 is unchanged.
+
+## 0.6.1 · 25 December 2026
 
 - [Issue #46](https://github.com/theharithsa/statify/issues/46) adds the public reading library, checks for stable IDs and increasing versions, separate bot verdicts and optional website analytics. Policy version 2 explains the Android 0.6.1 (13) preview, local visits and reporting.
 
