@@ -1,3 +1,9 @@
+## Policy version 3 and Android home · 25 December 2026
+
+[Issue #54](https://github.com/theharithsa/statify/issues/54) follows [website 0.6.4](https://github.com/theharithsa/statify/commit/103bec8ee933c95922f7b329c50d7049ffa37a34). The [signed-out policy](../../site/guides/privacy.html#presence) explains automatic counting in the upcoming build 14 and manual joining in builds 11 and 13. The preview no longer simulates joining. No shared library, analytics configuration or Android service route changes.
+
+Before releasing the Android change, verify the live policy and its date, the new app notice and agreement, Play disclosures and actual signed-in behaviour separately. Preserve the distinction between a local visit, an edition join and optional analytics. Both packages passed the [local browser checks](../../docs/preview-checks.md#android-build-14-policy-and-home), including keyboard access and the private writing sample.
+
 ## Reflection review · 25 December 2026
 
 [Issue #52](https://github.com/theharithsa/statify/issues/52) follows [library version 2](https://github.com/theharithsa/statify/releases/tag/v0.6.3). Of 93 drafts, 53 passed both reviews. The 40 holds stay outside the public repository. No changes to existing pairs, thoughts, withdrawal IDs, source passages or news. Recheck Android’s previous and cold paths, every report ID and both Hosting domains. A cached reader may need five minutes to refresh.

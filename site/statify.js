@@ -114,8 +114,6 @@
     updatePause();
     note.textContent = saved.has(current) ? 'Bookmarked for this preview.' : 'Bookmark removed.';
   };
-  const joined = new Set();
-  const join = get('#join');
   const note = get('#note');
   const initialNote = note.textContent;
   let air, releaseTimer;
@@ -123,14 +121,8 @@
     bookmark.setAttribute('aria-pressed', saved.has(current));
     label(bookmark, saved.has(current) ? 'Remove saved thought' : 'Save thought');
     get('#write span').textContent = kept.has(current) ? 'Edit writing' : 'Write privately';
-    join.setAttribute('aria-pressed', joined.has(current));
-    join.textContent = joined.has(current) ? 'I’m here  ✓' : 'I’m here';
     note.textContent = initialNote;
   }
-  join.onclick = () => {
-    joined.add(current);
-    updatePause();
-  };
   function ready() {
     get('#keep').disabled = words.readOnly || !words.value.trim();
     get('#release').disabled = words.readOnly || !words.value.trim();
@@ -212,7 +204,6 @@
     writing.close();
     kept.clear();
     saved.clear();
-    joined.clear();
     responses.clear();
     updatePause();
     updateVotes();

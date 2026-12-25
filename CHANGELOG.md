@@ -1,5 +1,9 @@
 # Statify website changelog
 
+## 0.6.5 · Unreleased
+
+- [Issue #54](https://github.com/theharithsa/statify/issues/54) introduces policy version 3 and a guide to the upcoming Android build 14 home. It explains automatic edition counts after agreement, the earlier manual control, local visits and optional analytics. The website preview no longer simulates joining.
+
 ## 0.6.4 · 25 December 2026
 
 - [Issue #52](https://github.com/theharithsa/statify/issues/52) adds 53 reviewed reflections in library version 3. The 59 available texts include the six already published. Readers keep the previous copy until the new download passes validation.
