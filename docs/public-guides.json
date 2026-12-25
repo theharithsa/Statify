@@ -46,7 +46,7 @@
       ]
     },
     "settings": {
-      "intro": "Open Settings from Today. Check the Android version at the bottom. These steps cover build 19 and earlier tests, including Android 0.5.0 (11).",
+      "intro": "Open Settings from Today. Check the Android version at the bottom. These steps cover build 20 and earlier tests, including Android 0.5.0 (11).",
       "sections": [
         [
           "City",
@@ -54,11 +54,11 @@
         ],
         [
           "Home screen widgets",
-          "In build 19, choose Today’s thought, Days here, And you? or All in one. Confirm the pin or add the widget from your Android home screen. Opening the app counts a visit. Seeing a widget never does."
+          "From build 19, choose Today’s thought, Days here, And you? or All in one. Confirm the pin or add the widget from your Android home screen. Opening the app counts a visit. Seeing a widget never does."
         ],
         [
           "Writing & backup",
-          "In build 19, this is where you can recover writing you let go for 24 hours on this phone or delete it sooner. Optional encrypted backup starts off. Save the generated recovery key offline. Use it with your account to restore kept notes. You can rotate the key or delete the cloud copy here. Reconnect to finish updates and check your backup before signing out."
+          "In builds 19 and 20, use Restore to Saved or Delete now within 24 hours of letting writing go on this phone. In the build 20 closed test, new backup setup is paused. To manage an existing backup on a new phone, choose Already have a recovery key? Then choose Restore or Delete copy. Restoring turns on backup for kept writing on this phone. In internal build 19, setup is optional and starts off. If you use backup, keep the recovery key offline. Sign in with the same account to restore, rotate the key or delete the cloud copy. Reconnect to finish pending changes."
         ],
         [
           "Personalisation",
@@ -86,7 +86,7 @@
         ],
         [
           "Account",
-          "Sign out from Profile to stop reminders and erase this phone’s recent editions, bookmarks and private writing. Check your encrypted backup before signing out. Cloud history and an existing writing backup stay on your account. To remove the account, use Delete account in Profile or Privacy & history. The Privacy page explains how to request removal without the app."
+          "Sign out from Profile to stop reminders and erase this phone’s recent editions, bookmarks and private writing. Without a backup, you lose your only copy of your writing. If you already use backup, check its status before signing out. Cloud history and an existing writing backup stay on your account. To remove the account, use Delete account in Profile or Privacy & history. The Privacy page explains how to request removal without the app."
         ],
         [
           "Earlier preferences",
@@ -163,7 +163,7 @@
       ]
     },
     "privacy": {
-      "intro": "Policy notes · Version 4 · 25 December 2026. Statify is operated by theharithsa. These notes cover the Android 0.10.0 (19) test, earlier versions and the public website. Check your build in Settings.",
+      "intro": "Policy notes · Version 4 · 25 December 2026. Statify is operated by theharithsa. These notes cover the Android 0.10.1 (20) closed test, the Android 0.10.0 (19) internal test, earlier versions and the public website. Check your build in Settings.",
       "sections": [
         [
           "Google sign-in",
@@ -250,7 +250,7 @@
       ]
     },
     "terms": {
-      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. Android tests, including 0.10.0 (19), are for people aged 18 and over. Statify does not provide medical or religious advice.",
+      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. Android tests, including 0.10.1 (20), are for people aged 18 and over. Statify does not provide medical or religious advice.",
       "sections": [
         [
           "Using the preview",

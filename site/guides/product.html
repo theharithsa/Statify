@@ -1,8 +1,8 @@
-<p>You get one thought at a time. Your city sets the clock. This guide covers the <strong>Android 0.10.0 (19) test</strong> and earlier versions, including Android 0.8.1 (17), 0.5.0 (11), 0.6.1 (13) and 0.7.0 (14).</p>
+<p>You get one thought at a time. Your city sets the clock. This guide covers the <strong>Android 0.10.1 (20) closed test</strong>, the Android 0.10.0 (19) internal test and earlier versions, including Android 0.8.1 (17), 0.7.0 (14), 0.6.1 (13) and 0.5.0 (11).</p>
 <ul>
   <li><a href="#home">Open a thought</a></li>
   <li><a href="#saved">Find your writing</a></li>
-  <li><a href="#backup">Back up or recover a note</a></li>
+  <li><a href="#backup">Recover a note or manage a backup</a></li>
   <li><a href="#widgets">Pin a widget</a></li>
   <li><a href="#city">Choose your city</a></li>
 </ul>
@@ -18,7 +18,7 @@
 </ol>
 <h2 id="city">Find a city nearby</h2>
 <p>Choose <strong>Use approximate location</strong> during setup or in <strong>Settings → Your city</strong>. Allow location while using the app. Tap the nearest listed place if it’s right. Near a border or between towns, check the region and country before choosing. Finish setup with <strong>See my edition</strong>.</p>
-<p>In build 19, the nearest place appears first. If it’s a suburb, you may also see a larger city nearby. If Profile says <strong>Check location</strong>, open Your city and follow the link to Android settings if shown. Allow approximate access or turn on Location and try again. An older position can suggest a place but cannot move your clock automatically. Or type a city name, tap <strong>Search</strong> and choose a result. Searching by name needs an internet connection. Choosing manually stops automatic checks. To stay with your current city, choose <strong>Keep this city manually</strong>.</p>
+<p>From build 19, the nearest place appears first. If it’s a suburb, you may also see a larger city nearby. If Profile says <strong>Check location</strong>, open Your city and follow the link to Android settings if shown. Allow approximate access or turn on Location and try again. An older position can suggest a place but cannot move your clock automatically. Or type a city name, tap <strong>Search</strong> and choose a result. Searching by name needs an internet connection. Choosing manually stops automatic checks. To stay with your current city, choose <strong>Keep this city manually</strong>.</p>
 <p><a href="privacy.html#city-and-photo">What your phone shares</a></p>
 <h2 id="today-guide">Morning and evening</h2>
 <p>Today changes at <strong>6 am and 6 pm</strong> in your city. At 2 am on Friday you’ll still see Thursday evening’s thought. You can read it and close the app. There’s nothing to finish.</p>
@@ -30,7 +30,7 @@
 <p>Use <strong>Share</strong> on Today when available. Your Google photo, initial or butterfly at the top opens <strong>Profile</strong>. In build 17, Profile shows your account, city and saves. The actions for the thought stay with the reading.</p>
 <p>Below the horizon, choose <strong>One good thing</strong> in the morning to open a full page with the story, its source and options to save, share or report a mistake. In the evening, look for <strong>One wise line</strong>. These readings appear when available and <strong>Daily card</strong> is on. Choose <strong>Write</strong> to open your private space. <strong>Talk to someone</strong> stays within reach at the bottom.</p>
 <h2 id="widgets">Pin a widget on Android</h2>
-<p>In build 19, open <strong>Settings → Home screen widgets</strong> and choose a widget. Confirm the pin on your home screen. If your launcher doesn’t offer pinning, long-press an empty area on the home screen, choose <strong>Widgets</strong> and find Statify. Resize it using the handles your launcher provides.</p>
+<p>From build 19, open <strong>Settings → Home screen widgets</strong> and choose a widget. Confirm the pin on your home screen. If your launcher doesn’t offer pinning, long-press an empty area on the home screen, choose <strong>Widgets</strong> and find Statify. Resize it using the handles your launcher provides.</p>
 <ul>
   <li><strong>Today’s thought</strong> opens the explanation for the exact thought you tapped, even after the edition changes. If the thought was withdrawn, you’ll see today’s thought instead.</li>
   <li><strong>Days here</strong> shows days you’ve visited. Tap to open Today. Seeing a widget never counts as a day. Only opening Statify does.</li>
@@ -45,18 +45,17 @@
 <h2 id="keep">Keep it or let it go</h2>
 <p>Choose <strong>Write</strong> or, in earlier builds, <strong>Write privately</strong>. You can write up to 12,000 characters across several paragraphs. An unfinished draft can disappear if Android closes the app.</p>
 <ul>
-  <li><strong>Keep it</strong> saves a note in Saved. Build 19 encrypts the note on this phone. Earlier versions call this section <strong>Saved thoughts</strong>.</li>
-  <li><strong>Let it go</strong> removes the writing from Saved and leaves your bookmark alone. In build 19, you can recover the writing for 24 hours on this phone only. Open <strong>Settings → Writing &amp; backup</strong> to recover it or delete it sooner. Earlier builds have no recovery window.</li>
+  <li><strong>Keep it</strong> saves a note in Saved. From build 19, Statify encrypts the note on this phone. Earlier versions call this section <strong>Saved thoughts</strong>.</li>
+  <li><strong>Let it go</strong> removes the writing from Saved and leaves your bookmark alone. In builds 19 and 20, you have 24 hours to recover it on this phone only. Earlier builds have no recovery window.</li>
 </ul>
 <p>With <a href="privacy.html#cloud-history">cloud history</a> on, either choice can mark a pause. Only <strong>Keep it</strong> marks that you kept writing. Neither choice adds you to the shared count. To keep just the thought, tap <strong>Save thought</strong>.</p>
-<h2 id="backup">Back up and restore your writing</h2>
-<p>In build 19, backup is optional and starts off. If you prefer to keep your notes only on this phone, leave it off. Cloud history is a separate choice.</p>
-<ol>
-  <li>Open <strong>Settings → Writing &amp; backup</strong>. Generate a recovery key on your phone. Store it somewhere safe offline, away from the phone.</li>
-  <li>Enable encrypted backup and check the status while connected. Only kept notes go into the backup. If you edit or let go of a backed-up note while offline, reconnect so the backup can catch up.</li>
-  <li>To restore, sign in with the same account and use your recovery key in Writing &amp; backup. Statify can’t replace a lost key. If you rotate your key, save the new one offline.</li>
-</ol>
-<p>Check your latest backup before signing out or deleting device saves. Both actions remove the key and notes on this phone. To remove the cloud copy too, delete the backup in Writing &amp; backup while connected. <a href="privacy.html#writing-backup">What reaches Firebase</a></p>
+<h2 id="backup">Recover a note or manage a backup</h2>
+<p><strong>Changed your mind?</strong> Open <strong>Settings → Writing &amp; backup</strong> on the same phone. Under <strong>Let it go</strong>, find the time left and choose <strong>Restore to Saved</strong> or <strong>Delete now</strong>. Recovery works for 24 hours without a cloud backup or a recovery key.</p>
+<p><strong>Closed test · build 20.</strong> New backup setup is paused while we verify that a signed-in reader can restore a backup. Your kept notes stay encrypted on this phone. If you have no backup, signing out, deleting device saves or uninstalling will erase your only copy. Cloud history cannot restore your writing.</p>
+<p><strong>Already have a backup?</strong> Sign in with the same account and open <strong>Settings → Writing &amp; backup</strong>. In build 20, choose <strong>Already have a recovery key?</strong> and then <strong>Restore</strong> or <strong>Delete copy</strong>. If backup controls are already visible, use <strong>Restore with a key</strong> or <strong>Delete cloud backup</strong>.</p>
+<p>Restoring requires your saved key and turns on backup for kept writing on this phone. Keep your key offline. Statify can’t replace a lost key. If you rotate your key, keep both keys until the change is confirmed.</p>
+<p><strong>Internal test · build 19.</strong> New backup setup is available here and starts off. Choose <strong>Generate recovery key</strong>, save the key safely offline and choose <strong>Turn on backup</strong> if you want encrypted copies of kept notes in your account.</p>
+<p>If you use backup, reconnect after editing or releasing a note. Check the latest backup before signing out. Deleting the cloud copy while connected leaves notes on this phone in Saved. <a href="privacy.html#writing-backup">What reaches Firebase</a></p>
 <h2 id="one-good-thing">The January test in build 13 and later</h2>
 <p>This test is for readers aged 18 and over. Android 0.5.0 (11) doesn’t include the features below. Read the <a href="privacy.html#policy-notes">policy notes</a> before signing in. After sign-in you can choose whether to <a href="privacy.html#analytics">share usage counts</a>. You can use Statify either way.</p>
 <p><strong>Read a little further.</strong> In build 13, when you see <strong>Tap the thought</strong>, tap the line to open its reflection offline. Press Back to return to the thought.</p>

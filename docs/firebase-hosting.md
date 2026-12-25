@@ -55,6 +55,14 @@ The [standalone page](../site/motion-studio.html) uses a static rewrite at `/mot
 
 After an approved release, verify that `https://statify.today/motion-studio` serves the exact revision alongside the home page and guides. Test the [browser paths](preview-checks.md#motion-studio) without real writing. Keep the original design study and review notes outside the site.
 
+## Closed test backup availability
+
+[Issue #60](https://github.com/theharithsa/statify/issues/60) keeps new encrypted backup setup paused for Android 0.10.1 (20). The internal 0.10.0 (19) test retains opt-in. Neither the guides nor the public library contents change the Android control. This release leaves the `X-Statify-Backup` response header absent on `/library.json`. Do not enable it as part of this documentation change.
+
+Before a separate activation, verify a successful restore with a signed-in test account on the intended Android build. Check that a new phone can open the synthetic kept note with the saved key, that the wrong key cannot restore it and that deletion leaves local notes intact. Record the tested revision and outcome without keys or writing. Confirm the [signed-out guides](preview-checks.md#android-build-20-guides), policy and Play disclosures match.
+
+Build 20 recognises `restore-verified-v4` only from the library response. A matching response allows new setup for 30 minutes in memory. A missing or different value closes it. Removing the header does not revoke existing backups. Check fresh and revalidated responses before drawing conclusions about a cached client. Keep local recovery and management of existing copies available regardless of this signal.
+
 ## Android build 19 and the website
 
 [Issue #58](https://github.com/theharithsa/statify/issues/58) keeps all 14 named routes. The signed Android application uses a separate operation on `/api/pauseHistory` for encrypted writing backup. It receives reviewed Firestore explanations alongside the hidden-item response from `/api/reportEdition`. Keep the existing account and app checks, private response headers and the original public `/library.json` path. The preview and guides do not call either API or handle keys. Never use personal writing to test them.
