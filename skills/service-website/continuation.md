@@ -1,3 +1,7 @@
+## Publication compatibility · 25 December 2026
+
+[Issue #48](https://github.com/theharithsa/statify/issues/48) starts at [the 0.6.1 release](https://github.com/theharithsa/statify/commit/bd81b3533d1a15447c3ad8a18c13fdc98e252bf8). The [shared cases](../../tests/test_library_hosting.py) gave matching decisions on 22 edits in the publisher and both reader states. The independent pins matched. No library edit ships in this change. Recheck the deployed version and both origins after publication.
+
 ## Android 0.6.1 and website privacy · 25 December 2026
 
 [Issue #46](https://github.com/theharithsa/statify/issues/46) builds on [website #45](https://github.com/theharithsa/statify/pull/45) at `e497dde72360c6c06dd85909752c733b909a2a13`. The [walkthrough](../../docs/preview-checks.md#reading-library-and-website-privacy) covers the local package and browser checks. The [library](../../docs/firebase-hosting.md#reading-library) and two verdict paths remain independent of the [optional website measurement](../../docs/usage.md).

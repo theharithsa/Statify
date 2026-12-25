@@ -1,6 +1,7 @@
 """Validate public reading data, the batch receipts and stable identities across releases."""
 from collections import Counter
 from datetime import date
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -14,6 +15,13 @@ FILE = 'library.json'
 MAX_BYTES = 1024 * 1024
 STATUS = 'Library batch: '
 ORIGINAL = '493030f062773f18ff312dd94d6cd335faae74692396f263ca4d2c538f9d2579'
+# Firebase's reader keeps these fields fixed across versions, even after a cold start.
+# The wisdom digest comes from independently verified passages, never the incoming file.
+THOUGHT_HEADER = 'e21d543bacd744d1e8213fd62fcb502b6f14b30746c5b19eb27de261f9c6f3fd'
+GENTLE = 'a52f4ec6a5fc9e94c021341b23952e2fb6380e4e76bcdb64216acbb9faa1d1dc'
+MORNING_IDENTITIES = 'db1a570addc3e4fad0e09227c688e056c6f93b3cb07ed1a16470819eaa662c46'
+MORNING_FIELDS = ('id', 'source', 'url', 'interest', 'date')
+WISDOM_PINS = '55d7d54a96bc4e569890d494f77fd6b2ef56c63068200de877b6056ed91f36ea'
 THOUGHT = {'id', 'text', 'category', 'slots', 'style', 'tone', 'reviewed', 'active'}
 WISDOM = {'name', 'art', 'tradition', 'line', 'reference', 'translator', 'year',
           'sourceUrl', 'explanation', 'id'}
@@ -30,6 +38,11 @@ def require(condition, message):
         raise ValueError(f'{FILE}: {message}')
 
 
+def digest(value):
+    encoded = json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(',', ':'))
+    return hashlib.sha256(encoded.encode('utf-8')).hexdigest()
+
+
 def text(value):
     return (isinstance(value, str) and value and value == value.strip()
             and all(c == '\n' or c.isprintable() and c not in '<>' for c in value))
@@ -41,7 +54,7 @@ def field(value, limit):
 
 
 def reflection(value):
-    return (field(value, 5000) and value.count('?') == 1 and value.endswith('?')
+    return (field(value, 5000) and len(value) <= 2500 and value.count('?') == 1 and value.endswith('?')
             and len(value.split()) <= 200 and '\n\n' in value and '\n\n\n' not in value)
 
 
@@ -63,7 +76,7 @@ def rows(items, fields, kind):
         yield item
 
 
-def validate(raw):
+def validate(raw, *, historical=False):
     require(len(raw) <= MAX_BYTES, 'exceeds 1 MiB')
     packet = json.loads(raw.decode('utf-8'), object_pairs_hook=_object)
     require(isinstance(packet, dict) and set(packet) == {
@@ -77,12 +90,17 @@ def validate(raw):
         and type(lib['version']) is int and lib['version'] == 1
         and lib['slots'] == ['midnight', 'morning', 'noon', 'evening']
         and isinstance(lib['categories'], dict), 'thought metadata')
-    possible, thoughts = set(), {}
+    require(digest({k: v for k, v in lib.items() if k != 'thoughts'}) == THOUGHT_HEADER,
+            'thought metadata differs from the reader')
+    require(isinstance(lib['thoughts'], list) and len(lib['thoughts']) <= 2048, 'thought count')
+    possible, thoughts, texts = set(), {}, set()
     for item in rows(lib['thoughts'], THOUGHT, 'thought'):
         cat, slots = item['category'], item['slots']
         require(text(cat) and cat in lib['categories']
                 and re.fullmatch(re.escape(cat) + '-[0-9]{3,6}', item['id'])
-                and field(item['text'], 320) and item['reviewed'] is True
+                and field(item['text'], 320) and len(item['text']) <= 120
+                and 'http' not in item['text'].lower() and '\n' not in item['text']
+                and item['reviewed'] is True
                 and type(item['active']) is bool and isinstance(slots, list) and slots
                 and all(type(s) is int and 0 <= s <= 3 for s in slots)
                 and len(set(slots)) == len(slots)
@@ -91,8 +109,13 @@ def validate(raw):
                 and item['tone'] in ('ordinary', 'gentle')
                 and (cat == 'gentle') == (item['tone'] == 'gentle') == (item['style'] == 'gentle'),
                 'invalid thought')
+        key = " ".join(item['text'].lower().replace("’", "'").split())
+        require(key not in texts, 'duplicate thought')
+        texts.add(key)
         thoughts[item['id']] = item
         possible.add('thought:' + item['id'])
+    require(digest([t for t in thoughts.values() if t['category'] == 'gentle']) == GENTLE,
+            'Gentle entries must match the reader. Use hidden to withdraw one.')
     require(isinstance(packet['reflections'], dict), 'invalid reflections')
     for key, entry in packet['reflections'].items():
         require(key in thoughts and isinstance(entry, dict) and set(entry) == {
@@ -100,10 +123,13 @@ def validate(raw):
             and reflection(entry['reflection']) and entry['thought'] == thoughts[key]['text'],
             'reflection must match its reviewed thought')
         possible.add('reflection:' + key)
+    require(isinstance(packet['wisdom'], list) and len(packet['wisdom']) <= 108, 'wisdom count')
     traditions = Counter()
     seeds = {}
     for item in rows(packet['wisdom'], WISDOM, 'wisdom'):
         require(all(field(item[k], 4000) for k in WISDOM - {'year'})
+                and len(item['line']) <= 1200 and len(item['reference']) <= 450
+                and len(item['explanation']) <= 2500
                 and type(item['year']) is int and 0 < item['year'] <= 2026
                 and item['art'] in ART and link(item['sourceUrl'], WISDOM_HOSTS)
                 and re.fullmatch('wisdom-' + item['art'] + '(?:-[a-f0-9]{16})?', item['id']),
@@ -116,6 +142,11 @@ def validate(raw):
         require(traditions[item['tradition']] <= 12, 'too many readings from one tradition')
         possible.add('wisdom:' + item['id'])
     require(set(seeds) == ART, 'missing original wisdom entries')
+    # Old files may use earlier pins. Only the publication candidate needs today's pins.
+    if not historical:
+        pins = {w['id']: {k: w[k] for k in ('name', 'year', 'sourceUrl', 'line')}
+                for w in packet['wisdom']}
+        require(digest(pins) == WISDOM_PINS, 'verify and deploy the independent wisdom pins first')
     days = set()
     for item in rows(packet['mornings'], NEWS, 'morning'):
         require(all(text(item[k]) for k in NEWS) and link(item['url'], NEWS_HOSTS)
@@ -126,10 +157,14 @@ def validate(raw):
                 and item['date'] not in days, 'invalid morning')
         days.add(item['date'])
         possible.add('news:' + item['id'])
+    require(digest([[m[k] for k in MORNING_FIELDS] for m in packet['mornings']]) == MORNING_IDENTITIES,
+            'keep the seven approved mornings and their identities')
     hidden = packet['hidden']
     require(isinstance(hidden, list) and all(text(key) and key in possible for key in hidden)
             and len(hidden) == len(set(hidden)), 'invalid withdrawal')
     for slot in (1, 3):
+        require(sum(t['active'] and slot in t['slots'] and t['tone'] == 'ordinary'
+                    for t in thoughts.values()) >= 60, 'retain 60 active ordinary thoughts per edition')
         require(any(t['active'] and slot in t['slots'] and t['tone'] == 'gentle'
                     and 'thought:' + t['id'] not in hidden for t in thoughts.values()),
                 'retain a gentle fallback for both editions')
@@ -149,7 +184,7 @@ def check_update(old, new):
     for before, after, stable in [
         (old['thoughts']['thoughts'], new['thoughts']['thoughts'], ('id', 'category', 'slots', 'tone', 'style')),
         (old['wisdom'], new['wisdom'], ('id', 'art', 'tradition', 'name', 'year', 'translator', 'sourceUrl')),
-        (old['mornings'], new['mornings'], ('id', 'date', 'source', 'url')),
+        (old['mornings'], new['mornings'], MORNING_FIELDS),
     ]:
         require(len(after) >= len(before), 'never remove rows, withdraw by ID')
         for first, second in zip(before, after):
@@ -168,6 +203,8 @@ def read(root):
     with source.open('rb') as fh:
         raw = fh.read(MAX_BYTES + 1)
     packet = validate(raw)
+    if packet['version'] == 1:
+        require(hashlib.sha256(raw).hexdigest() == ORIGINAL, 'initial reviewed library changed')
     for name in ('SKILL.md', 'continuation.md'):
         path = root / 'skills/service-website' / name
         require(path.is_file() and not path.is_symlink(), 'expected a regular skill file')
@@ -178,7 +215,6 @@ def read(root):
 
 
 def verify_base(root, base):
-    import hashlib
     require(re.fullmatch('[a-f0-9]{40}', base), 'missing base commit')
     candidate = read(root)
     target = 'site/' + FILE
@@ -186,7 +222,7 @@ def verify_base(root, base):
         require(hashlib.sha256(candidate).hexdigest() == ORIGINAL, 'initial reviewed library changed')
         return
     previous = subprocess.check_output(['git', 'show', f'{base}:{target}'], cwd=root)
-    before, after = validate(previous), validate(candidate)
+    before, after = validate(previous, historical=True), validate(candidate)
     if previous != candidate:
         require(after['version'] > before['version'], 'increase the version for every file change')
     check_update(before, after)

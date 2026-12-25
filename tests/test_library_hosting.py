@@ -19,6 +19,90 @@ def encode(packet):
     return (json.dumps(packet, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
 
 
+def reader_cases(seed):
+    """Return the same proposed public edits for CI and the local reader comparison."""
+    def candidate():
+        doc = deepcopy(seed)
+        doc['version'] += 1
+        return doc
+
+    def lines(doc):
+        return doc['thoughts']['thoughts']
+
+    def ordinary(doc):
+        return [t for t in lines(doc) if t['active'] and t['tone'] == 'ordinary'
+                and t['id'] not in doc['reflections']]
+
+    for field, value in (('text', 'Changed for this test.'), ('active', False), ('id', 'gentle-999999')):
+        doc = candidate()
+        row = next(t for t in lines(doc) if t['category'] == 'gentle')
+        if field == 'id':
+            lines(doc).append({**row, 'id': value, 'text': 'An extra line for this test.'})
+        else:
+            row[field] = value
+        yield f'Gentle {field}', doc, False
+
+    doc = candidate()
+    doc['mornings'].append({**doc['mornings'][0], 'id': 'test-eighth', 'date': '2028-01-01'})
+    yield 'eighth morning', doc, False
+    doc = candidate()
+    story = doc['mornings'][0]
+    story['interest'] = 'science' if story['interest'] != 'science' else 'nature'
+    yield 'changed morning interest', doc, False
+
+    for label, value, expected in [('121', 'x' * 121, False), ('120', '🌤' * 120, True),
+                                   ('link', 'See HTTPS here.', False), ('newline', 'One.\nTwo.', False)]:
+        doc = candidate()
+        ordinary(doc)[0]['text'] = value
+        yield f'thought {label}', doc, expected
+    doc = candidate()
+    a, b = ordinary(doc)[:2]
+    a['text'], b['text'] = "What's here?", "WHAT’S  HERE?"
+    yield 'normalized duplicate', doc, False
+
+    doc = candidate()
+    for i in range(len(lines(doc)), 2049):
+        lines(doc).append({**lines(doc)[0], 'id': f'life-{i+10000}', 'text': f'Test line {i}.'})
+    yield '2049 thoughts', doc, False
+    for slot in (1, 3):
+        doc = candidate()
+        eligible = [t for t in lines(doc) if t['tone'] == 'ordinary' and slot in t['slots'] and t['active']]
+        for item in eligible[59:]:
+            item['active'] = False
+        yield f'59 ordinary in slot {slot}', doc, False
+    for n in (2500, 2501):
+        doc = candidate()
+        doc['reflections']['life-004']['reflection'] = 'x' * (n-4) + '\n\ny?'
+        yield f'reflection {n}', doc, n == 2500
+    for name, size in [('line', 1200), ('reference', 450), ('explanation', 2500)]:
+        doc = candidate()
+        doc['wisdom'][0][name] = 'x' * (size+1)
+        yield f'wisdom {name}', doc, False
+
+    doc = candidate()
+    doc['mornings'][0]['title'] = 'A corrected title'
+    yield 'morning correction', doc, True
+    doc = candidate()
+    doc['wisdom'][0]['explanation'] = 'A corrected explanation.'
+    yield 'explanation correction', doc, True
+    doc = candidate()
+    doc['hidden'] = ['wisdom:wisdom-river', 'thought:life-001', 'reflection:life-004', 'news:jan27-roman']
+    yield 'withdrawals', doc, True
+    doc = candidate()
+    new = ordinary(doc)[0]
+    doc['reflections'][new['id']] = {'thought': new['text'], 'reflection': 'One paragraph.\n\nA question?',
+                                     'reviewed': True}
+    yield 'new reviewed reflection', doc, True
+
+
+def accepts(before, candidate):
+    try:
+        library.check_update(before, library.validate(encode(candidate)))
+        return True
+    except ValueError:
+        return False
+
+
 class PublicLibraryTests(unittest.TestCase):
     def setUp(self):
         self.raw = library.read(ROOT)
@@ -99,6 +183,7 @@ class PublicLibraryTests(unittest.TestCase):
     def test_ci_checks_real_history_and_two_skill_receipts(self):
         workflow = (ROOT / '.github/workflows/firebase-hosting.yml').read_text(encoding='utf-8')
         self.assertIn('github.event.pull_request.base.sha || github.event.before', workflow)
+        self.assertIn('git rev-parse HEAD^1', workflow)
         self.assertLess(workflow.index('scripts/reading_library.py'), workflow.index('upload-artifact'))
         with patch.object(library.subprocess, 'check_output', side_effect=[b'exists', self.raw]):
             library.verify_base(ROOT, 'c' * 40)
@@ -118,6 +203,20 @@ class PublicLibraryTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, name):
                     library.read(root)
                 (skill / name).write_text(library.status(self.packet), encoding='utf-8')
+
+    def test_reader_compatibility(self):
+        for name, proposed, expected in reader_cases(self.packet):
+            with self.subTest(name=name):
+                self.assertEqual(accepts(self.packet, proposed), expected)
+
+    def test_verse_changes_require_independent_pins(self):
+        doc = deepcopy(self.packet)
+        doc['version'] += 1
+        doc['wisdom'][0]['line'] += '.'
+        with self.assertRaisesRegex(ValueError, 'pins'):
+            library.validate(encode(doc))
+        # An older parent may have a different independent pin set.
+        library.validate(encode(doc), historical=True)
 
     def test_revalidation_contract(self):
         path = '/library.json'
