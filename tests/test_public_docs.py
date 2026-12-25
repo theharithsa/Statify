@@ -73,7 +73,7 @@ class PublicDocsTests(unittest.TestCase):
             script = (output / 'statify.js').read_text(encoding='utf-8')
             for label in ('Morning', 'Evening'):
                 self.assertIn(f'aria-label="{label}"', home)
-            for element in ('id="writing"', 'id="join"', 'id="release"', 'id="keep"',
+            for element in ('id="writing"', 'id="write"', 'id="release"', 'id="keep"',
                             'autocomplete="off"', 'spellcheck="false"', 'docs/product.html#talk'):
                 self.assertIn(element, home)
             for term in ('id="reader"', 'class="story"', 'weather', '/api/', 'localStorage', 'fetch('):
@@ -113,6 +113,33 @@ class PublicDocsTests(unittest.TestCase):
                     for term in ('/api/', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'gtag('):
                         self.assertNotIn(term, script, f'{path.name} must stay local')
 
+    def test_policy_three_distinguishes_app_editions_from_the_local_website(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            for hosting in (True, False):
+                out = Path(scratch) / str(hosting)
+                build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
+                preview = (out / 'index.html').read_text(encoding='utf-8')
+                script = (out / 'statify.js').read_text(encoding='utf-8')
+                for stale in ('I’m here', 'id="join"', '#join', 'id="presence"', 'pausePresence'):
+                    self.assertNotIn(stale, preview + script)
+                self.assertIn('docs/privacy.html#presence', preview)
+                self.assertIn('You won’t join the Android edition count', preview)
+                policy = (out / 'docs/privacy.html').read_text(encoding='utf-8')
+                count = policy.split('<section id="presence">', 1)[1].split('</section>', 1)[0]
+                for phrase in ('Android 0.7.0 (14)', 'accept version 3 and sign in', 'open the current edition online',
+                               'Android 0.5.0 (11)', 'Android 0.6.1 (13)', 'only when you tap', 'I’m here',
+                               'different cities share one total', 'at least three accounts',
+                               'temporary marker', '48 hours after the first person', 'cleanup can take longer',
+                               'removes your marker', 'does not subtract from the total'):
+                    self.assertIn(phrase, count)
+                self.assertIn('even with analytics and cloud history off', policy)
+                self.assertIn('separate from the shared edition total and the optional January usage count', policy)
+                self.assertIn('We don’t record your screen', policy)
+                guide = (out / 'docs/product.html').read_text(encoding='utf-8')
+                for phrase in ('upcoming 0.7.0 (14)', 'Stay with this thought', 'One good thing',
+                               'One wise line', 'full page', 'Some thoughts stand alone', 'butterfly'):
+                    self.assertIn(phrase, guide)
+
     def test_january_policy_is_one_signed_out_route_with_distinct_choices(self):
         with tempfile.TemporaryDirectory() as scratch:
             for hosting in (True, False):
@@ -125,7 +152,7 @@ class PublicDocsTests(unittest.TestCase):
                 for anchor in ('policy-notes', 'sources', 'report', 'one-good-thing', 'analytics',
                                'on-device', 'support', 'presence', 'delete-account', 'contact'):
                     self.assertEqual(policy.count(f'id="{anchor}"'), 1)
-                for term in ('Version 2 · 25 December 2026', '1 to 7 January 2027', '18 and over',
+                for term in ('Version 3 · 25 December 2026', '1 to 7 January 2027', '18 and over',
                              'medical or religious advice', 'without signing in', 'Agree and continue',
                              'Don’t agree', 'Declining alone deletes nothing', 'earlier versions',
                              'Your private writing stays on this phone', 'no account ID, city',

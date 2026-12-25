@@ -28,7 +28,7 @@
       ]
     },
     "technical": {
-      "intro": "How the Android app chooses two thoughts a day, keeps a private notebook on your phone and lets you join an edition without showing your name.",
+      "intro": "How the Android app chooses two thoughts a day, keeps a private notebook on your phone and counts readers without showing their names.",
       "sections": [
         [
           "What the public site does",
@@ -46,7 +46,7 @@
       ]
     },
     "settings": {
-      "intro": "From Today, open Settings. These steps cover Android 0.5.0 (11) and the Android 0.6.1 (13) test. Check your version at the bottom of Settings.",
+      "intro": "Open Settings from the home screen. Check your version at the bottom. These steps cover Android 0.5.0 (11), Android 0.6.1 (13) and the upcoming 0.7.0 (14) test.",
       "sections": [
         [
           "City",
@@ -85,8 +85,8 @@
           "Under Privacy & history, choose Remove past learned preferences if shown. This clears scores and requests deletion of earlier activity. Your chosen categories, private writing and cloud history stay in place."
         ],
         [
-          "Android 0.6.1 (13) test only",
-          "Daily card starts on. The card stays closed until you tap it. Turning it off hides morning news and evening wisdom and stops the separate morning story request. The shared reading library can still update. Analytics starts off. Declining analytics leaves the rest of Statify unchanged. Read Policy notes at the end of Settings or before signing in."
+          "Android 0.6.1 (13) and 0.7.0 (14) tests",
+          "Daily card starts on. The card stays closed until you tap it. Turning it off hides morning news and evening wisdom and stops the separate morning story request. The shared reading library can still update. Analytics starts off. Declining analytics leaves the rest of Statify unchanged. Read Policy notes at the end of Settings or before signing in. In build 14, opening the app online after agreement and sign-in joins the shared edition count even with analytics off."
         ]
       ]
     },
@@ -155,7 +155,7 @@
       ]
     },
     "privacy": {
-      "intro": "Policy notes · Version 2 · 25 December 2026. Statify is operated by theharithsa. These notes cover the Android 0.6.1 (13) test, Android 0.5.0 (11), earlier versions and the public website.",
+      "intro": "Policy notes · Version 3 · 25 December 2026. Statify is operated by theharithsa. These notes cover the upcoming Android 0.7.0 (14) test, Android 0.6.1 (13), Android 0.5.0 (11), earlier versions and the public website. Check your build in Settings.",
       "sections": [
         [
           "Google sign-in",
@@ -199,7 +199,7 @@
         ],
         [
           "Sharing and reports",
-          "Images are saved or shared only when you choose. Your selected destination handles the exported file. In Android 0.6.1, reporting an item sends its reference and a reason. See Report a mistake above for the fields and retention. Earlier versions recorded the reason with the edition until it expired."
+          "Images are saved or shared only when you choose. Your selected destination handles the exported file. In Android builds 13 and 14, reporting an item sends its reference and a reason. See Report a mistake above for the fields and retention. Earlier versions recorded the reason with the edition until it expired."
         ],
         [
           "While you browse",
@@ -242,7 +242,7 @@
       ]
     },
     "terms": {
-      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. The Android 0.6.1 (13) test is for people aged 18 and over. Statify does not provide medical or religious advice.",
+      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. The Android 0.6.1 (13) and upcoming 0.7.0 (14) tests are for people aged 18 and over. Statify does not provide medical or religious advice.",
       "sections": [
         [
           "Using the preview",

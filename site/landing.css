@@ -244,11 +244,10 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
 
 .pause-options{display:flex;gap:10px;flex-wrap:wrap}
 .pause-options button{background:var(--ink);color:var(--paper);border-radius:40px;font-size:15px;font-weight:700;gap:7px;padding:0 17px;flex:1 0 auto}
-.pause-options button:last-child{color:var(--ink);background:transparent;box-shadow:inset 0 0 0 1px var(--muted)}
+.pause-options button+button{color:var(--ink);background:transparent;box-shadow:inset 0 0 0 1px var(--muted)}
 .pause-options svg{width:18px;height:18px}
 .pause-options button:focus-visible{outline-color:var(--ink)}
-#presence,.talk,.sample-note{display:block;text-align:center;font-size:14px}
-#presence{margin-top:16px}
+.talk,.sample-note{display:block;text-align:center;font-size:14px}
 .talk{color:var(--ink);padding:12px 0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .sample-note{font-size:12px;line-height:1.45;padding:4px 0 16px;border-bottom:1px solid var(--line)}
 #writing{padding:20px 26px 12px;width:min(480px,94vw)}
