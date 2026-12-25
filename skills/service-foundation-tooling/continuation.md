@@ -1,3 +1,7 @@
+## Preview controls · 0.9.1 · 26 December 2026
+
+[Issue #72](https://github.com/theharithsa/statify/issues/72) follows [website 0.9.0](https://github.com/theharithsa/statify/commit/0d56051b02e8a8bdbaa7bbe66350b09b5118343b). Keep the frame isolated and the provider stubbed. The [browser suite](../../qa/usage.cjs) delays the receiver, revokes consent with a pending tap and checks the page view, first 11 actions and overflow. Check both site packages, local links and the unchanged receiver before [publication](../../docs/release-plan.md#091--preview-controls).
+
 ## Closed test packaging · 26 December 2026
 
 [Issue #70](https://github.com/theharithsa/statify/issues/70) follows [website 0.8.1](https://github.com/theharithsa/statify/commit/2d9205b16727c35ca798651d8b5a77b996190adc). Verify the public test links and the local badge on both Hosting and Pages with [public guide checks](../../tests/test_public_docs.py). Run [consent checks](../../docs/usage.md) with the Hosting emulator. The home page has four new permitted labels for the invitation and outbound links. No completion or account result is inferred. Keep both policy versions accessible, verify app-side actions separately and preserve the existing routes and library header.

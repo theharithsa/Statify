@@ -1,5 +1,9 @@
 # Release impact and verification plan
 
+## 0.9.1 · Preview controls
+
+[Issue #72](https://github.com/theharithsa/statify/issues/72) updates the [local controller](../site/usage.js) and [isolated browser checks](../qa/usage.cjs). Run the [verification steps](usage.md#verification) with a delayed frame and a fresh opt-in. Check both packages and confirm the served controller matches the reviewed revision. If counts or consent checks fail, restore the 0.9.0 controller through a reviewed patch. Preserve the consent key, receiver, public guides, library, Hosting routes and Android testing links. The existing policy covers optional preview counts and the same exclusions. No Android or backend change is required.
+
 ## 0.9.0 · Android closed test
 
 [Issue #70](https://github.com/theharithsa/statify/issues/70) covers the [public test invitation](../site/index.html#closed-test), optional [measurement](usage.md), Android 23 guides and [policy version 6](../site/guides/privacy.html#policy-notes). Verify the 100-account service limit and tester group before inviting readers. Confirm the [two packages](preview-checks.md#android-build-23-guides), all 14 routes and the correct policy revision on both hosts. Keep the Android notice, device access, service and Play disclosures in step before release. Verify actual enrolment, signed-in sync, key transfer and removal on devices separately. Confirm each Play track before announcing availability.

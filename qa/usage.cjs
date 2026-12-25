@@ -13,6 +13,12 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hostin
   try {
     const context = await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:844},reducedMotion:'reduce'});
     const calls = [], errors = [];
+    let receiverDelay;
+    function pauseReceiver() {
+      let release;
+      receiverDelay = new Promise(resolve => { release = resolve; });
+      return () => { receiverDelay = undefined; release(); };
+    }
     const marker = 'private-canary-410';
     await context.route('**/*', async route => {
       const req = route.request(), url = new URL(req.url());
@@ -23,6 +29,7 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hostin
           calls.push(url.pathname);
         }
         const response = await route.fetch({url:origin + url.pathname,maxRedirects:0});
+        if (url.origin === alias && url.pathname === '/measure.js' && receiverDelay) await receiverDelay;
         return route.fulfill({response});
       }
       if (url.hostname === 'js-cdn.dynatrace.com') {
@@ -96,9 +103,34 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hostin
       assert.equal(calls.length,before);
       await doc.close();
     }
+    // Lower controls and the public history carousel change only sample editions.
+    await p.click('#today .times .next');
+    await p.locator('#today .times [aria-label=Morning]').press('Enter');
+    await p.click('#today .times [aria-label=Evening]');
+    await p.click('#today .earlier');
+    await p.click('.previous .pager [aria-label="Next sample"]');
+    await p.click('.previous .pager [aria-label="Previous sample"]');
+    await p.click('.previous .back');
+    await child.waitForFunction(() => actions.length >= 13, null, {polling:50});
+    assert.deepEqual(await child.evaluate(() => actions.slice(6)), [
+      'statify.home.edition_preview','statify.home.edition_preview','statify.home.edition_preview',
+      'statify.home.navigation','statify.home.edition_preview','statify.home.edition_preview','statify.home.navigation']);
+    await p.locator('#switcher button').first().press('Enter');
+    await child.waitForFunction(() => actions.length >= 14, null, {polling:50});
+    assert.equal(await child.evaluate(() => actions[13]), 'statify.home.edition_preview');
     const other = await context.newPage();
+    other.setDefaultTimeout(7000);
+    await other.emulateMedia({reducedMotion:'no-preference'});
     await other.goto(root + '/motion-studio');
     await waitForAction(other);
+    for (const effect of ['wings','drift','paper','beam']) {
+      const button = other.locator('button[data-effect=' + effect + ']');
+      await button.click();
+      assert.equal(await button.getAttribute('aria-pressed'),'false');
+    }
+    await frame(other).waitForFunction(() => actions.length >= 5, null, {polling:50});
+    assert.deepEqual(await frame(other).evaluate(() => actions), [
+      'statify.studio.page_view',...Array(4).fill('statify.studio.motion_changed')]);
     assert.equal(await toggle.getAttribute('aria-checked'), 'true');
     assert.match(await p.locator('#usage-note').innerText(), /preview controls/);
     await toggle.focus();
@@ -111,6 +143,40 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hostin
     await context.setOffline(false);
     assert.equal(await toggle.getAttribute('aria-checked'),'false');
     await other.close();
+    // Hold the isolated script while trusted actions arrive. A withdrawal
+    // must discard pending labels even if the same tab later opts in again.
+    const releaseOld = pauseReceiver();
+    try {
+      await toggle.click();
+      await p.click('#beta-enrol');
+      await toggle.click();
+      assert.equal(await toggle.getAttribute('aria-checked'),'false');
+      assert(!frame(p));
+    } finally { releaseOld(); }
+    const release = pauseReceiver();
+    try {
+      await toggle.click();
+      await p.waitForSelector('iframe',{state:'attached'});
+      await p.click('.beta-feedback a');
+      await p.locator('#themes button').last().press('Enter');
+      await p.click('#today .feedback [aria-label=Helpful]');
+      await p.click('#bookmark');
+      await p.evaluate(() => document.querySelector('#beta-enrol').click());
+      await p.locator('#beta-group').press('Enter');
+      await p.click('.beta-steps .play-badge img');
+      for (let i = 0; i < 10; i++) await p.locator('#theme').press('Enter');
+      await p.click('#beta-enrol');
+    } finally { release(); }
+    await waitForAction(p);
+    const resumed = frame(p);
+    await resumed.waitForFunction(() => actions.length >= 12, null, {polling:50});
+    await p.click('#beta-enrol');
+    await resumed.waitForFunction(() => actions.length >= 13, null, {polling:50});
+    assert.deepEqual(await resumed.evaluate(() => actions), [
+      'statify.home.page_view','statify.home.group_link','statify.home.store_link',
+      ...Array(9).fill('statify.home.theme_changed'),'statify.home.opt_in_link']);
+    await toggle.click();
+    assert(!frame(p));
     const total = calls.length;
     for (const route of ['/','/motion-studio','/docs/product.html','/not-a-page']) {
       await p.goto(root + route);
@@ -222,6 +288,6 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hostin
     assert(!frame(second));
     assert.equal(calls.length,beforeRecovery);
     assert.deepEqual(errors,[]);
-    console.log('Isolation, canary, keyboard, offline withdrawal, cross-tab, reload, re-enable, GPC, DNT, unsupported hosts, blocked writes, full quota and recovery passed.');
+    console.log('Early queue limit, consent reset, preview controls, Studio effects, isolation, canary, keyboard, offline withdrawal, cross-tab, reload, re-enable, GPC, DNT, unsupported hosts, blocked writes, full quota and recovery passed.');
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});
