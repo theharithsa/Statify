@@ -7,6 +7,20 @@ description: Maintain the Statify preview, guides and approved Android design as
 
 The repository owner `theharithsa` maintains the public site at statify.today. Read the [catalog](../catalog.json), [continuation](continuation.md) and [service contract](../../.agents/skills/app-launchpad/references/services.md). The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own release process.
 
+## Public policy notes
+
+Use one signed-out `/docs/privacy.html` page. [The guide data](../../docs/public-guides.json) supplies its version, date and privacy details. [The policy fragment](../../site/guides/privacy.html) holds the agreement, source disclosures and public anchors. Keep the Android link, report address, deletion and contact anchors stable. Change the agreement version only for a change in meaning. Coordinate that version and visible date with the app, age guidance, store listing and Play data safety answers before release.
+
+Keep Android 0.5.0 (11) instructions available alongside the Android 0.6.0 (12) test for adults. The seven bundled morning stories and distinct-day total apply to 1–7 January 2027. Evening readings start on 1 January. Outside that week, morning file requests and consented open events can still occur. Verify this distinction against the test build before changing the dates or scope. The daily card starts on and closed. Analytics stays off until a separate Yes after sign-in. Preserve the exact warning about queued actions, and never claim that a review has happened without evidence. Follow the [first-time reader checks](../../docs/preview-checks.md#january-policy-notes) with both package layouts. The website remains a static reader guide with no analytics or sign-in.
+
+## One good thing
+
+Follow the [verdict and recovery steps](../../docs/firebase-hosting.md#required-verdict-for-weekly-bot-updates). A runtime bot PR changes only the JSON and one batch line in each website skill file. Keep the switch independent of item updates. Check Firebase origin bytes, JSON type and no-store policy on publication.
+
+Good things batch: empty
+
+Keep the [daily file](../../site/good-things.json) independent of the website preview. Include no account data, interests selected by readers, private writing or tracking parameters. Check the [publishing and emergency instructions](../../docs/firebase-hosting.md#one-good-thing) before changing the switch. Only a human may change `enabled`. The bot replaces items and the single batch line here and in [continuation](continuation.md). Leave both lines identical. Review the app guide and privacy section when the Android release changes.
+
 ## Change the preview
 
 - Keep the landing page’s C3 flight in `site/flight.js`. Link the two clock controls to the corresponding Android sample. At 06:00 and 18:00 local time the first sample switches. Follow that sky on arrival unless the visitor explicitly chose a theme. Edition controls now change the sky, phone sample and export together. The theme button can still change the page independently. Crossfade visible surfaces for 2.4 seconds. Never snapshot private text. Pause motion on request, in background tabs, outside the viewport and under reduced motion. Check both clock shortcuts, rapid reversals, keyboard focus, the guide and a no-script sample before release.

@@ -11,6 +11,12 @@ The repository owner `theharithsa` maintains the Python standard-library scripts
 
 Review [the deployment guide](../../docs/firebase-hosting.md), `firebase.json`, the Hosting workflow and `scripts/verify_hosting.py` together. Keep root recovery links and a canonical link on each guide. Verify matching routes in the Android client. The build job has no cloud identity. Reject stale deployment heads. Verify both the default origin and statify.today with the exact source SHA. Keep deployments limited to Hosting.
 
+## One good thing
+
+Review the [bot verdict](../../.github/workflows/good-things.yml) with its [offline guard tests](../../tests/test_good_things_action.py). Authenticate only that bot in this repository. Fail on missing, stale, conflicting or non-200 replies. Keep the judge independent of Hosting, without checkout, GitHub writes or a second service call.
+
+Run the [file checks](../../scripts/good_things.py) in every site build. Test the 12-candidate PR and seven-item publishing limits under the correct GitHub events. Keep [Hosting checks](../../scripts/verify_hosting.py) tied to the exact committed bytes, JSON content type and no-store cache directive. Keep the legacy Pages artifact free of JSON. The static build cannot establish factual accuracy. Source checking and editorial decisions belong to the private Firebase functions. Follow the [Hosting instructions](../../docs/firebase-hosting.md#one-good-thing) for emergency updates.
+
 ## Contracts
 
 | Component | Responsibility |

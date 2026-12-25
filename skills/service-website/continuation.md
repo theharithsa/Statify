@@ -1,3 +1,23 @@
+## Android 0.6.0 test guides · 25 December 2026
+
+[Issue #44](https://github.com/theharithsa/statify/issues/44) builds on [website #43](https://github.com/theharithsa/statify/pull/43) at `67a721617acca9af079f38297ceb33bf3feaec38`. The signed-out guides distinguish build 12 from build 11. Keep version 1 and its date aligned with Android. Check the 18+ test audience, agreement before sign-in, separate usage choice and dates against the candidate. The disabled website file cannot turn off the seven stories bundled with the app.
+
+The [reader checks](../../docs/preview-checks.md#january-policy-notes) passed locally for both packages, as did all 99 tests, Ruff and whitespace checks. Recheck the published policy, Play declarations and signed Android behaviour separately before admitting testers. These changes do not enable website analytics or automatic publication.
+
+## Policy notes · 25 December 2026
+
+[Issue #42](https://github.com/theharithsa/statify/issues/42) builds on website [draft #41](https://github.com/theharithsa/statify/pull/41) at `c0fd16dd60a5646d682ecb278838c44efb7adf1d`. Version 1 extends the existing signed-out privacy guide. The January test uses one default closed card and a separate, explicit choice for analytics. The site neither enables collection nor publishes content by itself. Keep the empty disabled file unchanged. Preserve the support, deletion, cloud history, learning and count anchors.
+
+All 99 foundation tests, Ruff and diff whitespace checks passed. The local [reader walkthrough](../../docs/preview-checks.md#january-policy-notes) and public guide regression tests covered both packages. Compare the final Android version and date, review records, consent behaviour, signed-build network evidence, store listing and Play disclosures before release. Recheck signed-out links on the deployed site after approval. Legal review is pending before public launch.
+
+## One good thing · 25 December 2026
+
+[Issue #40](https://github.com/theharithsa/statify/issues/40) adds a synchronous, keyless bot check. Seven local workflow tests passed using a fake HTTP transport, including refusal of forks and stale verdicts. Keep the live identity and required check setup for separately approved verification.
+
+Good things batch: empty
+
+Reviewed from `19f423d6b7f1498ca2ef96dec9a2e60e3139443b`. The [public file](../../site/good-things.json) starts disabled. The initial opt-in download proposal for Android 0.5.0’s successor is superseded by the January policy notes above. Test Hosting and Pages separately. Keep delivery disabled through the dry run. Before activation verify the private judge, the exact deployed file, Android consent and saved copies, and the updated Play data safety declaration. Follow the [emergency procedure](../../docs/firebase-hosting.md#one-good-thing) to suspend new cards.
+
 ## Android reader companion · 25 December 2026
 
 Website 0.5.0, [issue #38](https://github.com/theharithsa/statify/issues/38), reviewed from `0142e949d7202363b71af5c8616a0ba5e01e5378`. The public guides cover the signed-in Android 0.5.0 (11) edition and earlier records. The animated homepage still uses local samples. Reviewed documentation, testing, deployment, handoff and both service skills. Test writing and count isolation, privacy deletion anchors and both package layouts. Check the release revision and browser behaviour after the coordinated backend update. The local preview passed browser checks at 320, 390, 768 and 1366 px and without scripts. The checks covered both editions, private writing, sharing, the optional sample count and the nine guides. No request reached an app service.

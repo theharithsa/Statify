@@ -1,5 +1,9 @@
 # Statify website changelog
 
+## Unreleased
+
+- The reader guides and policy notes distinguish the Android 0.6.0 (12) test for adults from build 11. They explain the seven January stories, evening readings, optional analytics and the controls that still apply outside the test week.
+
 ## 0.5.0 · 25 December 2026
 
 - [Issue #38](https://github.com/theharithsa/statify/issues/38) connects the optional Android shared count through `/api/pausePresence` and keeps all earlier service paths. The Hosting workflow verifies all 14 unsigned denials after publishing.
@@ -12,7 +16,13 @@
 
 ## [Unreleased]
 
+### Added
+
+- [Issue #40](https://github.com/theharithsa/statify/issues/40) adds a synchronous bot verdict and an optional One good thing download, disabled by default. Firebase Hosting checks the exact daily file and its no-store policy. The initial public file remains empty. Android 0.5.0 is unchanged.
+
 ### Changed
+
+- [Issue #42](https://github.com/theharithsa/statify/issues/42) adds version 1 of the policy notes, dated 25 December 2026, for the proposed January test. The guides distinguish the default closed daily card from optional usage counts, preserve the existing deletion paths and explain how to report a content mistake.
 
 - [Issue 10](https://github.com/theharithsa/statify/issues/10) updates the Android 0.4.0 beta guides for two daily thoughts, optional nearby reporting, shared briefs and publisher links. The preview now uses morning and evening artwork and includes an edition without a story.
 - Added directions for private lines, device saves and optional cloud history, including what gets deleted by each control. Updated the privacy policy and kept the support, account deletion and learning removal links.

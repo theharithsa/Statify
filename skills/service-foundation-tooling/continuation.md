@@ -1,3 +1,9 @@
+## Daily file validation · 25 December 2026
+
+[Issue #40](https://github.com/theharithsa/statify/issues/40) adds a synchronous, keyless bot check. Seven local workflow tests passed using a fake HTTP transport, including refusal of forks and stale verdicts. Keep the live identity and required check setup for separately approved verification.
+
+Reviewed from `19f423d6b7f1498ca2ef96dec9a2e60e3139443b`. The website build validates the file and both service status lines on all events. Test both package layouts, corrupt and oversized input, unexpected links, disabled batches and stale responses. Verify the final SHA and uncached file on both Hosting origins after deployment. Local tests establish no live judge or deployment result.
+
 ## Android route and verification · 25 December 2026
 
 Website 0.5.0, [issue #38](https://github.com/theharithsa/statify/issues/38), reviewed from `0142e949d7202363b71af5c8616a0ba5e01e5378`. The exact `pausePresence` rewrite joins the previous 13 paths. The post-deploy job verifies every unsigned denial. Confirm the deployed service and scoped lookup before main, then [check both origins](../../docs/firebase-hosting.md#verify-separately) against the merge and record the result. No live writes are part of the verification. 82 foundation tests passed, including the simulated missing presence route and both package layouts.

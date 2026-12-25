@@ -6,7 +6,8 @@ import json
 import re
 import time
 
-from build_public_docs import GUIDES
+from build_public_docs import GUIDES, ROOT
+import good_things
 
 CALLABLES = (
     'searchCities', 'reportEdition', 'pauseHistory', 'pausePresence', 'getProfile', 'registerDevice',
@@ -23,6 +24,11 @@ def request(host, path, *, post=False):
         else:
             connection.request('GET', path)
         response = connection.getresponse()
+        if path == '/' + good_things.FILE:
+            mime = response.getheader('Content-Type', '').split(';', 1)[0].strip().lower()
+            cache = response.getheader('Cache-Control', '').lower().split(',')
+            if mime != 'application/json' or 'no-store' not in (value.strip() for value in cache):
+                raise ValueError(f'{path} requires application/json and Cache-Control: no-store.')
         return response.status, response.read(512_000)
     finally:
         connection.close()
@@ -36,6 +42,11 @@ def verify_pages(host, revision):
         status, body = request(host, path)
         if status != expected or marker not in body:
             raise ValueError(f'{path} returned {status}. Expected {expected} with revision {revision}.')
+
+    path = '/' + good_things.FILE
+    status, body = request(host, path)
+    if status != 200 or body != good_things.read_batch(ROOT):
+        raise ValueError(f'{path} returned {status}. Expected the exact checked file.')
 
 
 def verify_denials(host, routes):
@@ -64,4 +75,4 @@ if __name__ == '__main__':
             time.sleep(5)
     routes = CALLABLES if args.all_routes else ('getProfile',)
     verify_denials(args.host, routes)
-    print(f'{args.host} served {args.revision}, including the 404 page. Unsigned calls denied: {len(routes)}.')
+    print(f'{args.host} served {args.revision}, including good-things.json and the 404 page. Unsigned calls denied: {len(routes)}.')
