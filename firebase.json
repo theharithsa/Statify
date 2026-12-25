@@ -35,6 +35,13 @@
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
       },
       {
+        "source": "/good-things.json",
+        "headers": [
+          { "key": "Content-Type", "value": "application/json; charset=utf-8" },
+          { "key": "Cache-Control", "value": "no-store" }
+        ]
+      },
+      {
         "source": "/api/**",
         "headers": [{ "key": "Cache-Control", "value": "private, no-store" }]
       }

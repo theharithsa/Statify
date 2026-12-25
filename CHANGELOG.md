@@ -12,6 +12,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- [Issue #40](https://github.com/theharithsa/statify/issues/40) adds a synchronous bot verdict and an optional One good thing download, disabled by default. Firebase Hosting checks the exact daily file and its no-store policy. The app and privacy guides explain the proposed opt-in and AI-assisted summaries. Android 0.5.0 is unchanged.
+
 ### Changed
 
 - [Issue 10](https://github.com/theharithsa/statify/issues/10) updates the Android 0.4.0 beta guides for two daily thoughts, optional nearby reporting, shared briefs and publisher links. The preview now uses morning and evening artwork and includes an edition without a story.

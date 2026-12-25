@@ -19,6 +19,7 @@ class PublicDocsTests(unittest.TestCase):
     def scaffold(self, parent):
         root = parent / 'repo'
         shutil.copytree(ROOT / 'site', root / 'site')
+        shutil.copytree(ROOT / 'skills/service-website', root / 'skills/service-website')
         (root / 'docs').mkdir()
         shutil.copyfile(ROOT / 'docs/public-guides.json', root / 'docs/public-guides.json')
         return root

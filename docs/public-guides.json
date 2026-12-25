@@ -151,7 +151,7 @@
       ]
     },
     "privacy": {
-      "intro": "Effective 25 December 2026. This policy covers the Statify Android beta and the public website, operated by theharithsa. It describes Android 0.5.0 (11) and data retained from earlier versions. The website uses samples only.",
+      "intro": "Effective 25 December 2026. This policy covers the Statify Android beta and the public website, operated by theharithsa. It describes Android 0.5.0 (11), data retained from earlier versions and a planned optional daily download. The website preview uses samples only.",
       "sections": [
         [
           "Google sign-in",

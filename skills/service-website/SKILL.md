@@ -7,6 +7,14 @@ description: Maintain the Statify preview, guides and approved Android design as
 
 The repository owner `theharithsa` maintains the public site at statify.today. Read the [catalog](../catalog.json), [continuation](continuation.md) and [service contract](../../.agents/skills/app-launchpad/references/services.md). The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own release process.
 
+## One good thing
+
+Follow the [verdict and recovery steps](../../docs/firebase-hosting.md#required-verdict-for-weekly-bot-updates). A runtime bot PR changes only the JSON and one batch line in each website skill file. Keep the switch independent of item updates. Check Firebase origin bytes, JSON type and no-store policy on publication.
+
+Good things batch: empty
+
+Keep the [daily file](../../site/good-things.json) independent of the website preview. Include no account data, interests selected by readers, private writing or tracking parameters. Check the [publishing and emergency instructions](../../docs/firebase-hosting.md#one-good-thing) before changing the switch. Only a human may change `enabled`. The bot replaces items and the single batch line here and in [continuation](continuation.md). Leave both lines identical. Review the app guide and privacy section when the Android release changes.
+
 ## Change the preview
 
 - Keep the landing page’s C3 flight in `site/flight.js`. Link the two clock controls to the corresponding Android sample. At 06:00 and 18:00 local time the first sample switches. Follow that sky on arrival unless the visitor explicitly chose a theme. Edition controls now change the sky, phone sample and export together. The theme button can still change the page independently. Crossfade visible surfaces for 2.4 seconds. Never snapshot private text. Pause motion on request, in background tabs, outside the viewport and under reduced motion. Check both clock shortcuts, rapid reversals, keyboard focus, the guide and a no-script sample before release.

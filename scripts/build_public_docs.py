@@ -11,6 +11,8 @@ import shutil
 import tempfile
 from urllib.parse import unquote, urlsplit
 
+import good_things
+
 ROOT = Path(__file__).resolve().parents[1]
 GUIDES = {
     'product': 'App guide',
@@ -198,6 +200,9 @@ def build(root, output, hosting=False, publish_for=None):
     output = output.resolve()
     with tempfile.TemporaryDirectory(prefix='app-launchpad-docs-') as scratch:
         staged = Path(scratch).resolve()
+        batch = good_things.read_batch(root, candidates=os.getenv('GITHUB_EVENT_NAME') == 'pull_request')
+        if hosting and batch is not None:
+            (staged / good_things.FILE).write_bytes(batch)
         for asset in ('landing.css', 'guides.css', 'statify.js', 'orbit.js', 'flight.js',
                       'journey.css', 'journey.js', 'letter-release.js', 'motion-studio.js', 'motion-studio.css'):
             source = root / 'site' / asset

@@ -127,6 +127,8 @@
         "scripts/check_links.py",
         "scripts/check_docs_impact.py",
         "scripts/build_public_docs.py",
+        "scripts/good_things.py",
+        ".github/workflows/good-things.yml",
         "scripts/add_service_skill.py",
         "scripts/repository_ruleset.py",
         "scripts/verify_hosting.py",
@@ -145,7 +147,7 @@
         "sh scripts/check.sh"
       ],
       "continuation": "skills/service-foundation-tooling/continuation.md",
-      "lastReviewedRevision": "0142e949d7202363b71af5c8616a0ba5e01e5378"
+      "lastReviewedRevision": "19f423d6b7f1498ca2ef96dec9a2e60e3139443b"
     },
     {
       "id": "website",
@@ -155,6 +157,7 @@
       ],
       "entrypoints": [
         "site/index.html",
+        "site/good-things.json",
         "site/journey.css",
         "site/journey.js",
         "site/statify.js",
@@ -178,7 +181,7 @@
         "PYTHON=python3.12 sh scripts/check.sh"
       ],
       "continuation": "skills/service-website/continuation.md",
-      "lastReviewedRevision": "0142e949d7202363b71af5c8616a0ba5e01e5378"
+      "lastReviewedRevision": "19f423d6b7f1498ca2ef96dec9a2e60e3139443b"
     }
   ]
 }

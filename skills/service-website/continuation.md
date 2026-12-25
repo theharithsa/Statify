@@ -1,3 +1,11 @@
+## One good thing · 25 December 2026
+
+[Issue #40](https://github.com/theharithsa/statify/issues/40) adds a synchronous, keyless bot check. Seven local workflow tests passed using a fake HTTP transport, including refusal of forks and stale verdicts. Keep the live identity and required check setup for separately approved verification.
+
+Good things batch: empty
+
+Reviewed from `19f423d6b7f1498ca2ef96dec9a2e60e3139443b`. The [public file](../../site/good-things.json) starts disabled. The guides distinguish the planned opt-in download from Android 0.5.0. Test Hosting and Pages separately. Keep delivery disabled through the dry run. Before activation verify the private judge, the exact deployed file, Android consent and saved copies, and the updated Play data safety declaration. Follow the [emergency procedure](../../docs/firebase-hosting.md#one-good-thing) to suspend new cards.
+
 ## Android reader companion · 25 December 2026
 
 Website 0.5.0, [issue #38](https://github.com/theharithsa/statify/issues/38), reviewed from `0142e949d7202363b71af5c8616a0ba5e01e5378`. The public guides cover the signed-in Android 0.5.0 (11) edition and earlier records. The animated homepage still uses local samples. Reviewed documentation, testing, deployment, handoff and both service skills. Test writing and count isolation, privacy deletion anchors and both package layouts. Check the release revision and browser behaviour after the coordinated backend update. The local preview passed browser checks at 320, 390, 768 and 1366 px and without scripts. The checks covered both editions, private writing, sharing, the optional sample count and the nine guides. No request reached an app service.

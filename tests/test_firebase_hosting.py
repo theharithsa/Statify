@@ -109,7 +109,12 @@ class FirebaseHostingTests(unittest.TestCase):
             recovery = (output / '404.html').read_text(encoding='utf-8')
             self.assertIn('href="/docs/product.html"', recovery)
             self.assertNotIn('href="/statify/', recovery)
-            for pattern in ('*.json', '*.md', '.*', '*.key', '*.pem'):
+            source = (ROOT / 'site/good-things.json').read_bytes()
+            expected = [output / 'good-things.json'] if len(json.loads(source)['items']) <= 7 else []
+            self.assertEqual(list(output.rglob('*.json')), expected)
+            if expected:
+                self.assertEqual(expected[0].read_bytes(), source)
+            for pattern in ('*.md', '.*', '*.key', '*.pem'):
                 self.assertFalse(list(output.rglob(pattern)), pattern)
 
     def test_readback_rejects_a_stale_page_or_successful_unknown_path(self):
