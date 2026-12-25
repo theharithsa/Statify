@@ -8,9 +8,21 @@ Library 6 pairs all 160 active thoughts with a passage from a named source. It p
 
 Android builds 13 and later check the [shared library](site/library.json) for corrections and withdrawals. The [hosting guide](docs/firebase-hosting.md#reading-library) explains release checks and recovery. In Android build 19, the hidden-item check also delivers reviewed explanations from Firestore. Updating these readings does not require uploading an app bundle. [Optional website analytics](docs/usage.md) starts off and runs separately from the writing preview.
 
+## Join the Android closed test
+
+Use the same Google account throughout. The closed test has room for 100 unique Statify accounts for readers aged 18 and over. Joining the group alone does not reserve a place.
+
+1. [Join the Google Group](https://groups.google.com/g/statify-android-closed-test) and confirm membership.
+2. [Become a tester](https://play.google.com/apps/testing/com.theharithsa.statify) on Google Play.
+3. [Install Statify](https://play.google.com/store/apps/details?id=com.theharithsa.statify) on your Android phone after Play confirms enrolment.
+
+[View the testing steps](https://statify.today/#closed-test). Send private feedback in the Play Store or [email Statify](mailto:harithsaofficial@gmail.com?subject=Statify%20Android%20test%20feedback). Include what you tried and the app version. Leave out private notes, passwords, recovery keys and QR codes.
+
 ## Android beta
 
-The [Android guide](site/guides/product.html#home) covers 0.11.0 (22) and earlier versions for readers aged 18 and over. The beta has space for 50 registered accounts. Check your version in Settings. The guide covers [home screen widgets](site/guides/product.html#widgets), [city matching](site/guides/product.html#city), [saved reflections and writing](site/guides/product.html#saved) and [encrypted backup](site/guides/privacy.html#writing-backup).
+The [Android guide](site/guides/product.html#home) covers 0.12.0 (23), 0.11.0 (22) and earlier versions. Features depend on the build installed from your track. Check your version in Settings. The guide covers [home screen widgets](site/guides/product.html#widgets), [city matching](site/guides/product.html#city), [saved reflections and writing](site/guides/product.html#saved) and [encrypted backup](site/guides/privacy.html#writing-backup).
+
+Build 23 shows [version 6 of the agreement](site/guides/privacy.html#policy-notes). **Sync my saves** starts checked. Clear it before agreeing to keep new saves local. Earlier opt-outs stay in effect. The [Saved & sync guide](site/guides/product.html#saved-sync) explains bookmark visibility, how to link up to four phones and which local copies remain after removal. Kept writing is encrypted on the phone before upload. Save your recovery key offline. Cloud history and usage analytics still start off.
 
 Build 22 uses [policy version 5](site/guides/privacy.html#policy-notes). [Sync saved readings](site/guides/product.html#saved-sync) starts off on each phone. A reader can sync existing and future public bookmarks, including wisdom, with the same signed-in account. This can reveal interests or beliefs. Deleting the cloud list leaves phone bookmarks intact. Writing, Cloud history and usage analytics have separate controls.
 

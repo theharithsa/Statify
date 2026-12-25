@@ -11,6 +11,14 @@ The repository owner `theharithsa` maintains the public site at statify.today. R
 
 Use one signed-out `/docs/privacy.html` page. [The guide data](../../docs/public-guides.json) supplies its version, date and privacy details. [The policy fragment](../../site/guides/privacy.html) holds the agreement, source disclosures and public anchors. Keep the Android link, report address, deletion and contact anchors stable. Change the agreement version only for a change in meaning. Coordinate that version and visible date with the app, age guidance, store listing and Play data safety answers before release.
 
+### Android 23 and public testing
+
+Keep the [public invitation](../../site/index.html#closed-test) in the order required by [Google Play](https://support.google.com/googleplay/android-developer/answer/9845334?hl=en). The reader joins the Statify Google Group, opts into the closed test, then installs using the same account. The 100 unique account limit applies at Statify registration. Group membership alone reserves no place. Avoid claiming production availability or publishing member lists. Give private feedback routes and warn against sending keys, QR codes or writing.
+
+Keep the [official Google Play badge](../../site/media/google-play-badge.png) unmodified. Use [Google’s partner badge guidance](https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/). Link to the app listing, use the local image with its original aspect ratio and clear space, and check the badge height is at least 28 px. Preserve the [two-package checks](../../docs/preview-checks.md#android-build-23-guides), including script-free navigation.
+
+For 0.12.0 (23), [agreement 6](../../site/guides/privacy.html#policy-notes) shows **Sync my saves** checked by default. Preserve prior opt-outs. Explain bookmark visibility separately from end-to-end encrypted kept writing, the first phone’s automatic key, local QR transfer, manual recovery, the four-phone limit and removal without remote erasure. Keep analytics and cloud history opt-in. Check labels against the actual app and verify signed-in behaviour independently. The instructions below describe earlier builds.
+
 ### Encrypted writing backup
 
 For builds 20–22, follow the [availability checks](../../docs/firebase-hosting.md#closed-test-backup-availability) on both Hosting domains. Keep the [setup steps](../../site/guides/product.html#backup) and [policy](../../site/guides/privacy.html#writing-backup) consistent. Explain off-by-default backup, key confirmation, restore with the same account, offline changes, rotation, conflicts and account-wide copy removal. A restored backup enables future backups on that phone. Distinguish the 24-hour local recovery window and separate bookmark and history settings. Keep recovery keys and writing out of the website.
@@ -82,7 +90,7 @@ Keep the [daily file](../../site/good-things.json) independent of the website pr
 
 Edit [the manifest](../../docs/public-guides.json) for navigation, metadata, sections and links. The product, technical, learning and privacy guides also use trusted HTML fragments in `site/guides/`. Review these as public HTML. Use `site/guides.css` for guide styles. Keep links relative to their pages so they work under `/statify/`. Check changes to packaging against the [tooling skill](../service-foundation-tooling/SKILL.md).
 
-For each app rollout, compare the product steps, history switches, private writing and reminder wording with the Android labels. Check marker retention, the three-person display threshold, the 50-place beta limit and category opt-in against the matching backend. Keep cloud history off by default, explain that only a writing flag can sync, and distinguish clearing the account history, device saves, short-lived editions and learned preferences. Preserve `privacy.html#cloud-history` and `privacy.html#on-device`. Confirm the site’s footer leads to Android releases and never reveals a restricted tester link.
+For each app rollout, compare the product steps, history switches, private writing and reminder wording with the Android labels. Check marker retention, the three-person display threshold, the 100-account beta limit and category opt-in against the matching backend. Keep cloud history off by default, explain that history holds only the writing flag, and distinguish clearing the account history, device saves, short-lived editions and learned preferences. Preserve `privacy.html#cloud-history` and `privacy.html#on-device`. Keep the public closed test separate from internal-only links, invitations or private tester data.
 
 ## Verify and publish
 

@@ -95,7 +95,7 @@ class PublicDocsTests(unittest.TestCase):
                 output = Path(scratch) / str(hosting)
                 build(ROOT, output, hosting=hosting, publish_for='theharithsa/statify')
                 for name, phrases in {
-                    'product': ['50 registered accounts', 'Skip for now', 'Earlier builds have no recovery window',
+                    'product': ['100 unique Statify accounts', 'Skip for now', 'Earlier builds have no recovery window',
                                 'Report this thought', 'privacy.html#presence'],
                     'learning': ['Use these categories', 'every third edition', 'no longer learns'],
                     'technical': ['pausePresence', 'without joining', 'no news'],
@@ -139,6 +139,56 @@ class PublicDocsTests(unittest.TestCase):
                 for phrase in ('0.7.0 (14)', 'Stay with this thought', 'One good thing',
                                'One wise line', 'full page', 'Some thoughts stand alone', 'all 160 active thoughts', 'butterfly'):
                     self.assertIn(phrase, guide)
+
+    def test_android_invitation_and_feedback_in_both_packages(self):
+        join = 'https://groups.google.com/g/statify-android-closed-test'
+        accept = 'https://play.google.com/apps/testing/com.theharithsa.statify'
+        store = 'https://play.google.com/store/apps/details?id=com.theharithsa.statify'
+        with tempfile.TemporaryDirectory() as scratch:
+            for hosting in (True, False):
+                out = Path(scratch) / str(hosting)
+                build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
+                home = (out / 'index.html').read_text(encoding='utf-8')
+                product = (out / 'docs/product.html').read_text(encoding='utf-8')
+                steps = home.split('id="closed-test"', 1)[1].split('id="preview"', 1)[0]
+                for section in (steps, product):
+                    self.assertLess(section.index(join), section.index(accept))
+                    self.assertLess(section.index(accept), section.index(store))
+                    for target in (join, accept, store):
+                        self.assertIn(f'href="{target}" rel="noopener noreferrer" target="_blank"', section)
+                    self.assertIn('100 unique Statify accounts', section)
+                    self.assertIn('mailto:harithsaofficial@gmail.com?subject=Statify%20Android%20test%20feedback', section)
+                    self.assertIn('recovery keys and QR codes', section)
+                    self.assertNotIn('50 registered accounts', section)
+                self.assertIn('href="#closed-test"', home)
+                self.assertEqual(home.count('alt="Get it on Google Play"'), 2)
+                self.assertIn('Already a tester?', home.split('id="closed-test"', 1)[0])
+                self.assertEqual((out / 'media/google-play-badge.png').read_bytes(),
+                                 (ROOT / 'site/media/google-play-badge.png').read_bytes())
+                self.assertNotIn('src="https://play.google.com/', home)
+
+    def test_build_23_discloses_default_sync_and_key_handling(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            for hosting in (True, False):
+                out = Path(scratch) / str(hosting)
+                build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
+                for name, terms in {
+                    'privacy': ('Version 6 · 26 December 2026', 'Android 0.12.0 (23)', 'Sync my saves',
+                                'checked by default', 'Clear the box before agreeing', 'interests or beliefs',
+                                'Earlier choices to stop sync stay in effect', 'random installation identifier',
+                                'id="devices"', 'Manage devices', 'cannot erase data already saved',
+                                'recovery key automatically', 'QR code', 'linked device records',
+                                'Website analytics starts off', 'clicks on the closed test steps'),
+                    'product': ('Android 0.12.0 (23)', 'Sync my saves', 'Saved &amp; sync',
+                                'Manage devices', 'Link another phone', 'Scan a code', 'Restore with a key',
+                                'Save image', '9:16', 'About Statify'),
+                    'technical': ('a random installation ID', 'up to four phones per account'),
+                    'settings': ('Sync my saves', 'Earlier choices', 'About Statify', 'Scan a code'),
+                    'terms': ('0.12.0 (23)', 'checked by default', 'end-to-end encrypted', 'opt-outs'),
+                }.items():
+                    page = (out / f'docs/{name}.html').read_text(encoding='utf-8')
+                    for term in terms:
+                        self.assertIn(term, page, f'{name} needs {term}')
 
     def test_build_22_reading_saved_and_city_guides_in_both_packages(self):
         with tempfile.TemporaryDirectory() as scratch:
@@ -205,16 +255,16 @@ class PublicDocsTests(unittest.TestCase):
                 build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
                 for page, terms in {
                     'index': ('build 22', 'encrypted writing backup', 'docs/product.html#backup',
-                              'docs/privacy.html#writing-backup', 'starts off'),
+                              'docs/privacy.html#writing-backup', 'Sync my saves'),
                     'docs/product': ('Android 0.10.1 (20) closed test', 'Android 0.10.0 (19) internal test',
                                      'Restore to Saved', 'Delete now', '24 hours without a cloud backup',
                                      'only copy', 'Already have a recovery key?', 'Delete copy'),
-                    'docs/settings': ('builds 20–22', 'Encrypted backup starts off',
+                    'docs/settings': ('builds 20–22', 'encrypted backup starts off',
                                       'Generate recovery key', 'Turn on backup', 'Restore with a key',
                                       'Retry backup'),
                     'docs/privacy': ('Version 5 · 26 December 2026', 'builds 20–22',
                                      'Android 0.10.2 (21)', 'The 24-hour recovery window',
-                                     'Accepting it does not turn on backup', 'Turn on backup',
+                                     'Accepting the agreement alone leaves backup off', 'Turn on backup',
                                      'Neither Cloud history nor Sync saved readings'),
                     'docs/technical': ('Builds 20–22', 'manage an existing backup', 'agreement 4',
                                        'a separate choice to create or restore a backup'),

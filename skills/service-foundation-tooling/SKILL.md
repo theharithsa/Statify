@@ -11,6 +11,10 @@ The repository owner `theharithsa` maintains the Python standard-library scripts
 
 Review [the deployment guide](../../docs/firebase-hosting.md), `firebase.json`, the Hosting workflow and `scripts/verify_hosting.py` together. Keep root recovery links and a canonical link on each guide. Verify matching routes in the Android client. The build job has no cloud identity. Reject stale deployment heads. Verify both the default origin and statify.today with the exact source SHA. Keep deployments limited to Hosting.
 
+### Public Android test
+
+Run [package checks](../../tests/test_public_docs.py) on both layouts. Keep Google enrolment, Play invitations and feedback as links activated only by the reader. Serve the approved badge locally. The [website measurement tests](../../qa/usage.cjs) must use an isolated demo origin and stub receiver. Wait for the receiver in the frame before checking its actions. Restrict test link labels to the home page and require a trusted action after consent. Never collect URLs, app installation outcomes, member details, support clicks or private content. Review [rollback](../../docs/release-plan.md#090--android-closed-test) separately from app delivery.
+
 ### Writing backup availability
 
 Check the [Hosting control](../../docs/firebase-hosting.md#closed-test-backup-availability), [library tests](../../tests/test_library_hosting.py) and [live verifier](../../scripts/verify_hosting.py) together. Keep `X-Statify-Backup: restore-verified-v4` scoped to the exact `/library.json` response. Reject a missing, wrong or duplicated value. Check fresh and conditional GETs on both hosts, including 304 responses and exact bytes for 200 responses. Do not place this signal in HTML, the library content or the Pages package.

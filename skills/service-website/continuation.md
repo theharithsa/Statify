@@ -1,3 +1,11 @@
+## Closed test and Android 23 · 26 December 2026
+
+[Issue #70](https://github.com/theharithsa/statify/issues/70) follows [website 0.8.1](https://github.com/theharithsa/statify/commit/2d9205b16727c35ca798651d8b5a77b996190adc). Use [the public walkthrough](../../docs/preview-checks.md#android-build-23-guides) to verify both packages. Keep actual Play availability separate from external link checks. Review agreement 6 and the signed-out sync controls before app delivery. Preserve existing library and backup availability for builds 20–22.
+
+The [Google-hosted badge](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png) is packaged unchanged at [the local media path](../../site/media/google-play-badge.png). Recheck [Google’s partner badge guidance](https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/) if replacing it. Use the closed test links only. Assistance and private feedback remain outside measurement.
+
+Local Chromium 160 checks passed on both packages at 320 px without scripts, 390 px in dark mode and 1280 px on desktop. Keyboard navigation reached the closed test section, both badge images decoded, links matched their intended targets, feedback opened, and the steps and policy fit at 200% text. The walkthrough made no external or app service requests. Verify the deployed revision, cap, enrolment, disclosures and device results separately.
+
 ## Optional writing backup · 26 December 2026
 
 [Issue #68](https://github.com/theharithsa/statify/issues/68) follows [website 0.8.0](https://github.com/theharithsa/statify/commit/95c87074ddf108c3b2b74e7e06cfbc07c45f3463). The [guide](../../site/guides/product.html#backup) and [privacy disclosure](../../site/guides/privacy.html#writing-backup) cover the shared setup choice on builds 20–22. Older notes below describe release-time behaviour. The [Hosting control](../../docs/firebase-hosting.md#closed-test-backup-availability) opens setup only. A reader still needs to choose backup and keep the key. No library bytes or agreement versions change.

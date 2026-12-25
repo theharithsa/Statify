@@ -17,7 +17,14 @@
     <div class="invitation">
       <h1 id="promise">A moment to pause.</h1>
       <p>One thought each morning and evening.<br>A private space to write what comes next.</p>
-      <a class="enter" href="#preview">Try an edition <svg aria-hidden="true"><use href="#down"/></svg></a>
+      <div class="beta-pair">
+        <a class="enter" href="#closed-test">Join the Android™ test <svg aria-hidden="true"><use href="#down"/></svg></a>
+        <a class="see-preview" href="#preview">Try an edition</a>
+      </div>
+      <div class="beta-return">
+        <span>Already a tester?</span>
+        <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.theharithsa.statify" rel="noopener noreferrer" target="_blank"><img width="646" height="250" src="media/google-play-badge.png" alt="Get it on Google Play"></a>
+      </div>
     </div>
     <div class="sky">
       <svg class="dial" viewBox="0 0 600 480" aria-hidden="true">
@@ -36,6 +43,38 @@
       <a class="clock dusk" data-time="1" href="#preview" aria-label="Preview the 6 pm edition">
         <svg aria-hidden="true"><use href="#dusk"/></svg>6 pm
       </a>
+    </div>
+  </div>
+</section>
+<section id="closed-test" class="beta" aria-labelledby="join-title" tabindex="-1">
+  <div class="spread">
+    <div class="aside">
+      <p class="kicker">Android · Closed test</p>
+      <h2 id="join-title">Try Statify<br>on your phone.</h2>
+      <p>Use the same Google account at every step, including the Play Store on your phone.</p>
+      <p class="caption">For ages 18 and over. The test has room for 100 unique Statify accounts. Joining the group doesn’t reserve a place.</p>
+    </div>
+    <div class="beta-guide">
+      <ol class="beta-steps">
+        <li>
+          <a id="beta-group" href="https://groups.google.com/g/statify-android-closed-test" rel="noopener noreferrer" target="_blank">Join the Google Group <span aria-hidden="true">↗</span></a>
+          <p>Choose <strong>Join group</strong> and confirm. Already a member? Go straight to step 2.</p>
+        </li>
+        <li>
+          <a id="beta-enrol" href="https://play.google.com/apps/testing/com.theharithsa.statify" rel="noopener noreferrer" target="_blank">Become a tester <span aria-hidden="true">↗</span></a>
+          <p>Accept the invitation on Google Play. If it’s unavailable, check the account and try again later.</p>
+        </li>
+        <li>
+          <h3>Install Statify</h3>
+          <p>Once Google Play confirms you’re a tester, open the listing on your Android phone.</p>
+          <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.theharithsa.statify" rel="noopener noreferrer" target="_blank"><img width="646" height="250" src="media/google-play-badge.png" alt="Get it on Google Play"></a>
+        </li>
+      </ol>
+      <details class="beta-feedback">
+        <summary>How can I share feedback?</summary>
+        <p>What helped you pause? Where did you get stuck? Leave private feedback on the Play Store listing or <a href="mailto:harithsaofficial@gmail.com?subject=Statify%20Android%20test%20feedback">email Statify</a>. Include your app version and what happened. Leave out private notes, recovery keys and QR codes.</p>
+      </details>
+      <p class="play-credit">Android, Google Play and the Google Play logo are trademarks of Google LLC.</p>
     </div>
   </div>
 </section>
@@ -110,7 +149,7 @@
   <div class="journal-copy">
     <p class="kicker">Private writing</p>
     <h2 id="journal-title">Keep it.<br>Or let it go.</h2>
-    <p>On Android, keep a note encrypted on your phone. Here, try writing for this visit or let the letters float away.</p>
+    <p>On Android, your phone encrypts kept notes before backup. Here, try writing for this visit or let the letters float away.</p>
     <button id="try-writing" aria-haspopup="dialog" hidden>Write a few words <svg aria-hidden="true"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1Z M14 6l4 4"/></svg></button>
   </div>
 </section>
@@ -119,7 +158,7 @@
     <div class="aside">
       <p class="kicker">History</p>
       <h2>Some thoughts<br>stay with you.</h2>
-      <p>Save a thought, a good story or a wise line in Profile → Saved. In Android build 22, you can sync those bookmarks across phones. Your private writing stays separate.</p>
+      <p>Save a thought, a good story or a wise line in Profile → Saved. Build 23 can sync bookmarks across four phones. Your private writing stays separate and uses end-to-end encryption.</p>
       <a class="learn" href="docs/product.html#saved-sync">How to sync saved readings <svg aria-hidden="true"><use href="#chevron"/></svg></a>
     </div>
     <div class="wrap previous">
@@ -174,7 +213,7 @@
     </details>
     <details>
       <summary>Where do the thoughts come from?</summary>
-      <p>Statify picks from a collection of reviewed lines. Your city sets the timing. The app avoids recent repeats, and you can choose which themes you’d like to see. In Android build 22, tap a thought to read more or choose <a href="docs/product.html#library">Check for updates</a> in Settings.</p>
+      <p>Statify picks from a collection of reviewed lines. Your city sets the timing. The app avoids recent repeats, and you can choose which themes you’d like to see. From Android build 22, tap a thought to read more or choose <a href="docs/product.html#library">Check for updates</a> in Settings.</p>
     </details>
     <details>
       <summary>Can I turn reminders off?</summary>
@@ -182,7 +221,7 @@
     </details>
     <details>
       <summary>Who can see what I write?</summary>
-      <p>Anyone using your unlocked phone could read a saved note. In Android build 22, <a href="docs/privacy.html#writing-backup">encrypted writing backup</a> starts off. You can turn it on in <a href="docs/product.html#backup">Writing &amp; backup</a>. You can recover writing you let go for 24 hours on this phone. The website clears your writing when you leave or reload.</p>
+      <p>Anyone using your unlocked phone could read a saved note. In build 23, <a href="docs/privacy.html#writing-backup">encrypted writing backup</a> comes with <strong>Sync my saves</strong>. Clear that choice before agreeing to keep new saves on this phone. Build 22 offers <a href="docs/product.html#backup">Writing &amp; backup</a> separately. You can recover writing you let go for 24 hours on this phone. The website clears your writing when you leave or reload.</p>
     </details>
     <details>
       <summary>Can I put a thought on my home screen?</summary>
@@ -212,8 +251,8 @@
       <path d="M12 73H288M75 80H230M112 87H188M132 94H168"/>
     </svg>
     <h2 id="goodnight">Take a pause<br>with you.</h2>
-    <p>The Android beta has room for 50 accounts. For readers aged 18 and over, the daily card previews morning news and evening wisdom ahead of the January test.</p>
-    <a class="android-link" href="https://github.com/theharithsa/statify-mobile-android/releases">Android releases <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <p>Two quiet moments on your Android phone, each day.</p>
+    <a class="android-link" href="#closed-test">Join the closed test <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
   </div>
 </section>
 <dialog id="writing" aria-labelledby="writing-title" aria-describedby="private-note">
