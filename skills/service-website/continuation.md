@@ -1,3 +1,9 @@
+## Reading library 5 · 26 December 2026
+
+[Issue #62](https://github.com/theharithsa/statify/issues/62) follows [website 0.7.1](https://github.com/theharithsa/statify/commit/c01b703dd80943730887b61edbaa14c5c6a30187). Only 88 reflection bodies change. Compare each approved ID and its words to the private publication record. Preserve all 72 other readings, all eleven retired entries, every thought, wisdom pin, story and withdrawal. The website carries no unpublished drafts.
+
+Use the [reading release checks](../../docs/firebase-hosting.md#reading-library). Verify version 5 and the exact file on both Hosting domains before applying the matching Firestore revision. Test a held item, offline lookup, cold and warm catalog loads, and a poem on Android. Roll back content with a new version and higher reflection revision. Leave backup availability unchanged.
+
 ## Website 0.7.1 and Android build 20 · 25 December 2026
 
 [Issue #60](https://github.com/theharithsa/statify/issues/60) follows [website 0.7.0](https://github.com/theharithsa/statify/commit/2b3b71e8175390d501612710648b3e6bbb35cbaa). The public guides explain the paused setup for closed build 20, internal build 19 opt-in, the existing-key path, what a restore turns on and 24-hour recovery. Agreement 4 remains dated 25 December 2026. The [Hosting instructions](../../docs/firebase-hosting.md#closed-test-backup-availability) explain the release condition. The configuration still omits the enrollment header. The library and analytics are unchanged.
@@ -56,7 +62,7 @@ All 99 foundation tests, Ruff and diff whitespace checks passed. The local [read
 
 Good things batch: empty
 
-Library batch: 4 / 171 / 11
+Library batch: 5 / 171 / 11
 
 Reviewed from `19f423d6b7f1498ca2ef96dec9a2e60e3139443b`. The [public file](../../site/good-things.json) starts disabled. The initial opt-in download proposal for Android 0.5.0’s successor is superseded by the January policy notes above. Test Hosting and Pages separately. Keep delivery disabled through the dry run. Before activation verify the private judge, the exact deployed file, Android consent and saved copies, and the updated Play data safety declaration. Follow the [emergency procedure](../../docs/firebase-hosting.md#one-good-thing) to suspend new cards.
 
