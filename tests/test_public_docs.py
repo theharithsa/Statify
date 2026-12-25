@@ -140,6 +140,34 @@ class PublicDocsTests(unittest.TestCase):
                                'One wise line', 'full page', 'Some thoughts stand alone', 'all 160 active thoughts', 'butterfly'):
                     self.assertIn(phrase, guide)
 
+    def test_closed_build_keeps_recovery_available_while_new_backup_setup_is_paused(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            for hosting in (True, False):
+                out = Path(scratch) / str(hosting)
+                build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
+                for page, terms in {
+                    'index': ('build 20 closed test', 'new backup setup is paused', 'manage an existing backup'),
+                    'docs/product': ('Android 0.10.1 (20) closed test', 'Android 0.10.0 (19) internal test',
+                                     'New backup setup is paused', 'Restore to Saved', 'Delete now',
+                                     '24 hours without a cloud backup', 'Restore with a key', 'only copy',
+                                     'Already have a recovery key?', 'Delete copy', 'turns on backup'),
+                    'docs/settings': ('build 20 closed test', 'new backup setup is paused', 'existing backup'),
+                    'docs/privacy': ('Version 4 · 25 December 2026', 'manage an existing backup',
+                                     'verify a signed-in restore', 'The 24-hour recovery window'),
+                    'docs/technical': ('Closed build 20 hides new backup setup by default',
+                                       'Existing backups can still be managed', 'agreement 4'),
+                }.items():
+                    html = (out / f'{page}.html').read_text(encoding='utf-8')
+                    for term in terms:
+                        self.assertIn(term, html, f'{page} needs {term}')
+                    self.assertNotIn('X-Statify-Backup', html)
+                guide = (out / 'docs/product.html').read_text(encoding='utf-8')
+                instructions = guide.split('<h2 id="backup">', 1)[1].split('<h2 id="one-good-thing">', 1)[0]
+                closed, internal = instructions.split('Internal test · build 19.', 1)
+                for action in ('Generate recovery key', 'Turn on backup'):
+                    self.assertNotIn(action, closed)
+                    self.assertIn(action, internal)
+
     def test_build_19_backup_widget_and_location_boundaries_in_both_packages(self):
         with tempfile.TemporaryDirectory() as scratch:
             for hosting in (True, False):
@@ -150,7 +178,7 @@ class PublicDocsTests(unittest.TestCase):
                     'docs/product': ('Android 0.10.0 (19)', 'Check location', 'id="backup"',
                                      'Settings → Writing &amp; backup', 'id="widgets"', 'Days here',
                                      'And you?', 'All in one', 'exact thought', 'withdrawn', '24 hours'),
-                    'docs/privacy': ('Version 4 · 25 December 2026', 'Build 19 requires version 4',
+                    'docs/privacy': ('Version 4 · 25 December 2026', 'Builds 19 and 20 require version 4',
                                      'id="writing-backup"', 'Backup starts off', 'end-to-end encrypted',
                                      'backup size, revision and request times', 'recovery key offline',
                                      'Access ends after 24 hours', 'removal from storage can take longer',

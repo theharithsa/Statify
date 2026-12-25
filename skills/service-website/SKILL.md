@@ -11,6 +11,10 @@ The repository owner `theharithsa` maintains the public site at statify.today. R
 
 Use one signed-out `/docs/privacy.html` page. [The guide data](../../docs/public-guides.json) supplies its version, date and privacy details. [The policy fragment](../../site/guides/privacy.html) holds the agreement, source disclosures and public anchors. Keep the Android link, report address, deletion and contact anchors stable. Change the agreement version only for a change in meaning. Coordinate that version and visible date with the app, age guidance, store listing and Play data safety answers before release.
 
+### Android build 20 closed test
+
+Use the [two-package checks](../../docs/preview-checks.md#android-build-20-guides) for agreement 4. Explain that build 20 pauses new encrypted backup setup pending a verified signed-in restore. Build 19 retains internal opt-in. Keep 24-hour device recovery separate from the existing cloud copy. Match **Already have a recovery key?**, **Restore** and **Delete copy** on fresh installs. Explain that a restore enables backup for kept notes on that phone. Public copy never activates this option. Leave [the rollout header](../../docs/firebase-hosting.md#closed-test-backup-availability) absent until a separate verified release.
+
 ### Android build 19 guide checks
 
 Follow the [signed-out walkthrough](../../docs/preview-checks.md#android-build-19-guides) in both packages. Match agreement 4 to 25 December 2026. Keep the distinction between a locally encrypted kept note, the 24-hour on-device recovery area, optional encrypted backup and optional cloud history. Document recovery keys, connection failures, deletion and the account, size, revision and time visible to the service. Never collect a key or writing in the preview. Verify the Android notice, backup behaviour and Play disclosures independently.

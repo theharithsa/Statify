@@ -8,9 +8,9 @@ Android builds 13 and later check the [shared library](site/library.json) for co
 
 ## Android beta
 
-The [Android guide](site/guides/product.html#home) covers the 0.10.0 (19) test and earlier versions for readers aged 18 and over. The beta has space for 50 registered accounts. Check your version in Settings. The guide covers [home screen widgets](site/guides/product.html#widgets), [city matching](site/guides/product.html#city), [finding a note](site/guides/product.html#saved) and [encrypted backup](site/guides/privacy.html#writing-backup).
+The [Android guide](site/guides/product.html#home) covers the 0.10.1 (20) closed test, 0.10.0 (19) internal test and earlier versions for readers aged 18 and over. The beta has space for 50 registered accounts. Check your version in Settings. The guide covers [home screen widgets](site/guides/product.html#widgets), [city matching](site/guides/product.html#city), [finding a note](site/guides/product.html#saved) and [encrypted backup](site/guides/privacy.html#writing-backup).
 
-Build 19 asks readers to accept [policy version 4](site/guides/privacy.html#policy-notes). The backup switch remains off until chosen separately. In builds 11 and 13 you join the shared count by tapping. In build 14 and later, opening the app online after agreement and sign-in counts your account once per edition. A widget refresh does not count. Usage analytics and days visited on this phone are separate.
+Both builds use [policy version 4](site/guides/privacy.html#policy-notes). The closed test keeps new encrypted backup setup paused pending a signed-in restore check. [Local recovery and management of existing backups](site/guides/product.html#backup) remain available. The internal build allows separate opt-in. In builds 11 and 13 you join the shared count by tapping. In build 14 and later, opening the app online after agreement and sign-in counts your account once per edition. A widget refresh does not count. Usage analytics and days visited on this phone are separate.
 
 | Guide | What you can explore |
 | --- | --- |

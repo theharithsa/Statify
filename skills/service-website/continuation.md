@@ -1,3 +1,9 @@
+## Website 0.7.1 and Android build 20 · 25 December 2026
+
+[Issue #60](https://github.com/theharithsa/statify/issues/60) follows [website 0.7.0](https://github.com/theharithsa/statify/commit/2b3b71e8175390d501612710648b3e6bbb35cbaa). The public guides explain the paused setup for closed build 20, internal build 19 opt-in, the existing-key path, what a restore turns on and 24-hour recovery. Agreement 4 remains dated 25 December 2026. The [Hosting instructions](../../docs/firebase-hosting.md#closed-test-backup-availability) explain the release condition. The configuration still omits the enrollment header. The library and analytics are unchanged.
+
+All 17 public guide tests and six local [browser walkthroughs](../../docs/preview-checks.md#android-build-20-guides) passed across Hosting and Pages at 320, 390 and 1280 px. No external or app request occurred. Verify the published pages and signed-in restore independently. Preserve paused new setup until the device check passes.
+
 ## Website 0.7.0 and Android build 19 · 25 December 2026
 
 [Issue #58](https://github.com/theharithsa/statify/issues/58) follows [website 0.6.6](https://github.com/theharithsa/statify/commit/91c4c5ba0788067ae86cef44c6b418402014c499). The homepage, guides, settings, learning and privacy text cover Android 0.10.0 (19), agreement 4, optional backup, local recovery, widgets and city recovery. The [Hosting guide](../../docs/firebase-hosting.md#android-build-19-and-the-website) distinguishes the public library and the two existing service calls. No Hosting rewrite, public library or analytics changes.

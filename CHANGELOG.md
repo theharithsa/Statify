@@ -1,5 +1,10 @@
 # Statify website changelog
 
+## 0.7.1 · 25 December 2026
+
+- [Issue #60](https://github.com/theharithsa/statify/issues/60) distinguishes the Android 0.10.1 (20) closed test from the 0.10.0 (19) internal test. New encrypted backup setup is paused in build 20 pending a signed-in restore check.
+- The guides explain 24-hour local recovery, how to manage an existing cloud copy on a new phone and what restoring turns on. Agreement 4, the reading library and Hosting settings are unchanged.
+
 ## 0.7.0 · 25 December 2026
 
 - [Issue #58](https://github.com/theharithsa/statify/issues/58) updates the signed-out guides for Android 0.10.0 (19) and agreement 4. It explains local encryption, optional end-to-end encrypted backup, key rotation, cloud removal and the separate 24-hour recovery period for writing you let go.
