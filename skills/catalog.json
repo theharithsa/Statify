@@ -162,6 +162,7 @@
         "site/guides/privacy.html",
         "site/guides/product.html",
         "site/guides/technical.html",
+        "site/guides/learning.html",
         "site/good-things.json",
         "site/journey.css",
         "site/journey.js",
@@ -195,7 +196,7 @@
         "node qa/usage.cjs"
       ],
       "continuation": "skills/service-website/continuation.md",
-      "lastReviewedRevision": "cefef32360a355bff5f6d4fe8259875b06b82e7f"
+      "lastReviewedRevision": "91c4c5ba0788067ae86cef44c6b418402014c499"
     }
   ]
 }

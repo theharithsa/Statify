@@ -95,7 +95,7 @@ class PublicDocsTests(unittest.TestCase):
                 output = Path(scratch) / str(hosting)
                 build(ROOT, output, hosting=hosting, publish_for='theharithsa/statify')
                 for name, phrases in {
-                    'product': ['50 registered accounts', 'Skip for now', 'Only words you keep are saved',
+                    'product': ['50 registered accounts', 'Skip for now', 'Earlier builds have no recovery window',
                                 'Report this thought', 'privacy.html#presence'],
                     'learning': ['Use these categories', 'every third edition', 'no longer learns'],
                     'technical': ['pausePresence', 'without joining', 'no news'],
@@ -140,6 +140,33 @@ class PublicDocsTests(unittest.TestCase):
                                'One wise line', 'full page', 'Some thoughts stand alone', 'all 160 active thoughts', 'butterfly'):
                     self.assertIn(phrase, guide)
 
+    def test_build_19_backup_widget_and_location_boundaries_in_both_packages(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            for hosting in (True, False):
+                out = Path(scratch) / str(hosting)
+                build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
+                for page, terms in {
+                    'index': ('docs/privacy.html#writing-backup', 'docs/product.html#widgets'),
+                    'docs/product': ('Android 0.10.0 (19)', 'Check location', 'id="backup"',
+                                     'Settings → Writing &amp; backup', 'id="widgets"', 'Days here',
+                                     'And you?', 'All in one', 'exact thought', 'withdrawn', '24 hours'),
+                    'docs/privacy': ('Version 4 · 25 December 2026', 'Build 19 requires version 4',
+                                     'id="writing-backup"', 'Backup starts off', 'end-to-end encrypted',
+                                     'backup size, revision and request times', 'recovery key offline',
+                                     'Access ends after 24 hours', 'removal from storage can take longer',
+                                     'delete the backup or your account', 'id="widgets"', 'adds no visit',
+                                     'AI to help draft and review', 'We don’t record your screen'),
+                    'docs/settings': ('Writing &amp; backup', 'rotate the key', 'Home screen widgets'),
+                    'docs/technical': ('reportEdition', 'pauseHistory', 'Firestore', '30 seconds',
+                                       'https://statify.today/library.json', '24-hour recovery area'),
+                }.items():
+                    html = (out / f'{page}.html').read_text(encoding='utf-8')
+                    for term in terms:
+                        self.assertIn(term, html, f'{page} needs {term}')
+                    for stale in ('We never upload your words', 'You cannot recover your writing',
+                                  'upcoming Android build 14', 'Written and checked by AI'):
+                        self.assertNotIn(stale, html)
+
     def test_build_17_city_writing_and_photo_in_both_signed_out_guides(self):
         with tempfile.TemporaryDirectory() as scratch:
             for hosting in (True, False):
@@ -150,7 +177,7 @@ class PublicDocsTests(unittest.TestCase):
                                 'privacy.html#city-and-photo', 'status bar', 'Animate artwork',
                                 'Profile → Saved → Writing', 'Read writing', 'Edit writing',
                                 '2 am on Friday', 'Older notes', 'Timeline', 'Calendar'),
-                    'privacy': ('Version 3 · 25 December 2026', 'id="city-and-photo"', 'product.html#city',
+                    'privacy': ('Version 4 · 25 December 2026', 'id="city-and-photo"', 'product.html#city',
                                 'directly from Google', 'thumbnail in memory', 'your network address',
                                 'only the selected city identifier', 'no device coordinates',
                                 'Profile → Saved → Writing', 'product.html#saved', 'first local save'),
@@ -175,7 +202,7 @@ class PublicDocsTests(unittest.TestCase):
                 for anchor in ('policy-notes', 'sources', 'report', 'one-good-thing', 'analytics',
                                'on-device', 'support', 'presence', 'delete-account', 'contact'):
                     self.assertEqual(policy.count(f'id="{anchor}"'), 1)
-                for term in ('Version 3 · 25 December 2026', '1 to 7 January 2027', '18 and over',
+                for term in ('Version 4 · 25 December 2026', '1 to 7 January 2027', '18 and over',
                              'medical or religious advice', 'without signing in', 'Agree and continue',
                              'Don’t agree', 'Declining alone deletes nothing', 'earlier versions',
                              'Your private writing stays on this phone', 'no account ID, city',
@@ -233,7 +260,7 @@ class PublicDocsTests(unittest.TestCase):
             policy = (output / 'docs/privacy.html').read_text(encoding='utf-8')
             settings = (output / 'docs/settings.html').read_text(encoding='utf-8')
             for phrase in ('id="cloud-history"', 'id="on-device"', 'id="presence"', '48 hours', 'Cloud history starts off',
-                           '365 days', '31 recorded days', 'We never upload your words',
+                           '365 days', '31 recorded days', 'Cloud history never includes your words',
                            '24 hours', 'seven days', '30 days', 'lock screen',
                            'Delete%20my%20Statify%20cloud%20history', 'Sync interests', 'GDELT',
                            'Open-Meteo', 'Gemini', 'Optional learning', '0.4.1', '0.5.0'):

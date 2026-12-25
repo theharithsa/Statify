@@ -1,3 +1,9 @@
+## Website 0.7.0 and Android build 19 · 25 December 2026
+
+[Issue #58](https://github.com/theharithsa/statify/issues/58) follows [website 0.6.6](https://github.com/theharithsa/statify/commit/91c4c5ba0788067ae86cef44c6b418402014c499). The homepage, guides, settings, learning and privacy text cover Android 0.10.0 (19), agreement 4, optional backup, local recovery, widgets and city recovery. The [Hosting guide](../../docs/firebase-hosting.md#android-build-19-and-the-website) distinguishes the public library and the two existing service calls. No Hosting rewrite, public library or analytics changes.
+
+Both local packages passed 16 public guide tests. Six Chromium checks passed the [guide walkthrough](../../docs/preview-checks.md#android-build-19-guides) at 320, 390 and 1280 px with no external, API or reading downloads. Check the published revision, Android settings and agreement, Play form and device flows separately. These results do not establish deployment or app behaviour.
+
 ## Android 0.8.1 (17) guides · 25 December 2026
 
 [Issue #56](https://github.com/theharithsa/statify/issues/56) builds on [website #55](https://github.com/theharithsa/statify/commit/cefef32360a355bff5f6d4fe8259875b06b82e7f). Follow the [build 17 guide checks](../../docs/preview-checks.md#android-build-17-guides). Library version 4 pairs each of the 160 active thoughts with its own reviewed explanation. All 59 earlier pairs are unchanged. The 101 additions passed a separate editorial review. Sensitive editions and withdrawn reflections still omit the explanation. Compare both live domains with the validated JSON and the Android assets. Retain the seven morning items, eleven wisdom entries, retirement flags and version history. Policy version 3 is unchanged. The guides explain what the city lookup sends, the Google image request and in-memory photo, and how to find a note by its first save date. Keep app verification separate from public guide and deployment checks.

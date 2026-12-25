@@ -55,6 +55,12 @@ The [standalone page](../site/motion-studio.html) uses a static rewrite at `/mot
 
 After an approved release, verify that `https://statify.today/motion-studio` serves the exact revision alongside the home page and guides. Test the [browser paths](preview-checks.md#motion-studio) without real writing. Keep the original design study and review notes outside the site.
 
+## Android build 19 and the website
+
+[Issue #58](https://github.com/theharithsa/statify/issues/58) keeps all 14 named routes. The signed Android application uses a separate operation on `/api/pauseHistory` for encrypted writing backup. It receives reviewed Firestore explanations alongside the hidden-item response from `/api/reportEdition`. Keep the existing account and app checks, private response headers and the original public `/library.json` path. The preview and guides do not call either API or handle keys. Never use personal writing to test them.
+
+Before admitting testers, verify the [version 4 policy](../site/guides/privacy.html#writing-backup) and [guide links](preview-checks.md#android-build-19-guides) at the actual deployed revision. Check the Android notice, Play disclosures, signed-in backup lifecycle, key rotation, removal, update and offline behaviour independently. A static website check cannot establish those outcomes. A rollback must keep the policy accessible to build 19 readers and retain the routes installed clients use.
+
 ## Shared pause route for Android
 
 Before publishing, deploy the authenticated `pausePresence` callable in `us-central1`. Verify both Firestore expiry policies and the publisher’s service-level lookup on `pausepresence`. The exact `/api/pausePresence` rewrite preserves authentication checks and the existing no-store header. Keep the previous 13 paths, including `readArticle` and `recordEvent`, for installed clients. The website sample has no join button and does not call this route. Builds 11 and 13 require a tap. In build 14 an online opening after policy version 3 agreement and sign-in requests a join. Confirm the [signed-out policy](../site/guides/privacy.html#presence), app notice and Play disclosures before shipping the new behaviour.
