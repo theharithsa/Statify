@@ -47,6 +47,8 @@ class PublicLibraryTests(unittest.TestCase):
                 library.validate(encode({**self.packet, key: value}))
         for kind, field, value in [('thoughts', 'reviewed', False), ('thoughts', 'slots', [True]),
                                    ('thoughts', 'id', 'wrong-001'), ('thoughts', 'extra', 'tracking'),
+                                   ('thoughts', 'text', '🌤' * 161), ('wisdom', 'line', 'a' * 4001),
+                                   ('mornings', 'title', 'x' * 91), ('mornings', 'text', 'short'),
                                    ('wisdom', 'sourceUrl', 'https://archive.org.invalid/x'),
                                    ('wisdom', 'explanation', '<script>'), ('mornings', 'date', '2027-02-29'),
                                    ('mornings', 'url', 'https://science.nasa.gov/x?reader=1')]:
@@ -59,6 +61,16 @@ class PublicLibraryTests(unittest.TestCase):
         candidate['reflections']['life-004']['reviewed'] = False
         with self.assertRaises(ValueError):
             library.validate(encode(candidate))
+
+    def test_reflection_structure_matches_android_reader(self):
+        entry = self.packet['reflections']['life-004']
+        for value in ('One paragraph?', 'Two.\n\n\nThree?', 'One.\n\nTwo.', 'One?\n\nTwo?',
+                      'x ' * 200 + 'x\n\nwhy?', '🌤' * 2500 + '\n\nWhy?'):
+            entry['reflection'] = value
+            with self.assertRaises(ValueError):
+                library.validate(encode(self.packet))
+        entry['reflection'] = 'A short paragraph.\n\nOne question?'
+        library.validate(encode(self.packet))
 
     def test_corrections_and_withdrawals_require_a_higher_version(self):
         old = self.packet

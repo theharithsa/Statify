@@ -15,6 +15,8 @@ Keep Android 0.5.0 (11) instructions alongside the 0.6.1 (13) test for adults. E
 
 ## Public reading library and website controls
 
+Check Android field limits and reflection structure before a correction. A reflection uses at least two paragraphs, one blank line between them, up to 200 words and one closing question. A malformed row can invalidate the whole update.
+
 Use [the reading release procedure](../../docs/firebase-hosting.md#reading-library) when changing the [shared library](../../site/library.json). Keep prior IDs and retired lines. Every change advances the top-level version and both Library batch receipts. Distinguish a withdrawal in the shared catalog from the independent morning feed switch.
 
 Follow [the website analytics boundary](../../docs/usage.md). Only the canonical home and studio can load a measurement frame after explicit opt-in. Keep guides and support unmeasured. Test the isolated frame and withdrawal with [the local browser suite](../../qa/usage.cjs). No third-party script can run in the editor. Never expose free text, action targets, identifiers or URLs in messages.

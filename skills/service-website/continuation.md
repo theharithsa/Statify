@@ -2,7 +2,7 @@
 
 [Issue #46](https://github.com/theharithsa/statify/issues/46) builds on [website #45](https://github.com/theharithsa/statify/pull/45) at `e497dde72360c6c06dd85909752c733b909a2a13`. The [walkthrough](../../docs/preview-checks.md#reading-library-and-website-privacy) covers the local package and browser checks. The [library](../../docs/firebase-hosting.md#reading-library) and two verdict paths remain independent of the [optional website measurement](../../docs/usage.md).
 
-All 109 local tests, Ruff and both package checks passed. The tests covered increasing versions, preserved identities, hidden records, canonical bytes, rejection of stale bot responses and opt-in isolation. No cloud deployment or live telemetry is established by these tests. Confirm the deployed revision, content bytes, revalidation, signed-in Android behaviour, private judge permissions and the separate receiver before reporting those as verified.
+All 110 local tests, Ruff and both package checks passed. The tests covered increasing versions, Android field lengths and reflection paragraphs, preserved identities, hidden records, canonical bytes, rejection of stale bot responses and opt-in isolation. No cloud deployment or live telemetry is established by these tests. Confirm the deployed revision, content bytes, revalidation, signed-in Android behaviour, private judge permissions and the separate receiver before reporting those as verified.
 
 ## Android 0.6.0 test guides · 25 December 2026
 

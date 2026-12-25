@@ -35,6 +35,16 @@ def text(value):
             and all(c == '\n' or c.isprintable() and c not in '<>' for c in value))
 
 
+def field(value, limit):
+    # Android's String.length() counts UTF-16 code units, including both surrogate halves.
+    return text(value) and len(value.encode('utf-16-le')) <= limit * 2
+
+
+def reflection(value):
+    return (field(value, 5000) and value.count('?') == 1 and value.endswith('?')
+            and len(value.split()) <= 200 and '\n\n' in value and '\n\n\n' not in value)
+
+
 def link(value, hosts):
     url = urlsplit(value)
     return (url.scheme == 'https' and url.netloc in hosts and url.path.startswith('/')
@@ -72,7 +82,7 @@ def validate(raw):
         cat, slots = item['category'], item['slots']
         require(text(cat) and cat in lib['categories']
                 and re.fullmatch(re.escape(cat) + '-[0-9]{3,6}', item['id'])
-                and text(item['text']) and item['reviewed'] is True
+                and field(item['text'], 320) and item['reviewed'] is True
                 and type(item['active']) is bool and isinstance(slots, list) and slots
                 and all(type(s) is int and 0 <= s <= 3 for s in slots)
                 and len(set(slots)) == len(slots)
@@ -87,13 +97,13 @@ def validate(raw):
     for key, entry in packet['reflections'].items():
         require(key in thoughts and isinstance(entry, dict) and set(entry) == {
             'thought', 'reflection', 'reviewed'} and entry['reviewed'] is True
-            and text(entry['reflection']) and entry['thought'] == thoughts[key]['text'],
+            and reflection(entry['reflection']) and entry['thought'] == thoughts[key]['text'],
             'reflection must match its reviewed thought')
         possible.add('reflection:' + key)
     traditions = Counter()
     seeds = {}
     for item in rows(packet['wisdom'], WISDOM, 'wisdom'):
-        require(all(text(item[k]) for k in WISDOM - {'year'})
+        require(all(field(item[k], 4000) for k in WISDOM - {'year'})
                 and type(item['year']) is int and 0 < item['year'] <= 2026
                 and item['art'] in ART and link(item['sourceUrl'], WISDOM_HOSTS)
                 and re.fullmatch('wisdom-' + item['art'] + '(?:-[a-f0-9]{16})?', item['id']),
@@ -110,6 +120,8 @@ def validate(raw):
     for item in rows(packet['mornings'], NEWS, 'morning'):
         require(all(text(item[k]) for k in NEWS) and link(item['url'], NEWS_HOSTS)
                 and item['interest'] in ('science', 'nature', 'people')
+                and len(item['title']) <= 90 and 20 <= len(item['text']) <= 420
+                and '\n' not in item['title'] + item['text']
                 and date.fromisoformat(item['date']).isoformat() == item['date']
                 and item['date'] not in days, 'invalid morning')
         days.add(item['date'])
