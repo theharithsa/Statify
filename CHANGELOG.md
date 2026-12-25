@@ -14,9 +14,11 @@
 
 ### Added
 
-- [Issue #40](https://github.com/theharithsa/statify/issues/40) adds a synchronous bot verdict and an optional One good thing download, disabled by default. Firebase Hosting checks the exact daily file and its no-store policy. The app and privacy guides explain the proposed opt-in and AI-assisted summaries. Android 0.5.0 is unchanged.
+- [Issue #40](https://github.com/theharithsa/statify/issues/40) adds a synchronous bot verdict and an optional One good thing download, disabled by default. Firebase Hosting checks the exact daily file and its no-store policy. The initial public file remains empty. Android 0.5.0 is unchanged.
 
 ### Changed
+
+- [Issue #42](https://github.com/theharithsa/statify/issues/42) adds version 1 of the policy notes, dated 25 December 2026, for the proposed January test. The guides distinguish the default closed daily card from optional usage counts, preserve the existing deletion paths and explain how to report a content mistake.
 
 - [Issue 10](https://github.com/theharithsa/statify/issues/10) updates the Android 0.4.0 beta guides for two daily thoughts, optional nearby reporting, shared briefs and publisher links. The preview now uses morning and evening artwork and includes an edition without a story.
 - Added directions for private lines, device saves and optional cloud history, including what gets deleted by each control. Updated the privacy policy and kept the support, account deletion and learning removal links.

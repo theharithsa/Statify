@@ -12,7 +12,7 @@ The guides cover Android 0.5.0 (11). Check your version in Settings. If you’re
 | [Backend design](https://statify.today/docs/technical.html) | Follow the 6 am and 6 pm schedule, category selection and optional participation |
 | [Learning and data](https://statify.today/docs/learning.html) | Choose categories and remove earlier learned preferences |
 | [Settings](https://statify.today/docs/settings.html) | Change notifications, the on-device archive, cloud history and prior preferences independently |
-| [Privacy](https://statify.today/docs/privacy.html) | See retention periods, [erase cloud history](https://statify.today/docs/privacy.html#cloud-history) or [delete an account](https://statify.today/docs/privacy.html#delete-account) |
+| [Privacy and policy notes](https://statify.today/docs/privacy.html) | Review the proposed January test, check retention periods, [erase cloud history](https://statify.today/docs/privacy.html#cloud-history) or [delete an account](https://statify.today/docs/privacy.html#delete-account) |
 
 The homepage lets you switch editions, try six thought categories, write privately and preview Story, Portrait and Square exports. The [Motion Studio](https://statify.today/motion-studio) has separate controls for the light, wings, sky and grain.
 

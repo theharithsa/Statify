@@ -157,6 +157,9 @@
       ],
       "entrypoints": [
         "site/index.html",
+        "site/guides/privacy.html",
+        "site/guides/product.html",
+        "site/guides/technical.html",
         "site/good-things.json",
         "site/journey.css",
         "site/journey.js",
@@ -178,10 +181,11 @@
       ],
       "testCommands": [
         "python3.12 scripts/build_public_docs.py --hosting --publish-for theharithsa/statify",
-        "PYTHON=python3.12 sh scripts/check.sh"
+        "PYTHON=python3.12 sh scripts/check.sh",
+        "python3.12 -m unittest discover -s tests -p 'test_public_docs.py'"
       ],
       "continuation": "skills/service-website/continuation.md",
-      "lastReviewedRevision": "19f423d6b7f1498ca2ef96dec9a2e60e3139443b"
+      "lastReviewedRevision": "c0fd16dd60a5646d682ecb278838c44efb7adf1d"
     }
   ]
 }

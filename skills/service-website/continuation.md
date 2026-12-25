@@ -1,10 +1,16 @@
+## Policy notes · 25 December 2026
+
+[Issue #42](https://github.com/theharithsa/statify/issues/42) builds on website [draft #41](https://github.com/theharithsa/statify/pull/41) at `c0fd16dd60a5646d682ecb278838c44efb7adf1d`. Version 1 extends the existing signed-out privacy guide. The January test uses one default closed card and a separate, explicit choice for analytics. The site neither enables collection nor publishes content by itself. Keep the empty disabled file unchanged. Preserve the support, deletion, cloud history, learning and count anchors.
+
+All 99 foundation tests, Ruff and diff whitespace checks passed. The local [reader walkthrough](../../docs/preview-checks.md#january-policy-notes) and public guide regression tests covered both packages. Compare the final Android version and date, review records, consent behaviour, signed-build network evidence, store listing and Play disclosures before release. Recheck signed-out links on the deployed site after approval. Legal review is pending before public launch.
+
 ## One good thing · 25 December 2026
 
 [Issue #40](https://github.com/theharithsa/statify/issues/40) adds a synchronous, keyless bot check. Seven local workflow tests passed using a fake HTTP transport, including refusal of forks and stale verdicts. Keep the live identity and required check setup for separately approved verification.
 
 Good things batch: empty
 
-Reviewed from `19f423d6b7f1498ca2ef96dec9a2e60e3139443b`. The [public file](../../site/good-things.json) starts disabled. The guides distinguish the planned opt-in download from Android 0.5.0. Test Hosting and Pages separately. Keep delivery disabled through the dry run. Before activation verify the private judge, the exact deployed file, Android consent and saved copies, and the updated Play data safety declaration. Follow the [emergency procedure](../../docs/firebase-hosting.md#one-good-thing) to suspend new cards.
+Reviewed from `19f423d6b7f1498ca2ef96dec9a2e60e3139443b`. The [public file](../../site/good-things.json) starts disabled. The initial opt-in download proposal for Android 0.5.0’s successor is superseded by the January policy notes above. Test Hosting and Pages separately. Keep delivery disabled through the dry run. Before activation verify the private judge, the exact deployed file, Android consent and saved copies, and the updated Play data safety declaration. Follow the [emergency procedure](../../docs/firebase-hosting.md#one-good-thing) to suspend new cards.
 
 ## Android reader companion · 25 December 2026
 
