@@ -7,6 +7,10 @@ description: Maintain the Statify preview, guides and approved Android design as
 
 The repository owner `theharithsa` maintains the public site at statify.today. Read the [catalog](../catalog.json), [continuation](continuation.md) and [service contract](../../.agents/skills/app-launchpad/references/services.md). The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own release process.
 
+## Optional preview counts
+
+Use the [approved controls](../../docs/usage.md#preview-controls-and-startup). Both sample selectors and the history arrows report a generic preview action. Group all four Studio effects under motion. Keep category selections, writing, reactions, saved content, sharing, feedback, help and policy links outside the list. Verify keyboard and pointer input, a fresh opt-in and withdrawal during startup. Never queue event objects, URLs, values or element text.
+
 ## Public policy notes
 
 Use one signed-out `/docs/privacy.html` page. [The guide data](../../docs/public-guides.json) supplies its version, date and privacy details. [The policy fragment](../../site/guides/privacy.html) holds the agreement, source disclosures and public anchors. Keep the Android link, report address, deletion and contact anchors stable. Change the agreement version only for a change in meaning. Coordinate that version and visible date with the app, age guidance, store listing and Play data safety answers before release.

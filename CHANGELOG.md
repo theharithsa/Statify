@@ -1,5 +1,10 @@
 # Statify website changelog
 
+## 0.9.1 · 26 December 2026
+
+- [Issue #72](https://github.com/theharithsa/statify/issues/72) covers the lower edition controls, sample history navigation and four Motion Studio effects with existing [optional analytics](docs/usage.md) labels. No effect setting, sample choice or writing is sent.
+- After opt-in, up to 11 early actions can wait in memory while the receiver loads. Opting out or leaving the page clears them. The [browser checks](qa/usage.cjs) exercise a slow connection, withdrawal and a fresh start.
+
 ## 0.9.0 · 26 December 2026
 
 - [Issue #70](https://github.com/theharithsa/statify/issues/70) adds a [closed test walkthrough](site/index.html#closed-test) with the Google Group, Play opt-in and official store badge. It explains the limit of 100 unique accounts and how to share private feedback.

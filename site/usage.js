@@ -14,6 +14,9 @@
     ['/motion-studio', 'studio'], ['/motion-studio.html', 'studio']]);
   const page = pages.get(location.pathname);
   let frame, ready = false, enabled = false;
+  // The isolated receiver buffers 12 actions while its script loads. Reserve
+  // the first for the page view. Hold only fixed labels for the current frame.
+  const early = [];
   // No preference, including a storage reset or an older default-on value, means off.
   let pending = false, channel;
   try { pending = sessionStorage.getItem(key) === 'off'; } catch {}
@@ -48,12 +51,17 @@
   }
   function stop() {
     ready = false;
+    early.length = 0;
     frame?.remove();
     frame = null;
   }
   function send(action) {
-    if (!enabled || !ready) return;
+    if (!enabled || !frame) return;
     if (preference() !== 'on') return update();
+    if (!ready) {
+      if (early.length < 11) early.push(action);
+      return;
+    }
     frame?.contentWindow?.postMessage({page, action}, host);
   }
   function update(state = preference()) {
@@ -83,6 +91,7 @@
     if (e.origin !== host || !frame || e.source !== frame.contentWindow || ready || e.data !== 'ready') return;
     ready = true;
     send('page_view');
+    early.splice(0).forEach(send);
   });
   // If even removal is denied, share the withdrawal with other open tabs.
   // Keep it across page restores and try to persist it once storage recovers.
@@ -109,19 +118,24 @@
     }
     update();
   });
+  // Only public sample controls. Never read labels, button values or chosen effects.
+  const preview = page === 'studio' ? '#morning,#evening'
+    : '.clock,#switcher button,#today .times button,.previous .pager button';
+  const motion = page === 'studio' ? '#motion,.effects button[data-effect]' : '#motion';
   document.addEventListener('click', e => {
-    const action = e.target.closest?.('#theme,#motion,#again,#morning,#evening,.clock,#switcher button,.tour a,.see-preview,.enter,.android-link,#beta-group,#beta-enrol,.play-badge');
-    if (!action || !e.isTrusted) return;
-    if (action.matches('#theme')) send('theme_changed');
-    else if (action.matches('#motion')) send('motion_changed');
-    else if (action.matches('#again')) send('intro_replayed');
-    else if (action.matches('.tour a,.see-preview')) send('navigation');
+    if (!e.isTrusted || !enabled || !page) return;
+    const match = selector => e.target.closest?.(selector);
+    if (match('#theme')) send('theme_changed');
+    else if (match(motion)) send('motion_changed');
+    else if (match('#again')) send('intro_replayed');
+    else if (match(preview)) send('edition_preview');
+    else if (match('.tour a,.see-preview,#today .earlier,.previous .back')) send('navigation');
     // Count link activations only, never claim that someone joined or installed.
-    else if (action.matches('.enter,.android-link')) send('test_steps');
-    else if (action.matches('#beta-group')) send('group_link');
-    else if (action.matches('#beta-enrol')) send('opt_in_link');
-    else if (action.matches('.play-badge')) send('store_link');
-    else send('edition_preview');
+    else if (page !== 'home') return;
+    else if (match('.enter,.android-link')) send('test_steps');
+    else if (match('#beta-group')) send('group_link');
+    else if (match('#beta-enrol')) send('opt_in_link');
+    else if (match('.play-badge')) send('store_link');
   });
   addEventListener('storage', e => { if (!e.key || e.key === key || e.key === configured) update(); });
   addEventListener('pagehide', stop);

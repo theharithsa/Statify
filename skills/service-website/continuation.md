@@ -1,3 +1,7 @@
+## Preview controls · 0.9.1 · 26 December 2026
+
+[Issue #72](https://github.com/theharithsa/statify/issues/72) follows [website 0.9.0](https://github.com/theharithsa/statify/commit/0d56051b02e8a8bdbaa7bbe66350b09b5118343b). Cover the public edition controls, sample history and four Studio effects with the [existing labels](../../docs/usage.md#preview-controls-and-startup). Verify the consent switch, private exclusions and Android testing links. Retain the same policy and public library.
+
 ## Closed test and Android 23 · 26 December 2026
 
 [Issue #70](https://github.com/theharithsa/statify/issues/70) follows [website 0.8.1](https://github.com/theharithsa/statify/commit/2d9205b16727c35ca798651d8b5a77b996190adc). Use [the public walkthrough](../../docs/preview-checks.md#android-build-23-guides) to verify both packages. Keep actual Play availability separate from external link checks. Review agreement 6 and the signed-out sync controls before app delivery. Preserve existing library and backup availability for builds 20–22.
