@@ -17,7 +17,7 @@ Keep Android 0.5.0 (11) instructions alongside the 0.6.1 (13) test for adults. E
 
 Protect the live catalog using the [reader comparison](../../qa/compare_readers.py) and the [publishing sequence](../../docs/firebase-hosting.md#reading-library). Preserve the seven morning identities and Gentle entries. Use a hidden key for withdrawals. A verse correction or addition requires an independently verified service pin before publication. Keep the signed release’s limits on thoughts, reflection text, wisdom, and minimum rotation coverage. Check history on manual releases too.
 
-Library version 2 contains six reflections. Verify that each approved text still opens only with its matching thought, survives an offline restart and disappears on withdrawal. No reflection is expected on the other thoughts. Keep any unreviewed or held draft out of this file.
+Library version 3 contains 59 reflections. Keep all six earlier pairs intact. Check the exact active thought ID, wording, slots and editorial decision before adding a new pair. A reviewed reflection on a Gentle thought must never relax the separate restrictions on sensitive editions. Verify that each approved text still opens only with its matching thought, survives an offline restart and disappears on withdrawal. No reflection is expected on the other thoughts. Keep any unreviewed or held draft out of this file.
 
 Check Android field limits and reflection structure before a correction. A reflection uses at least two paragraphs, one blank line between them, up to 200 words and one closing question. A malformed row can invalidate the whole update.
 
@@ -31,7 +31,7 @@ Follow the [verdict and recovery steps](../../docs/firebase-hosting.md#required-
 
 Good things batch: empty
 
-Library batch: 2 / 171 / 11
+Library batch: 3 / 171 / 11
 
 Keep the [daily file](../../site/good-things.json) independent of the website preview. Include no account data, interests selected by readers, private writing or tracking parameters. Check the [publishing and emergency instructions](../../docs/firebase-hosting.md#one-good-thing) before changing the switch. Only a human may change `enabled`. The bot replaces items and the single batch line here and in [continuation](continuation.md). Leave both lines identical. Review the app guide and privacy section when the Android release changes.
 

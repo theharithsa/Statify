@@ -1,3 +1,7 @@
+## Reflection review · 25 December 2026
+
+[Issue #52](https://github.com/theharithsa/statify/issues/52) follows [library version 2](https://github.com/theharithsa/statify/releases/tag/v0.6.3). Of 93 drafts, 53 passed both reviews. The 40 holds stay outside the public repository. No changes to existing pairs, thoughts, withdrawal IDs, source passages or news. Recheck Android’s previous and cold paths, every report ID and both Hosting domains. A cached reader may need five minutes to refresh.
+
 ## Five reflections · 25 December 2026
 
 [Issue #50](https://github.com/theharithsa/statify/issues/50) follows [the compatibility change](https://github.com/theharithsa/statify/pull/49) at `19f3e4b5757e6332591703236335d3f1e360f8ce`. Version 2 leaves the original reflection, thoughts, seven mornings and eleven wisdom readings untouched. The five additions passed a writing review and a separate cold read. Only the reviewed words belong in the public library. Test the version change from the packaged seed, offline restoration and report validation before release. Confirm the exact published file from both origins. Keep certified-device testing separate from offline validation.
@@ -30,7 +34,7 @@ All 99 foundation tests, Ruff and diff whitespace checks passed. The local [read
 
 Good things batch: empty
 
-Library batch: 2 / 171 / 11
+Library batch: 3 / 171 / 11
 
 Reviewed from `19f423d6b7f1498ca2ef96dec9a2e60e3139443b`. The [public file](../../site/good-things.json) starts disabled. The initial opt-in download proposal for Android 0.5.0’s successor is superseded by the January policy notes above. Test Hosting and Pages separately. Keep delivery disabled through the dry run. Before activation verify the private judge, the exact deployed file, Android consent and saved copies, and the updated Play data safety declaration. Follow the [emergency procedure](../../docs/firebase-hosting.md#one-good-thing) to suspend new cards.
 
