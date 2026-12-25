@@ -35,7 +35,7 @@ Keep [Writing](../../site/guides/product.html#saved) separate from a saved thoug
 
 Protect the live catalog using the [reader comparison](../../qa/compare_readers.py) and the [publishing sequence](../../docs/firebase-hosting.md#reading-library). Preserve the seven morning identities and Gentle entries. Use a hidden key for withdrawals. A verse correction or addition requires an independently verified service pin before publication. Keep the signed release’s limits on thoughts, reflection text, wisdom, and minimum rotation coverage. Check history on manual releases too.
 
-Library version 4 pairs each of the 160 active thoughts with its own reviewed explanation. All 59 earlier pairs are unchanged. The 101 additions passed a separate editorial review. Sensitive editions and withdrawn reflections still omit the explanation. Check the exact active thought ID, wording, slots and editorial decision before adding a new pair. A reviewed reflection on a Gentle thought must never relax the separate restrictions on sensitive editions. Verify that each approved text still opens only with its matching thought, survives an offline restart and disappears on withdrawal. The 11 retired thoughts stay retired. Keep any unreviewed or held draft out of this file.
+Library 5 retains all 160 active thought IDs. It changes 49 explanations, with passages from 17 authors. Keep existing text for the other 111. For each new passage, compare the words with the cited edition, check the speaker and context and credit the author, work and any translator. Keep the editorial decisions and source evidence outside the app. Match every Android book link to the same approved words before publishing the Firestore revision. Sensitive editions and withdrawn reflections still omit the explanation. Check the exact active thought ID, wording, slots and editorial decision before adding a new pair. A reviewed reflection on a Gentle thought must never relax the separate restrictions on sensitive editions. Verify that each approved text still opens only with its matching thought, survives an offline restart and disappears on withdrawal. The 11 retired thoughts stay retired. Keep any unreviewed or held draft out of this file.
 
 Check Android field limits and reflection structure before a correction. A reflection uses at least two paragraphs, one blank line between them, up to 200 words and one closing question. A malformed row can invalidate the whole update.
 
@@ -49,7 +49,7 @@ Follow the [verdict and recovery steps](../../docs/firebase-hosting.md#required-
 
 Good things batch: empty
 
-Library batch: 4 / 171 / 11
+Library batch: 5 / 171 / 11
 
 Keep the [daily file](../../site/good-things.json) independent of the website preview. Include no account data, interests selected by readers, private writing or tracking parameters. Check the [publishing and emergency instructions](../../docs/firebase-hosting.md#one-good-thing) before changing the switch. Only a human may change `enabled`. The bot replaces items and the single batch line here and in [continuation](continuation.md). Leave both lines identical. Review the app guide and privacy section when the Android release changes.
 

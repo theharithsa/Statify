@@ -1,5 +1,10 @@
 # Statify website changelog
 
+## 0.7.2 · 26 December 2026
+
+- [Issue #62](https://github.com/theharithsa/statify/issues/62) updates 49 explanations in reading library 5. Each pairs the same thought with a passage, its source, a plain-language explanation and a question. The 111 other explanations keep their previous wording.
+- No changes to the 160 thoughts, morning stories, wisdom readings, sharing, privacy choices or backup availability.
+
 ## 0.7.1 · 25 December 2026
 
 - [Issue #60](https://github.com/theharithsa/statify/issues/60) distinguishes the Android 0.10.1 (20) closed test from the 0.10.0 (19) internal test. New encrypted backup setup is paused in build 20 pending a signed-in restore check.

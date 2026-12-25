@@ -4,6 +4,8 @@ Statify offers a thought each morning and evening. The Android beta includes pri
 
 ## Public reading library
 
+Library 5 adds short passages from 17 authors to 49 explanations. Each has four short paragraphs and names the work, and Android builds 19 and 20 can open the source when the matching online revision arrives. The other 111 explanations stay as they were.
+
 Android builds 13 and later check the [shared library](site/library.json) for corrections and withdrawals. The [hosting guide](docs/firebase-hosting.md#reading-library) explains release checks and recovery. In Android build 19, the hidden-item check also delivers reviewed explanations from Firestore. Updating these readings does not require uploading an app bundle. [Optional website analytics](docs/usage.md) starts off and runs separately from the writing preview.
 
 ## Android beta
