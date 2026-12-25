@@ -69,6 +69,12 @@ For [issue #58](https://github.com/theharithsa/statify/issues/58), build both [w
 
 Read the four widget controls, the delayed tap and withdrawal behaviour, day counting, writing privacy and the Android settings recovery path. Check that the website stays signed out and requests no location, writing, keys or app data. At 320 px disable scripts. At 390 px use the dark scheme. At desktop width check the layout and navigation. Enlarge policy text to 200% and verify no horizontal scroll. Check Android and the live site separately.
 
+## Android build 22 guides
+
+For [issue #66](https://github.com/theharithsa/statify/issues/66), build both [public packages](firebase-hosting.md#check-a-change). Compare with [the Android change](https://github.com/theharithsa/statify-mobile-android/issues/60). At 320 px with scripts off, 390 px in dark mode and 1280 px on desktop, start at the homepage. Open **How to sync saved readings**. Use the keyboard to reach the privacy details and return. Check agreement 5 dated 26 December 2026, off by default on each phone, possible disclosure of beliefs, account-wide deletion, offline retry and retained phone bookmarks. Navigate to Settings, technical details and the Android guide. Enlarge text to 200% and check for horizontal overflow. The pages must make no outside requests or Android calls.
+
+Follow **Check for updated readings** and **Find a saved thought or your writing**. Confirm that **Check for updates** leaves the edition in place and no step lists every available thought. Keep **Read reflection** separate from **Read writing** and retain [backup recovery instructions](../site/guides/product.html#backup). Confirm that the cloud history, writing and analytics choices stay separate. Check actual account deletion, signed-in sync, both live domains, the app notice and Play disclosures independently.
+
 ## Android build 21 guides
 
 For [issue #64](https://github.com/theharithsa/statify/issues/64), compare both public packages with [Android PR #59](https://github.com/theharithsa/statify-mobile-android/pull/59). At 320, 390 and 1280 px follow the guide links for city suggestions, **Reading library** and **Saved**. Check that offline reading leaves Today in place, updated explanations can keep the same first line, and a sensitive or withdrawn explanation can leave a saved line alone. Verify that the signed-out guides make no outside requests.

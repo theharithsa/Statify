@@ -1,5 +1,11 @@
 # Statify website changelog
 
+## 0.8.0 · 26 December 2026
+
+- [Issue #66](https://github.com/theharithsa/statify/issues/66) updates the website for [Android 0.11.0 (22)](https://github.com/theharithsa/statify-mobile-android/issues/60). Settings offers one **Check for updates** button. Readers can still open a matching reflection from Today or Saved.
+- [Agreement 5](site/guides/privacy.html#saved-sync) explains optional bookmark sync, including existing saves, belief-related information, the separate choice on each phone and account-wide removal. The guides cover troubleshooting and distinguish bookmarks from private writing, Cloud history and analytics. New writing backup setup remains paused.
+- Library 6 adds 111 reviewed book reflections to the previous 49. The thought text, IDs, retired entries, morning stories and wisdom remain unchanged.
+
 ## 0.7.3 · 26 December 2026
 
 - [Issue #64](https://github.com/theharithsa/statify/issues/64) updates the guides for [Android 0.10.2 (21)](https://github.com/theharithsa/statify-mobile-android/pull/59). Readers can find book reflections offline, reopen the explanation for a saved thought and check nearby city suggestions.

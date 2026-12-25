@@ -4,22 +4,24 @@ Statify offers a thought each morning and evening. The Android beta includes pri
 
 ## Public reading library
 
-Library 5 adds short passages from 17 authors to 49 explanations. Each has four short paragraphs and names the work, and Android builds 19 and 20 can open the source when the matching online revision arrives. Build 21 makes these [book reflections](site/guides/product.html#library) available offline. The other 111 explanations stay as they were.
+Library 6 pairs all 160 active thoughts with a passage from a named source. It preserves the first 49 book readings and adds the other 111 without changing any thought or its ID. In build 22, [Check for updates](site/guides/product.html#library) refreshes the readings without changing today’s edition. A saved thought can reopen its latest matching explanation.
 
 Android builds 13 and later check the [shared library](site/library.json) for corrections and withdrawals. The [hosting guide](docs/firebase-hosting.md#reading-library) explains release checks and recovery. In Android build 19, the hidden-item check also delivers reviewed explanations from Firestore. Updating these readings does not require uploading an app bundle. [Optional website analytics](docs/usage.md) starts off and runs separately from the writing preview.
 
 ## Android beta
 
-The [Android guide](site/guides/product.html#home) covers 0.10.2 (21) and earlier versions for readers aged 18 and over. The beta has space for 50 registered accounts. Check your version in Settings. The guide covers [home screen widgets](site/guides/product.html#widgets), [city matching](site/guides/product.html#city), [saved reflections and writing](site/guides/product.html#saved) and [encrypted backup](site/guides/privacy.html#writing-backup).
+The [Android guide](site/guides/product.html#home) covers 0.11.0 (22) and earlier versions for readers aged 18 and over. The beta has space for 50 registered accounts. Check your version in Settings. The guide covers [home screen widgets](site/guides/product.html#widgets), [city matching](site/guides/product.html#city), [saved reflections and writing](site/guides/product.html#saved) and [encrypted backup](site/guides/privacy.html#writing-backup).
 
-Builds 19–21 use [policy version 4](site/guides/privacy.html#policy-notes). In build 21, both internal and closed testing keep new encrypted backup setup paused pending a signed-in restore check. [Local recovery and management of existing backups](site/guides/product.html#backup) remain available. The earlier internal build 19 offered opt-in. Closed build 20 paused setup. In builds 11 and 13 you join the shared count by tapping. In build 14 and later, opening the app online after agreement and sign-in counts your account once per edition. A widget refresh does not count. Usage analytics and days visited on this phone are separate.
+Build 22 uses [policy version 5](site/guides/privacy.html#policy-notes). [Sync saved readings](site/guides/product.html#saved-sync) starts off on each phone. A reader can sync existing and future public bookmarks, including wisdom, with the same signed-in account. This can reveal interests or beliefs. Deleting the cloud list leaves phone bookmarks intact. Writing, Cloud history and usage analytics have separate controls.
+
+Builds 19–21 use agreement 4. In builds 21 and 22, both internal and closed testing keep new encrypted backup setup paused pending a signed-in restore check. [Local recovery and management of existing backups](site/guides/product.html#backup) remain available. The earlier internal build 19 offered opt-in. Closed build 20 paused setup. In builds 11 and 13 you join the shared count by tapping. In build 14 and later, opening the app online after agreement and sign-in counts your account once per edition. A widget refresh does not count. Usage analytics and days visited on this phone are separate.
 
 | Guide | What you can explore |
 | --- | --- |
 | [Product](https://statify.today/docs/product.html) | Choose a city and categories, save a thought or write privately |
 | [Backend design](https://statify.today/docs/technical.html) | Follow the 6 am and 6 pm schedule, category selection and the shared count |
 | [Learning and data](https://statify.today/docs/learning.html) | Choose categories and remove earlier learned preferences |
-| [Settings](https://statify.today/docs/settings.html) | Change notifications, the on-device archive, cloud history and prior preferences independently |
+| [Settings](https://statify.today/docs/settings.html) | Change notifications, saved readings, the on-device archive and cloud history independently |
 | [Privacy and policy notes](https://statify.today/docs/privacy.html) | Review the January test, check retention periods, [erase cloud history](https://statify.today/docs/privacy.html#cloud-history) or [delete an account](https://statify.today/docs/privacy.html#delete-account) |
 
 The homepage lets you switch editions, try six thought categories, write privately and preview Story, Portrait and Square exports. The [Motion Studio](https://statify.today/motion-studio) has separate controls for the light, wings, sky and grain.

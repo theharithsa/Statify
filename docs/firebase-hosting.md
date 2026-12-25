@@ -55,11 +55,17 @@ The [standalone page](../site/motion-studio.html) uses a static rewrite at `/mot
 
 After an approved release, verify that `https://statify.today/motion-studio` serves the exact revision alongside the home page and guides. Test the [browser paths](preview-checks.md#motion-studio) without real writing. Keep the original design study and review notes outside the site.
 
+## Saved readings and agreement 5
+
+[Issue #66](https://github.com/theharithsa/statify/issues/66) retains all 14 routes. Android 0.11.0 (22) uses the existing signed <code>/api/pauseHistory</code> route for optional saved readings. The [public explanation](../site/guides/privacy.html#saved-sync) covers references, potential disclosure of beliefs and removal. Before making the feature available, confirm the published revision, Android notice and Play disclosures. Verify the signed-in flow separately with synthetic bookmarks. The website cannot activate sync.
+
+Follow the [guide checks](preview-checks.md#android-build-22-guides) and [reading release procedure](#reading-library). Verify all 160 source links and parent texts against the private approval record. The public library stores the words. The reviewed Firestore revision and Android assets carry the corresponding source links. Verify both before promising a source link on a device. A site deploy is not a Firestore write. Avoid rolling the policy back while build 22 is in use.
+
 ## Closed test backup availability
 
-[Issue #64](https://github.com/theharithsa/statify/issues/64) documents the pause on new encrypted backup setup for both internal and closed tests of Android 0.10.2 (21). [Issue #60](https://github.com/theharithsa/statify/issues/60) covered the pause in closed build 20 and opt-in in internal build 19. Neither the guides nor the public library contents change the Android control. This release leaves the `X-Statify-Backup` response header absent on `/library.json`. Do not enable it as part of this documentation change.
+Android build 22 keeps new backup setup paused. [Issue #64](https://github.com/theharithsa/statify/issues/64) documents the pause on new encrypted backup setup for both internal and closed tests of Android 0.10.2 (21). [Issue #60](https://github.com/theharithsa/statify/issues/60) covered the pause in closed build 20 and opt-in in internal build 19. Neither the guides nor the public library contents change the Android control. This release leaves the `X-Statify-Backup` response header absent on `/library.json`. Do not enable it as part of this documentation change.
 
-Before a separate activation, verify a successful restore with a signed-in test account on the intended Android build. Check that a new phone can open the synthetic kept note with the saved key, that the wrong key cannot restore it and that deletion leaves local notes intact. Record the tested revision and outcome without keys or writing. Confirm the [signed-out guides](preview-checks.md#android-build-21-guides), policy and Play disclosures match.
+Before a separate activation, verify a successful restore with a signed-in test account on the intended Android build. Check that a new phone can open the synthetic kept note with the saved key, that the wrong key cannot restore it and that deletion leaves local notes intact. Record the tested revision and outcome without keys or writing. Confirm the [signed-out guides](preview-checks.md#android-build-22-guides), policy and Play disclosures match.
 
 Build 20 recognises `restore-verified-v4` only from the library response. A matching response allows new setup for 30 minutes in memory. A missing or different value closes it. Removing the header does not revoke existing backups. Check fresh and revalidated responses before drawing conclusions about a cached client. Keep local recovery and management of existing copies available regardless of this signal.
 

@@ -140,18 +140,18 @@ class PublicDocsTests(unittest.TestCase):
                                'One wise line', 'full page', 'Some thoughts stand alone', 'all 160 active thoughts', 'butterfly'):
                     self.assertIn(phrase, guide)
 
-    def test_build_21_reading_saved_and_city_guides_in_both_packages(self):
+    def test_build_22_reading_saved_and_city_guides_in_both_packages(self):
         with tempfile.TemporaryDirectory() as scratch:
             for hosting in (True, False):
                 out = Path(scratch) / str(hosting)
                 build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
                 for page, terms in {
-                    'product': ('Android 0.10.2 (21)', 'href="#library"', 'id="library"',
-                                'Settings → Reading library', 'From books', 'Check for updates',
+                    'product': ('Android 0.11.0 (22)', 'href="#library"', 'id="library"',
+                                'Settings → Check for updates', 'Readings are up to date.',
                                 'Read the source', 'Profile → Saved → Thoughts', 'Read reflection',
                                 'Read writing', 'withdrawn explanation', 'fresh position'),
-                    'settings': ('build 21', 'Reading library', 'From books', 'Check for updates',
-                                 'offline without changing Today', 'region and time zone'),
+                    'settings': ('build 22', 'Check for updates',
+                                 'first line stays the same', 'region and time zone'),
                     'technical': ('product.html#library', 'after the edition expires',
                                   'thought ID and words must both match', 'conflicting signals',
                                   'previous local thought'),
@@ -160,13 +160,51 @@ class PublicDocsTests(unittest.TestCase):
                     for term in terms:
                         self.assertIn(term, html, f'{page} needs {term}')
 
-    def test_both_build_21_tracks_keep_recovery_while_new_backup_setup_is_paused(self):
+    def test_build_22_sync_requires_a_choice_and_distinguishes_cloud_deletion(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            for hosting in (True, False):
+                out = Path(scratch) / str(hosting)
+                build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
+                for page, should_show in {
+                    'index': ('docs/product.html#saved-sync', 'private writing stays separate'),
+                    'docs/product': ('id="saved-sync"', 'privacy.html#saved-sync',
+                                     'Settings → Privacy &amp; history → Sync saved readings',
+                                     'Turn on', 'Cancel', 'Retry syncing readings',
+                                     'Retry deleting synced readings', 'leaves bookmarks on your phones'),
+                    'docs/settings': ('Sync saved readings', 'off on each phone',
+                                      'Retry deleting synced readings', 'Retry syncing readings'),
+                    'docs/privacy': ('product.html#saved-sync', 'Build 22 requires version 5',
+                                     'synced readings, cloud history, encrypted writing backup'),
+                    'docs/technical': ('savedEnable', 'Library 6', '160 active thoughts',
+                                       'notice version 5', 'privacy.html#saved-sync'),
+                    'docs/terms': ('0.11.0 (22)', 'including beliefs'),
+                    'docs/learning': ('privacy.html#saved-sync', 'do not select your next thought'),
+                }.items():
+                    html = (out / f'{page}.html').read_text(encoding='utf-8')
+                    for term in should_show:
+                        self.assertIn(term, html, f'{page} needs {term}')
+                    for obsolete in ('From books', 'Settings → Reading library',
+                                     'Saving a verse does not tell Statify'):
+                        self.assertNotIn(obsolete, html)
+                policy = (out / 'docs/privacy.html').read_text(encoding='utf-8')
+                self.assertEqual(policy.count('id="saved-sync"'), 1)
+                section = policy.split('id="saved-sync"', 1)[1].split('</section>', 1)[0]
+                for term in ('Off by default', 'on each phone', 'existing and future bookmarks',
+                             'One good thing', 'wisdom', '4,096', 'dates', 'quote-only', 'beliefs',
+                             'not end-to-end encrypted', 'never includes your writing',
+                             'Signing out', 'Offline changes', 'deletes the cloud list',
+                             'remain on your phones', 'Retry deleting synced readings',
+                             '#cloud-history', '#analytics', '#writing-backup'):
+                    self.assertIn(term, section)
+                self.assertNotIn('365 days', section)
+
+    def test_both_build_22_tracks_keep_recovery_while_new_backup_setup_is_paused(self):
         with tempfile.TemporaryDirectory() as scratch:
             for hosting in (True, False):
                 out = Path(scratch) / str(hosting)
                 build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
                 for page, terms in {
-                    'index': ('build 21', 'new backup setup is paused in both internal and closed testing',
+                    'index': ('build 22', 'new backup setup is paused in both internal and closed testing',
                               'manage an existing backup'),
                     'docs/product': ('Android 0.10.1 (20) closed test', 'Android 0.10.0 (19) internal test',
                                      'New backup setup is paused in both internal and closed testing',
@@ -174,11 +212,11 @@ class PublicDocsTests(unittest.TestCase):
                                      '24 hours without a cloud backup', 'Restore with a key', 'only copy',
                                      'Already have a recovery key?', 'Delete copy', 'turns on backup'),
                     'docs/settings': ('build 20 closed test', 'existing backup',
-                                      'In build 21, new backup setup is paused in both internal and closed testing'),
-                    'docs/privacy': ('Version 4 · 25 December 2026', 'manage an existing backup',
+                                      'In builds 21 and 22, new backup setup is paused in both internal and closed testing'),
+                    'docs/privacy': ('Version 5 · 26 December 2026', 'manage an existing backup',
                                      'Android 0.10.2 (21)', 'New backup setup is paused in both internal and closed testing',
                                      'verify a signed-in restore', 'The 24-hour recovery window'),
-                    'docs/technical': ('Build 21 pauses new backup setup in both internal and closed testing',
+                    'docs/technical': ('Builds 21 and 22 pause new backup setup in both internal and closed testing',
                                        'Existing backups can still be managed', 'agreement 4'),
                 }.items():
                     html = (out / f'{page}.html').read_text(encoding='utf-8')
@@ -202,7 +240,7 @@ class PublicDocsTests(unittest.TestCase):
                     'docs/product': ('Android 0.10.0 (19)', 'Check location', 'id="backup"',
                                      'Settings → Writing &amp; backup', 'id="widgets"', 'Days here',
                                      'And you?', 'All in one', 'exact thought', 'withdrawn', '24 hours'),
-                    'docs/privacy': ('Version 4 · 25 December 2026', 'Builds 19, 20 and 21 require version 4',
+                    'docs/privacy': ('Version 5 · 26 December 2026', 'Builds 19, 20 and 21 require version 4',
                                      'id="writing-backup"', 'Backup starts off', 'end-to-end encrypted',
                                      'backup size, revision and request times', 'recovery key offline',
                                      'Access ends after 24 hours', 'removal from storage can take longer',
@@ -229,7 +267,7 @@ class PublicDocsTests(unittest.TestCase):
                                 'privacy.html#city-and-photo', 'status bar', 'Animate artwork',
                                 'Profile → Saved → Writing', 'Read writing', 'Edit writing',
                                 '2 am on Friday', 'Older notes', 'Timeline', 'Calendar'),
-                    'privacy': ('Version 4 · 25 December 2026', 'id="city-and-photo"', 'product.html#city',
+                    'privacy': ('Version 5 · 26 December 2026', 'id="city-and-photo"', 'product.html#city',
                                 'directly from Google', 'thumbnail in memory', 'your network address',
                                 'only the selected city identifier', 'no device coordinates',
                                 'Profile → Saved → Writing', 'product.html#saved', 'first local save'),
@@ -254,7 +292,7 @@ class PublicDocsTests(unittest.TestCase):
                 for anchor in ('policy-notes', 'sources', 'report', 'one-good-thing', 'analytics',
                                'on-device', 'support', 'presence', 'delete-account', 'contact'):
                     self.assertEqual(policy.count(f'id="{anchor}"'), 1)
-                for term in ('Version 4 · 25 December 2026', '1 to 7 January 2027', '18 and over',
+                for term in ('Version 5 · 26 December 2026', '1 to 7 January 2027', '18 and over',
                              'medical or religious advice', 'without signing in', 'Agree and continue',
                              'Don’t agree', 'Declining alone deletes nothing', 'earlier versions',
                              'Your private writing stays on this phone', 'no account ID, city',

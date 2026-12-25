@@ -1,8 +1,9 @@
-<p>You get one thought at a time. Your city sets the clock. This guide covers <strong>Android 0.10.2 (21)</strong>, the earlier Android 0.10.1 (20) closed test, the Android 0.10.0 (19) internal test and earlier versions, including Android 0.8.1 (17), 0.7.0 (14), 0.6.1 (13) and 0.5.0 (11).</p>
+<p>You get one thought at a time. Your city sets the clock. This guide covers <strong>Android 0.11.0 (22)</strong>, Android 0.10.2 (21), the Android 0.10.1 (20) closed test, the Android 0.10.0 (19) internal test and earlier versions, including Android 0.8.1 (17), 0.7.0 (14), 0.6.1 (13) and 0.5.0 (11).</p>
 <ul>
   <li><a href="#home">Open a thought</a></li>
-  <li><a href="#library">Read a reflection from a book</a></li>
+  <li><a href="#library">Check for updated readings</a></li>
   <li><a href="#saved">Find a saved thought or your writing</a></li>
+  <li><a href="#saved-sync">Sync saved readings across phones</a></li>
   <li><a href="#backup">Recover a note or manage a backup</a></li>
   <li><a href="#widgets">Pin a widget</a></li>
   <li><a href="#city">Choose your city</a></li>
@@ -20,10 +21,10 @@
 <h2 id="city">Find a city nearby</h2>
 <p>Choose <strong>Use approximate location</strong> during setup or in <strong>Settings → Your city</strong>. Allow location while using the app. Tap the nearest listed place if it’s right. Near a border or between towns, check the region and country before choosing. Finish setup with <strong>See my edition</strong>.</p>
 <p>From build 19, the nearest place appears first. If it’s a suburb, you may also see a larger city nearby. If Profile says <strong>Check location</strong>, open Your city and follow the link to Android settings if shown. Allow approximate access or turn on Location and try again. An older position can suggest a place but cannot move your clock automatically. Or type a city name, tap <strong>Search</strong> and choose a result. Searching by name needs an internet connection. Choosing manually stops automatic checks. To stay with your current city, choose <strong>Keep this city manually</strong>.</p>
-<p>Build 21 looks for a fresh position using Wi-Fi or mobile networks when available. If you see several suggestions, check the region and time zone before choosing. If there’s no recent position, check Location settings and try again or search by name.</p>
+<p>From build 21, Statify looks for a fresh position using Wi-Fi or mobile networks when available. If you see several suggestions, check the region and time zone before choosing. If there’s no recent position, check Location settings and try again or search by name.</p>
 <p><a href="privacy.html#city-and-photo">What your phone shares</a></p>
 <h2 id="today-guide">Morning and evening</h2>
-<p>Today changes at <strong>6 am and 6 pm</strong> in your city. At 2 am on Friday you’ll still see Thursday evening’s thought. When your phone picks a new thought in build 21, it avoids the last one if another fits. You can read it and close the app. There’s nothing to finish.</p>
+<p>Today changes at <strong>6 am and 6 pm</strong> in your city. At 2 am on Friday you’ll still see Thursday evening’s thought. When your phone picks a new thought in build 21 or later, it avoids the last one if another fits. You can read it and close the app. There’s nothing to finish.</p>
 <p>In builds 11 and 13, tap <strong>I’m here</strong> while connected to join the edition’s count. From build 14 onwards there is no button. Once you’ve accepted the agreement for your build and signed in, opening Statify online counts your account once per edition. Only a total appears, starting at three accounts. <a href="privacy.html#presence">How the count works</a></p>
 <h2 id="home">Open a thought on Today</h2>
 <p>Each day you visit adds a line to the butterfly. Today’s line is gold. If you miss a day, the butterfly waits. The sun on the horizon shows how far you are from the next edition.</p>
@@ -31,9 +32,9 @@
 <p>In build 17, the thought moves into the reading page and returns when you close it. The dark background continues behind the status bar. For a still page, turn off <strong>Settings → Appearance → Animate artwork</strong>.</p>
 <p>Use <strong>Share</strong> on Today when available. Your Google photo, initial or butterfly at the top opens <strong>Profile</strong>. In build 17, Profile shows your account, city and saves. The actions for the thought stay with the reading.</p>
 <p>Below the horizon, choose <strong>One good thing</strong> in the morning to open a full page with the story, its source and options to save, share or report a mistake. In the evening, look for <strong>One wise line</strong>. These readings appear when available and <strong>Daily card</strong> is on. Choose <strong>Write</strong> to open your private space. <strong>Talk to someone</strong> stays within reach at the bottom.</p>
-<h2 id="library">Read a reflection from a book</h2>
-<p>In build 21, open <strong>Settings → Reading library</strong> and choose a thought under <strong>From books</strong>. You can read the reflection offline without changing Today. Choose <strong>Read the source</strong> when available to open the book online.</p>
-<p>If you expected a new reading, try <strong>Check for updates</strong>. The explanation can change while the first line stays the same. Finish reading or writing before checking Today again. If you’re offline, the last checked copy stays available.</p>
+<h2 id="library">Check for updated readings</h2>
+<p>In build 22, choose <strong>Settings → Check for updates</strong> while connected. Wait for <strong>Readings are up to date.</strong> Go back to Today and tap the thought to open its reflection. Where available, <strong>Read the source</strong> opens the book online.</p>
+<p>The first line can stay the same after an update. The button checks for corrections and new explanations. It doesn’t skip to the next edition or show a list of thoughts. If you already have a reflection or note open, finish it first. If the check fails, your last copy is still available offline. Reconnect and try again.</p>
 <h2 id="widgets">Pin a widget on Android</h2>
 <p>From build 19, open <strong>Settings → Home screen widgets</strong> and choose a widget. Confirm the pin on your home screen. If your launcher doesn’t offer pinning, long-press an empty area on the home screen, choose <strong>Widgets</strong> and find Statify. Resize it using the handles your launcher provides.</p>
 <ul>
@@ -44,10 +45,19 @@
 </ul>
 <p>If you see <strong>Open Statify</strong>, open the app to finish setup. Offline, the widget can use a thought already on your phone. <a href="privacy.html#widgets">What other people can see</a></p>
 <h2 id="saved">Find a saved thought or your writing</h2>
-<p>In build 21, open <strong>Profile → Saved → Thoughts</strong>. In the timeline or calendar, tap a thought marked <strong>Read reflection</strong>. Even an older bookmark can open the latest reviewed explanation on your phone for those exact words. A sensitive edition or a withdrawn explanation can leave the line on its own.</p>
+<p>From build 21, open <strong>Profile → Saved → Thoughts</strong>. In the timeline or calendar, tap a thought marked <strong>Read reflection</strong>. Even an older bookmark can open the latest reviewed explanation on your phone for those exact words. A sensitive edition or a withdrawn explanation can leave the line on its own.</p>
 <p>Open <strong>Profile → Saved → Writing</strong>. Scroll the <strong>Timeline</strong> or choose <strong>Calendar</strong> and tap a marked date. Choose <strong>Read writing</strong> to see your words. Tap <strong>Edit writing</strong> to make a change and <strong>Keep it</strong> to save it. Tapping the thought opens the public reading. Your writing stays hidden in the list.</p>
 <p>Look under the day you first chose Keep it, using your selected city’s clock. If you write at 2 am on Friday, the writing appears on Friday and the thought belongs to Thursday evening. Edits keep the original date. Older notes without a save time appear under the date of the thought.</p>
 <p>To find a story or verse you saved in build 16 or later, choose <strong>Good things</strong> or <strong>Wisdom</strong> in Saved. Look for undated stories under <strong>Earlier saves</strong>.</p>
+<h2 id="saved-sync">Sync saved readings across phones</h2>
+<p>In Android build 22, you can keep the same bookmarks on two phones. This is optional and starts off on each phone. Your private writing has a <a href="#backup">separate backup</a>.</p>
+<ol>
+  <li>Sign in with the same Google account on both phones. On the phone with your bookmarks, connect to the internet and open <strong>Settings → Privacy &amp; history → Sync saved readings</strong>.</li>
+  <li>Read <a href="privacy.html#saved-sync">what the saved items can reveal</a>. Choose <strong>Turn on</strong> to include existing and future saved thoughts, One good thing stories and wisdom. Choose <strong>Cancel</strong> to leave sync off.</li>
+  <li>Repeat on the second phone. Open <strong>Profile → Saved</strong> to see the combined list. You can also reach the sync setting from there.</li>
+</ol>
+<p><strong>Missing a bookmark?</strong> Open Saved on both phones while connected. If you see <strong>Retry syncing readings</strong>, tap it. Changes you make offline wait for a connection. The cloud list holds up to 4,096 readings. Items beyond that limit or without a recognised reference can stay only on the original phone. Withdrawn items stay hidden.</p>
+<p><strong>Remove the cloud list.</strong> Tap <strong>Sync saved readings</strong> while it’s on and confirm with <strong>Delete</strong>. This removes the synced list for the whole account and leaves bookmarks on your phones. If the deletion is pending, reconnect and tap <strong>Retry deleting synced readings</strong>. Cloud history and writing backup are separate.</p>
 <h2 id="keep">Keep it or let it go</h2>
 <p>Choose <strong>Write</strong> or, in earlier builds, <strong>Write privately</strong>. You can write up to 12,000 characters across several paragraphs. An unfinished draft can disappear if Android closes the app.</p>
 <ul>
@@ -57,8 +67,8 @@
 <p>With <a href="privacy.html#cloud-history">cloud history</a> on, either choice can mark a pause. Only <strong>Keep it</strong> marks that you kept writing. Neither choice adds you to the shared count. To keep just the thought, tap <strong>Save thought</strong>.</p>
 <h2 id="backup">Recover a note or manage a backup</h2>
 <p><strong>Changed your mind?</strong> Open <strong>Settings → Writing &amp; backup</strong> on the same phone. Under <strong>Let it go</strong>, find the time left and choose <strong>Restore to Saved</strong> or <strong>Delete now</strong>. Recovery works for 24 hours without a cloud backup or a recovery key.</p>
-<p><strong>Build 21.</strong> New backup setup is paused in both internal and closed testing while we verify that a signed-in reader can restore a backup. The same pause applies to closed build 20. Your kept notes stay encrypted on this phone. If you have no backup, signing out, deleting device saves or uninstalling will erase your only copy. Cloud history cannot restore your writing.</p>
-<p><strong>Already have a backup?</strong> Sign in with the same account and open <strong>Settings → Writing &amp; backup</strong>. In builds 20 and 21, choose <strong>Already have a recovery key?</strong> and then <strong>Restore</strong> or <strong>Delete copy</strong>. If backup controls are already visible, use <strong>Restore with a key</strong> or <strong>Delete cloud backup</strong>.</p>
+<p><strong>Builds 21 and 22.</strong> New backup setup is paused in both internal and closed testing while we verify that a signed-in reader can restore a backup. The same pause applies to closed build 20. Your kept notes stay encrypted on this phone. If you have no backup, signing out, deleting device saves or uninstalling will erase your only copy. Neither Cloud history nor Sync saved readings can restore your writing.</p>
+<p><strong>Already have a backup?</strong> Sign in with the same account and open <strong>Settings → Writing &amp; backup</strong>. From build 20, choose <strong>Already have a recovery key?</strong> and then <strong>Restore</strong> or <strong>Delete copy</strong>. If backup controls are already visible, use <strong>Restore with a key</strong> or <strong>Delete cloud backup</strong>.</p>
 <p>Restoring requires your saved key and turns on backup for kept writing on this phone. Keep your key offline. Statify can’t replace a lost key. If you rotate your key, keep both keys until the change is confirmed.</p>
 <p><strong>Earlier internal test · build 19.</strong> This version offered optional backup, off by default. Choose <strong>Generate recovery key</strong>, save the key safely offline and choose <strong>Turn on backup</strong> if you want encrypted copies of kept notes in your account.</p>
 <p>If you use backup, reconnect after editing or releasing a note. Check the latest backup before signing out. Deleting the cloud copy while connected leaves notes on this phone in Saved. <a href="privacy.html#writing-backup">What reaches Firebase</a></p>
@@ -77,6 +87,6 @@
 <p>Choose <strong>Talk to someone</strong> from Today or Private writing, even offline. The app offers the dial option when your selected city is in India. It opens your dialler so you can decide whether to call. Calling requires phone service. The directory needs an internet connection. Statify never reads your writing to decide when to show help.</p>
 <p>For app support, <a href="privacy.html#support">contact Statify</a>. You can also <a href="privacy.html#delete-account">request account deletion</a> after uninstalling.</p>
 <h2 id="walkthrough">Original design preview</h2>
-<p>The video and <a href="../media/Statify.pdf">illustrated design guide (PDF)</a> show an earlier prototype. Its guest sign-in, schedule and screens are historical. For build 11, follow the <a href="#start">setup steps above</a>.</p>
+<p>The video and <a href="../media/Statify.pdf">illustrated design guide (PDF)</a> show an earlier prototype. Its guest sign-in, schedule and screens are historical. For the current Android test, follow the <a href="#start">setup steps above</a>.</p>
 <video controls playsinline preload="metadata" aria-label="Silent walkthrough of the original Android prototype" width="720" height="1600" src="../media/Statify.mp4#t=1"></video>
 <p><a href="../media/Statify.mp4">Open the original walkthrough (MP4)</a></p>

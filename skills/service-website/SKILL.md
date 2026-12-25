@@ -11,7 +11,13 @@ The repository owner `theharithsa` maintains the public site at statify.today. R
 
 Use one signed-out `/docs/privacy.html` page. [The guide data](../../docs/public-guides.json) supplies its version, date and privacy details. [The policy fragment](../../site/guides/privacy.html) holds the agreement, source disclosures and public anchors. Keep the Android link, report address, deletion and contact anchors stable. Change the agreement version only for a change in meaning. Coordinate that version and visible date with the app, age guidance, store listing and Play data safety answers before release.
 
-### Android build 21 guides
+### Android build 22 guides
+
+Use the [build 22 checks](../../docs/preview-checks.md#android-build-22-guides) for Android 0.11.0 (22) and agreement 5 dated 26 December 2026. Match **Settings → Check for updates** and **Profile → Saved** to the app. Keep the old catalogue and any complete list of thoughts out of the current user journey. A refresh can change the explanation without changing the edition.
+
+Keep the signed-out [bookmark disclosure](../../site/guides/privacy.html#saved-sync) linked to the [two-phone instructions](../../site/guides/product.html#saved-sync). New phones start off. Explain the separate per-phone confirmation, the upload of existing and future references, possible disclosure of beliefs, the account limit, offline retries, account-wide deletion and surviving local copies. Never suggest that account bookmarks have the encryption protection of private writing. Keep Cloud history, usage analytics, writing backup and its [enrolment control](../../docs/firebase-hosting.md#closed-test-backup-availability) independent. Check agreement, Play disclosures and signed-in operations separately. The website remains a signed-out preview.
+
+### Android build 21 guides (historical)
 
 Use the [build 21 guide checks](../../docs/preview-checks.md#android-build-21-guides) on Hosting and Pages. Distinguish Today from **Reading library → From books** and **Read reflection** from private **Read writing**. Explain how to review an uncertain city match. Both build 21 tests pause new backup setup. Keep existing-key recovery available and label build 19 opt-in as historical. Retain agreement 4 and the existing [Hosting control](../../docs/firebase-hosting.md#closed-test-backup-availability).
 
@@ -39,7 +45,7 @@ Keep [Writing](../../site/guides/product.html#saved) separate from a saved thoug
 
 Protect the live catalog using the [reader comparison](../../qa/compare_readers.py) and the [publishing sequence](../../docs/firebase-hosting.md#reading-library). Preserve the seven morning identities and Gentle entries. Use a hidden key for withdrawals. A verse correction or addition requires an independently verified service pin before publication. Keep the signed release’s limits on thoughts, reflection text, wisdom, and minimum rotation coverage. Check history on manual releases too.
 
-Library 5 retains all 160 active thought IDs. It changes 49 explanations, with passages from 17 authors. Keep existing text for the other 111. For each new passage, compare the words with the cited edition, check the speaker and context and credit the author, work and any translator. Keep the editorial decisions and source evidence outside the app. Match every Android book link to the same approved words before publishing the Firestore revision. Sensitive editions and withdrawn reflections still omit the explanation. Check the exact active thought ID, wording, slots and editorial decision before adding a new pair. A reviewed reflection on a Gentle thought must never relax the separate restrictions on sensitive editions. Verify that each approved text still opens only with its matching thought, survives an offline restart and disappears on withdrawal. The 11 retired thoughts stay retired. Keep any unreviewed or held draft out of this file.
+Library 6 retains the 160 active thought IDs and wording. Preserve the 49 book readings from library 5. The other 111 explanations now have reviewed book passages too. Compare every text and source link with the approved publication record. For each new passage, compare the words with the cited edition, check the speaker and context and credit the author, work and any translator. Keep the editorial decisions and source evidence outside the app. Match every Android book link to the same approved words before publishing the Firestore revision. Sensitive editions and withdrawn reflections still omit the explanation. Check the exact active thought ID, wording, slots and editorial decision before adding a new pair. A reviewed reflection on a Gentle thought must never relax the separate restrictions on sensitive editions. Verify that each approved text still opens only with its matching thought, survives an offline restart and disappears on withdrawal. The 11 retired thoughts stay retired. Keep any unreviewed or held draft out of this file.
 
 Check Android field limits and reflection structure before a correction. A reflection uses at least two paragraphs, one blank line between them, up to 200 words and one closing question. A malformed row can invalidate the whole update.
 
@@ -53,7 +59,7 @@ Follow the [verdict and recovery steps](../../docs/firebase-hosting.md#required-
 
 Good things batch: empty
 
-Library batch: 5 / 171 / 11
+Library batch: 6 / 171 / 11
 
 Keep the [daily file](../../site/good-things.json) independent of the website preview. Include no account data, interests selected by readers, private writing or tracking parameters. Check the [publishing and emergency instructions](../../docs/firebase-hosting.md#one-good-thing) before changing the switch. Only a human may change `enabled`. The bot replaces items and the single batch line here and in [continuation](continuation.md). Leave both lines identical. Review the app guide and privacy section when the Android release changes.
 

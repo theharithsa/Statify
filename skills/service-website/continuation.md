@@ -1,3 +1,11 @@
+## Website 0.8.0 and Android build 22 · 26 December 2026
+
+[Issue #66](https://github.com/theharithsa/statify/issues/66) follows [website 0.7.3](https://github.com/theharithsa/statify/commit/7d2046fc01b68ac7009ebf62d684a35d2409e353). The [Android change](https://github.com/theharithsa/statify-mobile-android/issues/60) uses agreement 5. The [signed-out policy](../../site/guides/privacy.html#saved-sync) and guides describe independent bookmark sync, how saved references can reveal beliefs, the 4,096 limit and deleting cloud copies without erasing phone saves. Settings offers **Check for updates** without a list of thoughts. New writing backup setup stays paused. The release changes neither Hosting routes nor analytics.
+
+Library 6 preserves 49 readings and adds 111 reviewed book explanations. All 160 active parents, eleven retired thoughts, wisdom pins, morning stories and withdrawals match the base. The reviewed public words match the private draft and its source references. Verify [publication](../../docs/firebase-hosting.md#reading-library) against both live domains and the corresponding Firestore revision separately. Retain the higher-version recovery procedure.
+
+Local checks on the issue branch passed with Python 3.12, including all 118 tests, local links, library history and both site packages. The website and local backend reader agreed on 22 edit cases and the wisdom pins. The [browser walkthrough](../../docs/preview-checks.md#android-build-22-guides) passed in Chromium 160 on Hosting and Pages packages at 320 px without scripts, 390 px in dark mode and 1280 px on desktop. Keyboard links and enlarged policy text worked. No external or API requests occurred. Check both live packages, app agreement, Play disclosures and signed-in device behaviour independently. These local checks establish no publication or automation status.
+
 ## Website 0.7.3 and Android build 21 · 26 December 2026
 
 [Issue #64](https://github.com/theharithsa/statify/issues/64) follows [website 0.7.2](https://github.com/theharithsa/statify/commit/df18ae46d0b3bcc3b10c0c4f2baf43a839153114). The [Android changes](https://github.com/theharithsa/statify-mobile-android/pull/59) add offline book reflections, reopen matching explanations from Saved and improve nearby city suggestions. New backup setup remains paused in both build 21 tests. The guides distinguish existing-key restore from local recovery and retain earlier build 19 opt-in instructions.
@@ -68,7 +76,7 @@ All 99 foundation tests, Ruff and diff whitespace checks passed. The local [read
 
 Good things batch: empty
 
-Library batch: 5 / 171 / 11
+Library batch: 6 / 171 / 11
 
 Reviewed from `19f423d6b7f1498ca2ef96dec9a2e60e3139443b`. The [public file](../../site/good-things.json) starts disabled. The initial opt-in download proposal for Android 0.5.0’s successor is superseded by the January policy notes above. Test Hosting and Pages separately. Keep delivery disabled through the dry run. Before activation verify the private judge, the exact deployed file, Android consent and saved copies, and the updated Play data safety declaration. Follow the [emergency procedure](../../docs/firebase-hosting.md#one-good-thing) to suspend new cards.
 
