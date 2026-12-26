@@ -11,7 +11,7 @@
 .guide :is(ul,ol){padding-left:22px}
 .guide li{margin:9px 0}
 .guide li strong{display:block}
-.guide video{display:block;background:var(--history);height:auto;width:min(100%,30svh,340px);margin:24px auto}
+.guide video{display:block;background:var(--history);height:auto;width:min(100%,41svh,390px);margin:24px auto;border-radius:18px;box-shadow:0 0 0 1px var(--line)}
 .guide table{border-collapse:collapse;text-align:left;font-size:15px;line-height:1.5;width:100%;margin:24px auto;letter-spacing:-.015em}
 .guide :is(th,td){vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
 .guide :is(thead,tfoot){background:var(--history)}
@@ -39,3 +39,4 @@
 .flow li:not(:last-child)::after{content:"";position:absolute;left:9px;top:31px;bottom:5px;border-left:1px solid var(--muted)}
 .flow li a{font-weight:700;justify-self:start}
 .flow li span{color:var(--soft)}
+#tour-transcript summary { cursor:pointer; font-weight:700; padding-block:12px }

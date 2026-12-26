@@ -2,6 +2,14 @@
 
 Statify offers a thought each morning and evening. The Android beta includes private writing, saved thoughts and a shared edition count. Explore the [interactive preview](https://statify.today/) or [start with the app guide](https://statify.today/docs/product.html). This repository owns the public website and documentation. The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own releases.
 
+[See all nine Android screens](https://statify.today/#screens) or [watch the 27-second tour](https://statify.today/docs/product.html#walkthrough). These screenshots use sample content.
+
+<p>
+  <img src="site/media/android-25-morning.webp" width="205" alt="Morning thought with a golden butterfly">
+  <img src="site/media/android-25-evening.webp" width="205" alt="Evening thought in the dark theme">
+  <img src="site/media/android-25-timeline.webp" width="205" alt="Saved readings on a timeline">
+</p>
+
 ## Public reading library
 
 Library 6 pairs all 160 active thoughts with a passage from a named source. It preserves the first 49 book readings and adds the other 111 without changing any thought or its ID. In build 22, [Check for updates](site/guides/product.html#library) refreshes the readings without changing today’s edition. A saved thought can reopen its latest matching explanation.
@@ -44,7 +52,7 @@ The homepage lets you switch editions, try six thought categories, write private
 
 The preview uses reviewed sample thoughts. Writing and reactions last only until you leave or reload the page. Theme and motion preferences last for the browser tab’s session. You can try it without an account, location access or an API key. Publishing these pages creates no Firebase resources and collects no training examples.
 
-The historical [design PDF](site/media/Statify.pdf) and [web copy of the walkthrough](site/media/Statify.mp4) come from the [Android design revision](https://github.com/theharithsa/statify-mobile-android/tree/ebf98bd8b01eb391a3dc686c4bc99d24652b5598). These prototype screens predate the beta. The site reuses its C3 butterfly, Plus Jakarta Sans and animated linework.
+The [six-page guide](site/media/Statify.pdf) and [silent walkthrough](site/media/Statify.mp4) use screenshots captured from [Android 0.13.0 (25)](https://github.com/theharithsa/statify-mobile-android/tree/2e91f5146535a121772792932f1cb6f9ea2ea127). See the [capture and review notes](docs/preview-checks.md) when refreshing these assets.
 
 ## Preview locally
 

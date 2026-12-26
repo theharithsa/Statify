@@ -46,6 +46,88 @@
     </div>
   </div>
 </section>
+<section id="screens" aria-labelledby="screens-title">
+  <div class="screen-heading">
+    <div>
+      <p class="kicker">Statify for Android · 0.13.0</p>
+      <h2 id="screens-title">A day in Statify.</h2>
+    </div>
+    <div class="screen-actions">
+      <a class="watch" href="docs/product.html#walkthrough"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.5l7 4.5-7 4.5Z"/></svg>Watch the tour</a>
+      <div class="shot-arrows" hidden>
+        <button type="button" aria-label="Previous screens"><svg class="left" aria-hidden="true"><use href="#chevron"/></svg></button>
+        <button type="button" aria-label="Next screens"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <ul class="screen-strip" aria-label="Android screenshots with sample content">
+      <li>
+        <a href="media/android-25-morning.webp" data-shot="morning">
+          <img src="media/android-25-morning.webp" alt="A gold butterfly over the morning thought, “Two feelings can share a room without agreeing.”" loading="lazy" decoding="async" width="1080" height="2400">
+          <span>Morning</span>
+        </a>
+      </li>
+      <li>
+        <a href="media/android-25-reflection.webp" data-shot="reflection">
+          <img src="media/android-25-reflection.webp" alt="A reflection on Walt Whitman’s Leaves of Grass, with Save and Write about it controls." loading="lazy" decoding="async" width="1080" height="2400">
+          <span>The reflection</span>
+        </a>
+      </li>
+      <li>
+        <a href="media/android-25-evening.webp" data-shot="evening">
+          <img src="media/android-25-evening.webp" alt="The evening thought in dark mode, “Hope can be as small as leaving a light on.”" loading="lazy" decoding="async" width="1080" height="2400">
+          <span>Evening</span>
+        </a>
+      </li>
+      <li>
+        <a href="media/android-25-share-dark.webp" data-shot="share-dark">
+          <img src="media/android-25-share-dark.webp" alt="The evening thought laid out as a Story, with Portrait and Square options." loading="lazy" decoding="async" width="1080" height="2400">
+          <span>Share a thought</span>
+        </a>
+      </li>
+      <li>
+        <a href="media/android-25-story.webp" data-shot="story">
+          <img src="media/android-25-story.webp" alt="An example story about a galaxy, with a drawing made of 300 dots and a link to NASA." loading="lazy" decoding="async" width="1080" height="2400">
+          <span>One good thing</span>
+        </a>
+      </li>
+      <li>
+        <a href="media/android-25-wisdom.webp" data-shot="wisdom">
+          <img src="media/android-25-wisdom.webp" alt="A lotus illustration, a verse from the Dhammapada and a short reflection." loading="lazy" decoding="async" width="1080" height="2400">
+          <span>One wise line</span>
+        </a>
+      </li>
+      <li>
+        <a href="media/android-25-timeline.webp" data-shot="timeline">
+          <img src="media/android-25-timeline.webp" alt="Saved thoughts, stories and wisdom arranged by day on the timeline." loading="lazy" decoding="async" width="1080" height="2400">
+          <span>Saved</span>
+        </a>
+      </li>
+      <li>
+        <a href="media/android-25-calendar.webp" data-shot="calendar">
+          <img src="media/android-25-calendar.webp" alt="The monthly calendar and the readings saved on the selected day." loading="lazy" decoding="async" width="1080" height="2400">
+          <span>Calendar</span>
+        </a>
+      </li>
+      <li>
+        <a href="media/android-25-settings-dark.webp" data-shot="settings-dark">
+          <img src="media/android-25-settings-dark.webp" alt="Compact settings in dark mode, showing the Daily card switch and Saved &amp; sync." loading="lazy" decoding="async" width="1080" height="2400">
+          <span>Settings</span>
+        </a>
+      </li>
+  </ul>
+</section>
+<dialog id="viewer" aria-labelledby="shot-name">
+  <button class="dismiss" aria-label="Close screenshot" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  <div class="shot-focus"></div>
+  <div class="shot-controls">
+    <div aria-live="polite" aria-atomic="true"><strong id="shot-name"></strong><span></span></div>
+    <div class="shot-arrows">
+      <button type="button" aria-label="Previous screenshot"><svg class="left" aria-hidden="true"><use href="#chevron"/></svg></button>
+        <button type="button" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+    </div>
+  </div>
+</dialog>
 <section id="closed-test" class="beta" aria-labelledby="join-title" tabindex="-1">
   <div class="spread">
     <div class="aside">
@@ -91,32 +173,66 @@
       <p class="caption">This is an interactive preview. Your writing and reactions clear when you leave or reload.</p>
     </div>
     <section class="wrap edition" id="today" aria-label="Current edition">
-  <div class="phone-head"><img width="26" height="26" src="media/Statify-black.svg" alt="">Statify</div>
-  <span class="context">Bengaluru · Thu, 24 Dec</span>
-  <canvas data-orbit="1" aria-hidden="true"></canvas>
+  <div class="phone-head">Statify <a href="#screens">App screens <svg aria-hidden="true"><use href="#chevron"/></svg></a></div>
+  <canvas data-orbit="1" data-wings aria-hidden="true"></canvas>
   <div aria-live="polite" aria-atomic="true">
     <p class="period">Morning edition · 6 am · Sample</p>
-    <h3 class="thought">The first thing on your mind needn’t set the pace for the day.</h3>
+    <h3 class="thought">Two feelings can share a room without agreeing.</h3>
   </div>
+  <div class="row edition-actions" hidden>
+    <button id="stay" aria-expanded="false" aria-controls="reading">Stay with this thought</button>
+    <button class="share" aria-label="Share thought" title="Share thought"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#export"/></svg>Share</button>
+  </div>
+  <div id="reading" hidden>
+    <div class="passage-text"></div>
   <div class="row feedback" hidden>
     <button aria-label="Helpful" title="Helpful" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.5 12A5.8 5.8 0 0 1 12 4.5 5.8 5.8 0 0 1 20.5 12Z"/></svg></button>
     <button aria-label="Less like this" title="Less like this" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.7"/><path d="M8 12h8"/></svg></button>
     <span class="response" role="status"></span>
     <button id="bookmark" title="Save thought" aria-pressed="false" aria-label="Save thought"><svg aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5Z"/></svg></button>
-    <button class="share" aria-label="Share thought" title="Share thought"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#export"/></svg></button>
+    </div>
   </div>
-  <div class="pause-options" hidden>
-    <button id="write" aria-haspopup="dialog"><svg aria-hidden="true"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1Z M14 6l4 4"/></svg><span>Write privately</span></button>
+  <div class="next-sky" aria-hidden="true">
+    <svg viewBox="0 0 410 58" preserveAspectRatio="none">
+      <path d="M0 48Q205 -6 410 48"/>
+      <g><circle cx="73" cy="32.2" r="6"/><circle cx="73" cy="32.2" r="11"/></g>
+    </svg>
   </div>
-  <a class="talk" href="docs/product.html#talk">Talk to someone</a>
-  <p class="sample-note" role="status" id="note">Preview only. You won’t join the Android edition count.</p>
   <div class="row times" hidden>
-    <button class="next">Next edition at 6 pm</button>
     <div role="group" aria-label="Preview a time of day">
       <button aria-label="Morning" title="Morning" aria-pressed="true"></button>
       <button aria-label="Evening" title="Evening" aria-pressed="false"></button>
     </div>
+    <button class="next">Next edition at 6 pm</button>
   </div>
+  <div class="pause-options" hidden>
+    <button id="daily-sample" aria-haspopup="dialog">
+      <svg viewBox="0 0 80 52" aria-hidden="true" class="swirl"><g transform="translate(40 26)">
+        <ellipse rx="9" ry="4.00" transform="rotate(0) translate(0.00)"/>
+        <ellipse rx="10" ry="4.65" transform="rotate(10) translate(0.60)"/>
+        <ellipse rx="11" ry="5.30" transform="rotate(20) translate(1.20)"/>
+        <ellipse rx="12" ry="5.95" transform="rotate(30) translate(1.80)"/>
+        <ellipse rx="13" ry="6.60" transform="rotate(40) translate(2.40)"/>
+        <ellipse rx="14" ry="7.25" transform="rotate(50) translate(3.00)"/>
+        <ellipse rx="15" ry="7.90" transform="rotate(60) translate(3.60)"/>
+        <ellipse rx="16" ry="8.55" transform="rotate(70) translate(4.20)"/>
+        <ellipse rx="17" ry="9.20" transform="rotate(80) translate(4.80)"/>
+        <ellipse rx="18" ry="9.85" transform="rotate(90) translate(5.40)"/>
+        <ellipse rx="19" ry="10.50" transform="rotate(100) translate(6.00)"/>
+        <ellipse rx="20" ry="11.15" transform="rotate(110) translate(6.60)"/>
+        <ellipse rx="21" ry="11.80" transform="rotate(120) translate(7.20)"/>
+        <ellipse rx="22" ry="12.45" transform="rotate(130) translate(7.80)"/>
+      </g></svg>
+      <svg viewBox="0 0 80 52" aria-hidden="true" class="lotus"><circle cx="40" cy="6" r="2.5" fill="currentColor"/><path d="M40 39Q26 29 40 13Q54 29 40 39ZM40 39Q20 37 21 19Q35 20 40 39ZM40 39Q60 37 59 19Q45 20 40 39ZM15 27Q16 40 40 40Q64 40 65 27M24 44Q40 47 56 44M34 49H46"/></svg>
+      <span>One good thing</span><small>Today’s story</small>
+    </button>
+    <button id="write" aria-haspopup="dialog">
+      <svg viewBox="0 0 80 52" aria-hidden="true"><path d="M19 45Q28 27 55 10M25 36Q24 19 39 9L65 3L56 16L46 19L54 18L43 29L37 30L40 32Q33 39 25 36Z"/><path class="flourish" d="M35 44q4-4 8 0t8 0t8 0"/></svg>
+      <span>Write</span><small>Keep it, or let it go</small>
+    </button>
+  </div>
+  <a class="talk" href="docs/product.html#talk">Talk to someone</a>
+  <p class="sample-note" role="status" id="note">Preview only. You won’t join the Android edition count.</p>
   <a class="earlier" href="#history">Earlier editions <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></a>
 </section>
   </div>
@@ -153,16 +269,15 @@
     <button id="try-writing" aria-haspopup="dialog" hidden>Write a few words <svg aria-hidden="true"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1Z M14 6l4 4"/></svg></button>
   </div>
 </section>
-<section id="history" tabindex="-1" aria-labelledby="archive">
+<section id="history" tabindex="-1" aria-labelledby="saved-title">
   <div class="spread">
     <div class="aside">
-      <p class="kicker">History</p>
-      <h2>Some thoughts<br>stay with you.</h2>
-      <p>Save a thought, a good story or a wise line in Profile → Saved. Build 23 can sync bookmarks across four phones. Your private writing stays separate and uses end-to-end encryption.</p>
+      <p class="kicker">Saved</p>
+      <h2 id="saved-title">Some thoughts<br>stay with you.</h2>
+      <p>Open Profile → Saved to revisit a thought, a good story or a wise line. Switch between the timeline and calendar. Your bookmarks can sync across four linked phones.</p>
       <a class="learn" href="docs/product.html#saved-sync">How to sync saved readings <svg aria-hidden="true"><use href="#chevron"/></svg></a>
-    </div>
     <div class="wrap previous">
-    <div class="row archive-heading"><h2 id="archive">History</h2>
+    <div class="row archive-heading"><h3 id="archive">Earlier samples</h3>
       <div class="row pager" hidden><span>1 / 3</span>
         <button aria-label="Previous sample" disabled><svg viewBox="0 0 24 24" class="left" aria-hidden="true"><use href="#chevron"/></svg></button>
         <button aria-label="Next sample"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></button>
@@ -171,10 +286,17 @@
     <canvas data-orbit="history" data-slot="3" aria-hidden="true"></canvas>
     <div aria-live="polite" aria-atomic="true">
       <p class="period">Wed, 23 Dec · Evening · Sample</p>
-      <h3 class="thought">Two feelings can share a room without agreeing.</h3>
+      <h3 class="thought">A thought can visit tonight without moving in.</h3>
     </div>
-    <div class="archive-share"><button hidden class="share" aria-label="Share earlier thought" title="Share earlier thought"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#export"/></svg></button></div>
-    <a class="back" href="#preview">Back to today</a>
+    <div class="row archive-share"><a class="back" href="#preview">Back to today</a><button hidden class="share" aria-label="Share earlier thought" title="Share earlier thought"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#export"/></svg></button></div>
+    </div>
+    </div>
+    <div class="saved-screen">
+      <div role="group" hidden aria-label="Saved view">
+        <button aria-pressed="true" data-saved="timeline">Timeline</button>
+        <button aria-pressed="false" data-saved="calendar">Calendar</button>
+      </div>
+      <a href="media/android-25-timeline.webp"><img src="media/android-25-timeline.webp" alt="Saved readings arranged on a timeline" loading="lazy" width="1080" height="2400"></a>
     </div>
   </div>
 </section>
@@ -213,23 +335,27 @@
     </details>
     <details>
       <summary>Where do the thoughts come from?</summary>
-      <p>Statify picks from a collection of reviewed lines. Your city sets the timing. The app avoids recent repeats, and you can choose which themes you’d like to see. From Android build 22, tap a thought to read more or choose <a href="docs/product.html#library">Check for updates</a> in Settings.</p>
+      <p>Statify picks from a collection of reviewed lines. Your city sets the timing. The app avoids recent repeats, and you can choose which themes you’d like to see. Tap a thought to read more or open Settings → About Statify → <a href="docs/product.html#library">Check for updates</a>.</p>
     </details>
     <details>
       <summary>Can I turn reminders off?</summary>
-      <p>Yes. You can read both editions without notifications. Open Settings in the app and turn off Edition reminders.</p>
+      <p>Yes. You can read both editions without notifications. Open Settings → Notifications and turn off Edition reminders.</p>
     </details>
     <details>
       <summary>Who can see what I write?</summary>
-      <p>Anyone using your unlocked phone could read a saved note. In build 23, <a href="docs/privacy.html#writing-backup">encrypted writing backup</a> comes with <strong>Sync my saves</strong>. Clear that choice before agreeing to keep new saves on this phone. Build 22 offers <a href="docs/product.html#backup">Writing &amp; backup</a> separately. You can recover writing you let go for 24 hours on this phone. The website clears your writing when you leave or reload.</p>
+      <p>Anyone using your unlocked phone could read a saved note. With <strong>Sync my saves</strong> on, your phone encrypts kept writing before upload. Only phones with your key can read it. You can recover writing you let go for 24 hours on that phone. This website clears your writing when you leave or reload. <a href="docs/privacy.html#writing-backup">How backup works</a> · <a href="docs/product.html#backup">Recover a note</a></p>
+    </details>
+    <details>
+      <summary>How do I add a phone?</summary>
+      <p>On your new phone, choose Link device before signing in. Scan its code from Settings → Saved &amp; sync → Manage devices → Link device on a linked phone. After approval, sign in with the same Google account. <a href="docs/product.html#link-device">Linking and recovery</a></p>
     </details>
     <details>
       <summary>Can I put a thought on my home screen?</summary>
-      <p>From Android build 19, pin a thought, your days here, a writing shortcut or all three together. Tap a thought to open its explanation. Only opening the app counts as a visit. <a href="docs/product.html#widgets">Choose your widget</a></p>
+      <p>Pin a thought, your days here, a writing shortcut or all three together. Tap a thought to open its explanation. Only opening the app counts as a visit. <a href="docs/product.html#widgets">Choose your widget</a></p>
     </details>
     <details>
       <summary>Who else is here?</summary>
-      <p>From Android build 14, opening Statify online after agreeing and signing in counts you once per edition. Builds 11 and 13 still require a tap. Only a total appears, starting at three accounts. The website preview stays out of that count. <a href="docs/privacy.html#presence">How the count works</a></p>
+      <p>Opening Statify online after agreeing and signing in counts you once per edition. Only a total appears, starting at three accounts. The website preview stays out of that count. <a href="docs/privacy.html#presence">How the count works</a></p>
     </details>
   </div>
   <nav aria-label="Explore Statify">

@@ -131,7 +131,7 @@ def shell(config, title, content, prefix, hosting, revision, error=False, slug=N
     if home:
         studio = './motion-studio' if hosting else './motion-studio/index.html'
         tour = ('<nav class="tour" aria-label="Explore">'
-                '<a href="#preview">The app</a><a href="#personal">Personalisation</a>'
+                '<a href="#screens">The app</a><a href="#personal">Personalisation</a>'
                 f'<a href="{studio}">Motion Studio <span aria-hidden="true">↗</span></a></nav>')
         animation = ('<link rel="stylesheet" href="./journey.css">' + animation
                      + '<script src="./journey.js" defer></script>')

@@ -1,5 +1,11 @@
 # Release impact and verification plan
 
+## 0.9.3 · Android screenshots
+
+[Issue #76](https://github.com/theharithsa/statify/issues/76) refreshes the public preview and guide using [Android 0.13.0 (25)](https://github.com/theharithsa/statify-mobile-android/tree/2e91f5146535a121772792932f1cb6f9ea2ea127). Review [both website packages](preview-checks.md), keep the existing media paths, check the revision on Firebase Hosting and compare the deployed images and downloads with the checked files. This website release leaves Android, the reading library, analytics and all API routes unchanged.
+
+For recovery, revert the website change as a unit, including the navigation, samples, related tests and media. Use a fresh version on the restored links if old downloads are cached. Run the site checks and verify the deployed revision again.
+
 ## 0.9.2 · Link a phone
 
 [Issue #74](https://github.com/theharithsa/statify/issues/74) updates the [Android guide](../site/guides/product.html#link-device), [device privacy notes](../site/guides/privacy.html#devices), settings, terms and technical guide for Android 0.13.0 (25). Keep version 6, the 100-account limit, public library, site design and optional measurement unchanged. These instructions apply to readers who have build 25 installed. Check actual track availability separately.

@@ -16,13 +16,15 @@
 
   const samples = [
     {
-      "thought": "The first thing on your mind needn’t set the pace for the day."
-    },
-    {
-      "thought": "A thought can visit tonight without moving in."
-    },
-    {
       "thought": "Two feelings can share a room without agreeing.",
+      "reflection": "“I am large, I contain multitudes,” wrote Walt Whitman, after cheerfully admitting that he contradicted himself.\n— Leaves of Grass\n\nMultitudes means a whole crowd. In simple words, Whitman is saying that there isn’t just one of him in there. There’s a brave one and a scared one, one who wants to dance and one who wants to go home. They all live at the same address, and he seems rather proud of it.\n\nYou can be grateful and tired. You can love your life and want a different one by Tuesday. Nobody needs to win the argument. You’re big enough to hold both, and holding both is part of being a whole person.\n\nWhich two feelings are sitting side by side in you?"
+    },
+    {
+      "thought": "Hope can be as small as leaving a light on.",
+      "reflection": "Emily Dickinson gave us perhaps the best-loved lines about hope: “Hope is the thing with feathers / That perches in the soul, / And sings the tune without the words, / And never stops at all.”\n— Poems\n\nHope is a little bird that lives inside you. It has a tune but no lyrics, so it can’t explain why things will be all right. It just goes on singing, even in a gale. She wrote nearly eighteen hundred poems, and only a handful were printed while she was alive. She kept singing too.\n\nShe made it a small bird, not a trumpet. It weighs almost nothing. It asks for nothing. On days when you can’t feel it, it may only be singing very quietly.\n\nWhat helps you hear it?"
+    },
+    {
+      "thought": "A thought can visit tonight without moving in.",
       "date": "Wed, 23 Dec",
       "period": 1
     },
@@ -120,7 +122,7 @@
   function updatePause() {
     bookmark.setAttribute('aria-pressed', saved.has(current));
     label(bookmark, saved.has(current) ? 'Remove saved thought' : 'Save thought');
-    get('#write span').textContent = kept.has(current) ? 'Edit writing' : 'Write privately';
+    get('#write span').textContent = kept.has(current) ? 'Edit writing' : 'Write';
     note.textContent = initialNote;
   }
   function ready() {
@@ -353,6 +355,108 @@
   reduced.addEventListener('change', finishEntries);
   motion.addEventListener('click', finishEntries);
   document.addEventListener('visibilitychange', () => { if (document.hidden) finishEntries(); });
+  // Links still open full-resolution images without scripting. No autoplay,
+  // tracked interactions, focus changes on scroll or cloned interactive elements.
+  const strip = get('.screen-strip');
+  const shots = Array.from(strip.querySelectorAll('[data-shot]'));
+  const arrows = get('#screens .shot-arrows');
+  const [left, right] = arrows.querySelectorAll('button');
+  const viewer = get('#viewer');
+  const [previousShot, nextShot] = viewer.querySelectorAll('.shot-arrows button');
+  let selected = 0;
+
+  function boundaries() {
+    const remaining = strip.scrollWidth - strip.clientWidth;
+    arrows.hidden = remaining < 2;
+    left.disabled = strip.scrollLeft <= 1;
+    right.disabled = strip.scrollLeft >= remaining - 1;
+  }
+  function pageScreens(direction) {
+    const interval = shots[1].getBoundingClientRect().left - shots[0].getBoundingClientRect().left;
+    const count = Math.max(1, Math.round(strip.clientWidth / interval));
+    strip.scrollBy({left:direction * count * interval, behavior:canMove() ? 'smooth' : 'instant'});
+  }
+  strip.addEventListener('scroll', boundaries, {passive:true});
+  new ResizeObserver(boundaries).observe(strip);
+  left.onclick = () => pageScreens(-1);
+  right.onclick = () => pageScreens(1);
+  boundaries();
+
+  function inspectShot(index) {
+    selected = (index + shots.length) % shots.length;
+    const source = shots[selected];
+    const image = source.querySelector('img').cloneNode();
+    image.loading = 'eager';
+    get('.shot-focus').replaceChildren(image);
+    get('#shot-name').textContent = source.querySelector('span').textContent;
+    get('#shot-name + span').textContent = (selected + 1) + ' / ' + shots.length;
+    if (!viewer.open) viewer.showModal();
+  }
+  shots.forEach((a,i) => {
+    a.setAttribute('aria-haspopup','dialog');
+    a.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      inspectShot(i);
+    };
+  });
+  previousShot.onclick = () => inspectShot(selected - 1);
+  nextShot.onclick = () => inspectShot(selected + 1);
+  viewer.querySelector('.dismiss').onclick = () => viewer.close();
+  viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
+  viewer.onkeydown = event => {
+    if (event.key === 'ArrowLeft') previousShot.click();
+    if (event.key === 'ArrowRight') nextShot.click();
+  };
+  get('#daily-sample').onclick = () => inspectShot(shots.findIndex(a =>
+    a.dataset.shot === (current ? 'wisdom' : 'story')));
+
+  const savedShot = get('.saved-screen a');
+  const savedViews = document.querySelectorAll('[data-saved]');
+  get('.saved-screen [role=group]').hidden = false;
+  for (const button of savedViews) {
+    button.onclick = () => {
+      const source = shots.find(a => a.dataset.shot === button.dataset.saved);
+      savedShot.href = source.href;
+      savedShot.replaceChildren(source.querySelector('img').cloneNode());
+      savedViews.forEach(option => option.setAttribute('aria-pressed', option === button));
+    };
+  }
+  savedShot.setAttribute('aria-haspopup','dialog');
+  savedShot.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    inspectShot(shots.findIndex(a => a.href === savedShot.href));
+  };
+
+  // These sample reflections come from the reviewed public library. Show them
+  // only for their original edition and keep the local demo out of visit counts.
+  const reading = get('#reading');
+  const stay = get('#stay');
+  const quote = document.createElement('button');
+  quote.setAttribute('aria-controls',reading.id);
+  get('#today .thought').replaceChildren(quote);
+  function expandReading(show) {
+    reading.hidden = !show;
+    stay.textContent = show ? 'Close reflection' : 'Stay with this thought';
+    for (const button of [stay,quote]) button.setAttribute('aria-expanded', String(show));
+    if (show) {
+      const paragraphs = samples[current].reflection.split('\n\n').map(line => {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = line;
+        return paragraph;
+      });
+      get('.passage-text').replaceChildren(...paragraphs);
+    }
+  }
+  stay.onclick = quote.onclick = () => expandReading(reading.hidden);
+  // The existing canvas scheduler owns visibility, pausing and reduced motion.
+  get('#today [data-wings]').paintWings = (ctx, seconds) => {
+    const {width,height} = ctx.canvas;
+    ctx.clearRect(0,0,width,height);
+    drawButterfly(ctx,width,height,current === 1,seconds);
+  };
+
   const clock = document.querySelectorAll('.clock');
   const switcher = get('#switcher');
   switcher.hidden = false;
@@ -368,7 +472,10 @@
     window.statifyFlight?.setEvening(index === 1);
     switcher.querySelectorAll('button').forEach((button, n) =>
       button.setAttribute('aria-pressed', n === index));
-    get('#today .thought').textContent = samples[current].thought;
+    quote.textContent = samples[current].thought;
+    get('#daily-sample span').textContent = index ? 'One wise line' : 'One good thing';
+    get('#daily-sample small').textContent = index ? 'Buddhist tradition' : 'Today’s story';
+    expandReading(false);
     updatePause();
     const edition = periods[index];
     get('#today canvas').dataset.orbit = edition.orbit;
@@ -402,7 +509,7 @@
   displaySettings();
   showEdition(first);
   showHistory(0);
-  for (const control of document.querySelectorAll('.feedback,.times,.pager,.share,#today .pause-options')) control.hidden = false;
+  for (const control of document.querySelectorAll('.feedback,.times,.pager,.share,.edition-actions,#today .pause-options')) control.hidden = false;
   clock.forEach((link, index) => {
     link.onclick = event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey) return;
@@ -435,12 +542,100 @@
     file = null;
   }
 
-  function wrapText(ctx, text) {
+  // Android 25's Butterfly.java uses 24 strokes for a share. The Today preview
+  // uses the 47-day screenshot fixture. Neither reads a visitor's activity.
+  function drawButterfly(ctx, width, height, dark, seconds = 1, progress = 1, print = false) {
+    const scale = print ? Math.min(width / 480, height / 300) :
+      .74 * Math.min(width / 392, height / 262);
+    ctx.save();
+    ctx.translate(width / 2, height / 2);
+    ctx.scale(scale, scale);
+    if (print) ctx.translate(-4, 26);
+    else ctx.translate(5 * Math.sin(seconds * .5), 33 - 7 * Math.sin(seconds * .95));
+    drawWings(ctx, dark, print ? 4.55 : seconds, print ? 1 : progress, print ? 'print' : 'today');
+    ctx.restore();
+  }
+
+  function drawWings(ctx, dark, seconds, progress, mode) {
+    const {sin, cos, PI} = Math;
+    const mark = mode === 'mark', print = mode === 'print';
+    const ink = dark ? '#fdfaf4' : '#1c1a17';
+    const accent = dark ? '#ffcf6b' : mark ? '#b47606' : '#d2930f';
+    // Positive indices follow the upper wing, negative the lower. The footer
+    // uses the sparse contours from Android's statify_wings drawable.
+    const lines = mark ? [7,-4,-9,16] : [
+      11,-7,6,-4,16,3,-10,14,-2,8,19,-9,2,12,-5,7,-12,18,4,-1,15,-8,10,20,-11,1,17,-3,9,-6,13,5,-13,21
+    ];
+    const count = print ? 24 : lines.length;
+    const previousGold = mode === 'today' ? 47 - 1 - lines.length : 0;
+    const currentLine = mode === 'today' ? previousGold : count - 1;
+    ctx.lineJoin = ctx.lineCap = 'round';
+    function stroke(color, width) {
+      ctx.lineWidth = width * (print ? 1.34 : 1);
+      ctx.strokeStyle = color;
+      ctx.stroke();
+      ctx.beginPath();
+    }
+    for (const side of [-1, 1]) {
+      const f = seconds * 1.05 + side * .16;
+      const beat = sin(f) + .28 * sin(2 * f - .55);
+      const flex = sin(f - .95) * 8;
+      function upper(k) {
+        const u = k / 21, z = sin(u * PI), w = z * (9 + 6 * sin(f + 4 * u));
+        const x = 226 - 95*u + 7*z + 9*beat, y = -124 + 41*u + 11*beat + w;
+        ctx.moveTo(5 + 47*u, -5 - 41*u);
+        ctx.bezierCurveTo(32 + 29*u, -129 + 58*u - w, 156 - 61*u, -141 + 56*u + w + 12*beat, x, y);
+        ctx.bezierCurveTo(x - 25 + 4*u, y + 33 - 19*u, 222 - 82*u + flex, -53 - 11*u + 8*beat,
+          143 - 41*u, -37 - 20*u + 7*beat);
+        ctx.bezierCurveTo(83 - 10*u, -25 - 41*u + flex - w, 53 + 24*u, -44 - 7*u + w, 5 + 47*u, -5 - 41*u);
+      }
+      function lower(k) {
+        const u = k / 13, w = sin(u * PI) * (9 + 5 * sin(f + 4*u));
+        const x = 165 - 63*u + flex, y = 44 - 19*u + 6*beat;
+        ctx.moveTo(8 + 50*u, 1 + 19*u);
+        ctx.bezierCurveTo(48 + 22*u, -34 + 42*u - w, x + 43 - 22*u, -39 + 52*u + w, x, y);
+        ctx.bezierCurveTo(x - 58 + 42*u, 130 - 82*u + 5*beat, 77 + w - 2*u, 23 + 4*u - w, 8 + 50*u, 1 + 19*u);
+      }
+      ctx.save();
+      ctx.scale(side, 1);
+      ctx.rotate(.08 * side + .067 * beat);
+      ctx.scale(.925 + .083 * cos(f + .25), 1);
+      ctx.beginPath();
+      upper(0);
+      lower(0);
+      stroke(ink, mark ? 7.4 : print ? 1.7 : 1.5);
+      ctx.moveTo(1, -12);
+      ctx.quadraticCurveTo(5, -54, 20 + 3*beat, -70 + .6*flex);
+      stroke(ink, mark ? 6.3 : print ? 1.7 : 1.5);
+      function contour(i) {
+        const k = lines[i];
+        if (k > 0) upper(k);
+        else lower(-k);
+      }
+      for (let i = previousGold; i < count; ++i) {
+        if (i === currentLine && (!previousGold || progress >= 1)) continue;
+        contour(i);
+      }
+      stroke(ink, mark ? 5.1 : 1.25);
+      if (previousGold) {
+        for (let i = 0; i < previousGold; ++i) contour(i);
+        stroke(accent, 1.25);
+      }
+      if (progress > 0) {
+        contour(currentLine);
+        if (progress < 1) ctx.setLineDash([560 * progress, 800]);
+        stroke(accent, mark ? 8.5 : print ? 3.4 : 2.6);
+      }
+      ctx.restore();
+    }
+  }
+
+  function wrapText(ctx, text, width) {
     const lines = [];
     let line = '';
     for (const word of text.split(' ')) {
       const next = line ? line + ' ' + word : word;
-      if (ctx.measureText(next).width > 880 && line) {
+      if (ctx.measureText(next).width > width && line) {
         lines.push(line);
         line = word;
       } else {
@@ -450,45 +645,89 @@
     return [...lines, line];
   }
 
-  // The website prints and exported PNGs share a layout. Only the scale changes.
-  async function imageAssets(inverted) {
-    const logo = new Image();
-    logo.src = inverted ? 'media/Statify-white.svg' : 'media/Statify-black.svg';
-    await Promise.all([document.fonts.load('700 84px Jakarta'), logo.decode()]);
-    return logo;
+  function imageAssets() {
+    return Promise.all([document.fonts.load('700 92px Jakarta'), document.fonts.load('500 27px Jakarta')]);
   }
-  function drawPrint(target, thought, slot, inverted, logo) {
+
+  // Keep the size, light, edition label and signature in sync with ThoughtShare.render.
+  // The same surface is used for the format picker, modal preview and actual PNG.
+  function drawPrint(target, thought, slot, inverted) {
     const ctx = target.getContext('2d');
     const ratio = target.width / 1080;
     const height = target.height / ratio;
-    const ink = inverted ? '#fff' : '#000';
+    const ink = inverted ? '#fdfaf4' : '#1c1a17';
+    const muted = inverted ? '#c5bfb3' : '#6a645a';
+    const gold = inverted ? '#ffcf6b' : '#bc850e';
+    ctx.save();
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    ctx.fillStyle = inverted ? '#000' : '#fff';
+    ctx.fillStyle = inverted ? '#070707' : '#fffefb';
     ctx.fillRect(0, 0, 1080, height);
-    const image = document.createElement('canvas');
-    image.height = Math.round(height * .262);
-    image.width = Math.round(image.height * 1.35);
-    window.drawStatifyOrbit(image, slot, ink);
-    ctx.drawImage(image, 540 - image.width / 2, height * .294 - image.height / 2);
+    const center = height * .291, wingHeight = Math.min(540, height * .30);
+    const light = ctx.createRadialGradient(540, center, 0, 540, center, Math.min(850, height * .48));
+    light.addColorStop(0, inverted ? '#e9a93a66' : '#f0ba5242');
+    light.addColorStop(.58, inverted ? '#e9a93a1a' : '#f0ba5212');
+    light.addColorStop(1, inverted ? '#e9a93a00' : '#f0ba5200');
+    ctx.fillStyle = light;
+    ctx.fillRect(0, 0, 1080, height);
+    ctx.save();
+    ctx.translate(58, center - wingHeight / 2);
+    drawButterfly(ctx, 964, wingHeight, inverted, 4.55, 1, true);
+    ctx.restore();
+
+    ctx.font = '500 27px Jakarta';
+    ctx.letterSpacing = '4.05px';
+    const edition = slot === 3 ? 'EVENING' : 'MORNING';
+    const start = (1080 - ctx.measureText(edition).width - 68) / 2;
+    ctx.fillStyle = gold;
+    ctx.fillRect(start, height * .476 - 13, 46, 6);
+    ctx.fillStyle = muted;
+    ctx.fillText(edition, start + 68, height * .476);
+
     ctx.fillStyle = ink;
     ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    let size = height === 1080 ? 75 : 84;
-    let lines;
-    do {
+    let size = height === 1080 ? 78 : 92;
+    let lines, lineHeight, ascent;
+    for (; size > 12; size -= 3) {
       ctx.font = '700 ' + size + 'px Jakarta';
-      ctx.letterSpacing = (-.04 * size) + 'px';
-      lines = wrapText(ctx, thought);
-      if (lines.length * size * 1.26 <= height * .33) break;
-      size -= 3;
-    } while (size > 15);
-    lines.forEach((line, n) => ctx.fillText(line, 540, height * .61 + (n - (lines.length - 1) / 2) * size * 1.26));
-    ctx.font = '700 48px Jakarta';
-    ctx.letterSpacing = '-1.92px';
-    const start = (1080 - ctx.measureText('Statify').width - 62) / 2;
-    ctx.drawImage(logo, start, height * .851 - 24, 48, 48);
+      ctx.letterSpacing = (-.035 * size) + 'px';
+      lines = wrapText(ctx, thought, 880);
+      const metrics = ctx.measureText('Mg');
+      ascent = metrics.fontBoundingBoxAscent || size;
+      lineHeight = (ascent + (metrics.fontBoundingBoxDescent || size * .25)) * 1.04;
+      if (lines.length * lineHeight <= height * .269) break;
+    }
+    // Balance the last line without increasing the number of lines.
+    let low = 0, high = 880;
+    while (high - low > 1) {
+      const width = (low + high) / 2;
+      const trial = wrapText(ctx, thought, width);
+      if (trial.length > lines.length) low = width;
+      else { high = width; lines = trial; }
+    }
+    const top = height * .645 - lines.length * lineHeight / 2;
+    lines.forEach((line, n) => ctx.fillText(line, 540, top + ascent + n * lineHeight));
+
+    const y = height * .844;
+    ctx.save();
+    ctx.translate(133, y);
+    ctx.scale(64 / 426, 64 / 426);
+    ctx.translate(-9, 42);
+    drawWings(ctx, inverted, 4.55, 1, 'mark');
+    ctx.restore();
+    ctx.font = '700 41px Jakarta';
+    ctx.letterSpacing = '-1.968px';
     ctx.textAlign = 'left';
-    ctx.fillText('Statify', start + 62, height * .851);
+    ctx.fillText('Statify', 176, y + 14);
+    ctx.font = '500 30px Jakarta';
+    ctx.letterSpacing = '.3px';
+    ctx.fillStyle = muted;
+    ctx.textAlign = 'right';
+    ctx.fillText('statify.today', 980, y + 10);
+    ctx.fillStyle = gold;
+    ctx.beginPath();
+    ctx.arc(540, y, 5, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.restore();
   }
 
   async function renderImage() {
@@ -497,9 +736,9 @@
     const height = card.height;
     get('#editor p').textContent = 'Preparing image…';
     try {
-      const logo = await imageAssets(inverted);
+      await imageAssets();
       if (version !== generation) return;
-      drawPrint(card, thought, slot, inverted, logo);
+      drawPrint(card, thought, slot, inverted);
       const blob = await new Promise(resolve => card.toBlob(resolve, 'image/png'));
       if (version !== generation) return;
       saveLink.href = URL.createObjectURL(blob);
@@ -531,13 +770,12 @@
   const fan = get('#sharing .print-fan');
   const prints = [...fan.querySelectorAll('[data-format]')];
   const isNegative = button => button.dataset.format === '1920' ? current === 1 : current === 0;
-  let logos, printed;
+  let fontsReady = false, printed;
   function updateSharing() {
-    if (!logos || printed === current) return;
+    if (!fontsReady || printed === current) return;
     for (const button of prints) {
       const negative = isNegative(button);
-      drawPrint(button.querySelector('canvas'), samples[current].thought, periods[current].orbit,
-        negative, logos[Number(negative)]);
+      drawPrint(button.querySelector('canvas'), samples[current].thought, periods[current].orbit, negative);
     }
     printed = current;
   }
@@ -547,12 +785,12 @@
       const format = formats.find(item => item.dataset.height === button.dataset.format);
       button.onclick = () => openShare(today, format, isNegative(button));
     }
-    // Load the two marks and paint only when the reader approaches the prints.
+    // Load the two fonts and paint only when the reader approaches the prints.
     const nearby = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
       nearby.disconnect();
-      Promise.all([imageAssets(false), imageAssets(true)]).then(images => {
-        logos = images;
+      imageAssets().then(() => {
+        fontsReady = true;
         updateSharing();
       }).catch(() => {
         for (const button of prints) button.querySelector('canvas').hidden = true;

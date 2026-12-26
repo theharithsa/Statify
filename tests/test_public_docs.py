@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -65,7 +66,7 @@ class PublicDocsTests(unittest.TestCase):
             self.assertIn('id="storage"', learning)
             self.assertIn('BigQuery', learning)
 
-    def test_beta_offers_two_edition_samples_and_labels_the_prototype(self):
+    def test_beta_offers_two_edition_samples_and_current_tour(self):
         with tempfile.TemporaryDirectory() as scratch:
             output = Path(scratch) / 'site'
             build(ROOT, output, publish_for='theharithsa/statify')
@@ -86,8 +87,39 @@ class PublicDocsTests(unittest.TestCase):
             self.assertFalse(any(output.rglob('thoughts.json')))
             guide = (output / 'docs/product.html').read_text(encoding='utf-8')
             for phrase in ('0.5.0 (11)', 'I’m here', '6 am and 6 pm', 'Saved thoughts',
-                           'Write privately', 'Keep it', 'Let it go', 'tel:14416', 'https://findahelpline.com/', 'Original design preview', 'historical'):
+                           'Write privately', 'Keep it', 'Let it go', 'tel:14416', 'https://findahelpline.com/', 'Statify on Android', 'build 25', 'Read the tour'):
                 self.assertIn(phrase, guide)
+            self.assertNotIn('Original design preview', guide)
+
+    def test_android_gallery_and_tour_ship_in_both_packages(self):
+        shots = {'morning', 'reflection', 'evening', 'share-dark', 'story',
+                 'wisdom', 'timeline', 'calendar', 'settings-dark'}
+        with tempfile.TemporaryDirectory() as scratch:
+            for hosting in (False, True):
+                output = Path(scratch) / str(hosting)
+                build(ROOT, output, hosting=hosting, publish_for='theharithsa/statify')
+                home = (output / 'index.html').read_text(encoding='utf-8')
+                self.assertIn('href="#screens">The app', home)
+                self.assertEqual(home.count('id="screens"'), 1)
+                entries = re.findall(
+                    r'<a href="(media/android-25-([^"]+)\.webp)" data-shot="\2">\s*'
+                    r'<img src="\1" alt="([^"]+)"[^>]+width="1080" height="2400"', home)
+                self.assertEqual({slug for _, slug, _ in entries}, shots)
+                self.assertEqual(len(entries), len(shots))
+                self.assertEqual(len({alt for _, _, alt in entries}), len(entries))
+                for asset, _, _ in entries:
+                    with (output / asset).open('rb') as image:
+                        header = image.read(12)
+                        self.assertEqual(header[:4] + header[8:], b'RIFFWEBP', asset)
+                guide = (output / 'docs/product.html').read_text(encoding='utf-8')
+                for filename, url, magic in (
+                    ('Statify-poster.jpg', 'Statify-poster.jpg', b'\xff\xd8'),
+                    ('Statify.pdf', 'Statify.pdf?v=25', b'%PDF-'),
+                    ('Statify.mp4', 'Statify.mp4?v=25', b'ftyp'),
+                ):
+                    self.assertIn(f'"../media/{url}"', guide)
+                    with (output / 'media' / filename).open('rb') as media:
+                        self.assertIn(magic, media.read(12), filename)
 
     def test_build_eleven_guides_match_the_reader_and_keep_the_preview_local(self):
         with tempfile.TemporaryDirectory() as scratch:
@@ -248,7 +280,7 @@ class PublicDocsTests(unittest.TestCase):
                 out = Path(scratch) / str(hosting)
                 build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
                 for page, should_show in {
-                    'index': ('docs/product.html#saved-sync', 'private writing stays separate'),
+                    'index': ('docs/product.html#saved-sync', 'bookmarks can sync across four linked phones'),
                     'docs/product': ('id="saved-sync"', 'privacy.html#saved-sync',
                                      'Settings → Privacy &amp; history → Sync saved readings',
                                      'Turn on', 'Cancel', 'Retry syncing readings',
@@ -286,7 +318,8 @@ class PublicDocsTests(unittest.TestCase):
                 out = Path(scratch) / str(hosting)
                 build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
                 for page, terms in {
-                    'index': ('build 22', 'encrypted writing backup', 'docs/product.html#backup',
+                    'index': ('your phone encrypts kept writing before upload',
+                              'Only phones with your key can read it', 'docs/product.html#backup',
                               'docs/privacy.html#writing-backup', 'Sync my saves'),
                     'docs/product': ('Android 0.10.1 (20) closed test', 'Android 0.10.0 (19) internal test',
                                      'Restore to Saved', 'Delete now', '24 hours without a cloud backup',

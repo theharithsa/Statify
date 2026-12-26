@@ -105,7 +105,7 @@
     }
   }
 
-  // Static PNGs use the same phase and layout as Android ThoughtShare.
+  // Static orbit for legacy samples. The current Android preview supplies its own wings.
   window.drawStatifyOrbit = (canvas, slot, ink) => {
     new Artwork(slot, false).draw(canvas.getContext('2d'), 0, ink);
   };
@@ -132,11 +132,17 @@
         if (canvas.width !== width) canvas.width = width;
         if (canvas.height !== height) canvas.height = height;
         if (move) {
-          const duration = art.history ? 10500 : 8800;
-          item.phase = (item.phase + elapsed * TURN / duration) % TURN;
+          if (canvas.paintWings) {
+            // The wing paths use different frequencies and share no orbit seam.
+            item.seconds = (item.seconds ?? 1) + Math.min(60,elapsed) / 1000;
+          } else {
+            const duration = art.history ? 10500 : 8800;
+            item.phase = (item.phase + elapsed * TURN / duration) % TURN;
+          }
           active = true;
         }
-        art.draw(ctx, item.phase, style.color);
+        if (canvas.paintWings) canvas.paintWings(ctx,item.seconds ?? 1);
+        else art.draw(ctx, item.phase, style.color);
       }
       lastTime = active ? time : null;
       if (active) requestPaint();

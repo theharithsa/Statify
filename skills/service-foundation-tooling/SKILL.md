@@ -7,6 +7,10 @@ description: Maintain Statify repository checks, service registration, public si
 
 The repository owner `theharithsa` maintains the Python standard-library scripts and GitHub Actions workflows. Read the [catalog](../catalog.json), [continuation](continuation.md) and [service contract](../../.agents/skills/app-launchpad/references/services.md). For preview content and visual acceptance, use the [website skill](../service-website/SKILL.md).
 
+## Publishing preview media
+
+The landing navigation in `scripts/build_public_docs.py` links The app to `#screens`. Preserve the interactive `#preview` anchor as well. Use `tests/test_public_docs.py` to check both output layouts for direct screenshot links, alt text, image dimensions, file signatures and versioned guide links. Keep PDFs binary in `.gitattributes` to preserve byte offsets. Check live bytes after publishing.
+
 ## Device guide checks
 
 Run the [public guide tests](../../tests/test_public_docs.py) for changes to device linking or backup guidance. Keep the build 25 ordering check for both output paths. Test the single-use encrypted transfer, expiry, removal and replay retention wording separately from legacy recovery instructions. Verify the [keyboard walkthrough](../../docs/preview-checks.md#android-build-25-linking) when navigation changes. Do not place real transfer data in fixtures.

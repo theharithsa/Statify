@@ -1,3 +1,7 @@
+## Android screenshots · 0.9.3 · 26 December 2026
+
+[Issue #76](https://github.com/theharithsa/statify/issues/76) follows [website 0.9.2](https://github.com/theharithsa/statify/commit/921f114dd86741936ecc89c43f0d3cef39f97fbf). The gallery and guided tour show nine offline Android screens. Keep the interactive samples and downloads aligned with the [capture notes](../../docs/preview-checks.md). Run the repository checks before merging. Confirm the published revision and compare media with the checked files after Hosting completes.
+
 ## Linking a phone · 0.9.2 · 26 December 2026
 
 [Issue #74](https://github.com/theharithsa/statify/issues/74) follows [website 0.9.1](https://github.com/theharithsa/statify/commit/c1e6f0126e85e15c2f65f5e78e948df1e3d0d56e). Compare both phone roles, current labels and the recovery steps with the target Android build. Use the [linking walkthrough](../../docs/preview-checks.md#android-build-25-linking). Keep the three-minute QR expiry separate from cleanup timing and label legacy instructions by build. Check the live guides after publication.
