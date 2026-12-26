@@ -1,5 +1,10 @@
 # Statify website changelog
 
+## 0.9.3 · 26 December 2026
+
+- [Issue #76](https://github.com/theharithsa/statify/issues/76) adds [nine Android screenshots](https://statify.today/#screens) with a keyboard-accessible viewer. The interactive samples now show the golden butterfly, the explanation behind each thought, Saved and the current share artwork.
+- Replaced the prototype in the [app guide](site/guides/product.html#walkthrough) with the build 25 PDF, video, poster and written tour.
+
 ## 0.9.2 · 26 December 2026
 
 - [Issue #74](https://github.com/theharithsa/statify/issues/74) adds the [build 25 walkthrough](site/guides/product.html#link-device). It shows which phone displays the code, which one scans it and when to sign in. The previous recovery steps remain available for builds 23 and 24.

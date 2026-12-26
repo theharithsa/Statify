@@ -60,10 +60,8 @@
 .home .aside p.caption { max-width:23em; margin-top:16px; font-size:14px }
 .home .kicker { display:inline-flex; align-items:center; gap:12px; font-size:14px; letter-spacing:.02em }
 .kicker::before { content:""; display:block; width:25px; height:1px; background:currentColor; opacity:.65 }
-.home #today, .home .previous { margin-inline:auto; outline:1px solid color-mix(in srgb,var(--ink) 9%,transparent) }
+.home #today { margin-inline:auto; outline:1px solid color-mix(in srgb,var(--ink) 9%,transparent) }
 .home #today { box-shadow:0 45px 80px -45px #1b183055,0 5px 18px #1b183009 }
-.home #history .previous { --history:#f3f3f4; --ink:black; --soft:#606060; color:var(--ink) }
-[data-theme=dark] .home #history .previous { --history:#171717; --ink:white; --soft:#b5b5b5 }
 .chapter { background:var(--paper); position:relative; isolation:isolate }
 #personal .aside { order:2 }
 #themes { display:flex; flex-wrap:wrap; gap:9px; margin-top:28px; max-width:365px }
@@ -261,3 +259,119 @@
   .beta-return .play-badge { width:137px }
 }
 .play-credit { color:var(--soft); font-size:12px; margin-top:12px; max-width:34em }
+
+/* Uncropped screens from the same Android release. Horizontal scrolling stays
+   native so touch, keyboard focus and the script-free gallery all agree. */
+#screens {
+  --gutter:clamp(18px,2.3vw,34px);
+  --count:4;
+  width:min(88vw,1210px);
+  margin:auto;
+  padding-top:clamp(65px,7vw,105px);
+}
+.screen-heading,.screen-actions,.watch,.shot-controls,.shot-arrows {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.screen-heading {
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;
+}
+.screen-heading h2 {
+  font-size:clamp(42px,4.9vw,74px);
+  line-height:1.09;
+  margin-top:14px;
+}
+.screen-actions { gap:clamp(18px,3vw,42px) }
+.watch { min-height:46px; font-weight:700; gap:9px; font-size:16px }
+.shot-arrows { gap:8px }
+.shot-arrows button,.dismiss { border-radius:50%; border:1px solid color-mix(in srgb,currentColor 30%,transparent) }
+.shot-arrows svg,.dismiss svg { width:19px }
+.screen-strip {
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:calc((100% + var(--gutter)) / var(--count) - var(--gutter));
+  gap:var(--gutter);
+  margin:0;
+  padding:clamp(26px,3.3vw,48px) 0 15px;
+  list-style:none;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:thin;
+  scrollbar-color:var(--muted) transparent;
+}
+.screen-strip li { scroll-snap-align:start; min-width:0 }
+.screen-strip a {
+  display:grid;
+  gap:17px;
+  font-size:16px;
+  font-weight:700;
+  text-align:center;
+  border-radius:12px;
+  touch-action:auto;
+}
+.screen-strip img,.saved-screen img {
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:8% / 3.6%;
+  border:clamp(3px,.35vw,6px) solid #1d1b1a;
+  outline:1px solid #8b837e73;
+  outline-offset:-1px;
+  box-shadow:0 13px 18px -15px #130f155c;
+  background-color:var(--history);
+}
+.screen-strip a:focus-visible { outline-offset:-2px }
+.screen-strip a:hover { opacity:1 }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  html:not([data-motion=off]) .screen-strip img { transition:transform .42s var(--pace) }
+  html:not([data-motion=off]) .screen-strip a:is(:hover,:focus-visible) img { transform:translateY(-6px) }
+}
+@media(min-width:961px) { #screens:has(.shot-arrows:not([hidden])) .screen-strip { scrollbar-width:none } }
+@media(max-width:960px) { #screens { --count:3 } }
+@media(max-width:710px) {
+  #screens { --count:2.17 }
+  .screen-actions { width:100%; justify-content:space-between }
+  .screen-strip { margin-right:-6vw; padding-right:6vw }
+  .screen-heading { gap:20px }
+}
+@media(max-width:520px) {
+  #screens { --count:1.28 }
+  .screen-strip { padding-top:22px }
+}
+#viewer {
+  background:none;
+  color:white;
+  width:100%;
+  max-width:none;
+  max-height:none;
+  height:100dvh;
+  margin:0;
+  padding:14px;
+}
+#viewer[open] { display:flex; flex-direction:column; align-items:center; justify-content:center }
+#viewer::backdrop { background:rgb(13 12 12 / .94); backdrop-filter:blur(12px) }
+#viewer .dismiss { position:absolute; top:18px; right:18px; background:#171717 }
+.shot-focus { min-height:0; height:min(100%,calc((100vw - 28px) * 20 / 9)) }
+.shot-focus img {
+  display:block;
+  height:100%;
+  width:auto;
+  max-width:100%;
+  border-radius:5% / 2.25%;
+  outline:1px solid #ffffff36;
+}
+.shot-controls { flex:none; width:min(100%,420px); justify-content:space-between; padding-top:14px }
+.shot-controls span { display:block; font-size:13px; opacity:.75; margin-top:2px }
+#viewer .shot-arrows button { background:#242321 }
+@media(max-width:570px) {
+  #viewer { padding-top:68px }
+  #viewer .dismiss { top:12px; right:14px }
+}
+@media(max-height:430px) and (orientation:landscape) {
+  #viewer[open] { flex-direction:row; gap:20px }
+  .shot-controls { flex-direction:column; width:min(32vw,200px); align-items:start }
+}

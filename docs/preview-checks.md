@@ -2,6 +2,16 @@
 
 Tested the root-mounted local Firebase package for issue #16 using synthetic text in headless Chromium. These observations refer to the review build. They do not establish live service availability.
 
+## Android build 25 screenshots
+
+[Issue #76](https://github.com/theharithsa/statify/issues/76) uses [Android 0.13.0 (25)](https://github.com/theharithsa/statify-mobile-android/tree/2e91f5146535a121772792932f1cb6f9ea2ea127) with the app’s offline test runner on an Android 17 emulator at 1080 × 2400, 420 dpi and default font scale. Production Java and resources were unchanged. The clock, city, 47 days, saved readings and editions are examples. The morning and evening reflections use `emotions-002` and `emotions-028`. One good thing and the wise line use the app’s sample cards. No real accounts, private writing or pairing codes appear.
+
+- Compared nine full-screen captures with the WebP images in [the gallery](../site/index.html#screens). Checked the main and subdirectory packages in isolated Chromium at 320, 390, 844 landscape and 1366 pixels. The checks included image decoding, keyboard navigation, a narrow screen without JavaScript, reduced motion, dark mode, both explanations and switching Saved views.
+- Verified that synthetic writing stayed out of the share preview. Checked all three export sizes in both colours and both editions at 390 and 1280 pixels. The 24 PNGs matched their preview canvases.
+- Reviewed the six rendered PDF pages and the linked destinations. Decoded 810 frames of silent video at 1080 × 1920 and 30 fps. The [guide](../site/guides/product.html#walkthrough) includes native playback controls, a poster, a download and a written tour.
+
+These checks cover the public preview. They do not exercise a signed-in device, cloud backup or Play distribution.
+
 ## First visit
 
 At 320, 390, 768 and 1366 pixels the first screen led to Today. Activating the 6 pm clock from the keyboard selected Evening. The Morning button switched the sample and the artwork together. Twenty rapid reversals settled on the expected edition. The motion toggle stopped drawing and a browser with reduced motion stayed still. Light and dark themes kept the controls legible.

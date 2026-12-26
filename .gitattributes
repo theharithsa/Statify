@@ -1,2 +1,5 @@
 # Android verifies the canonical UTF-8 representation on each platform.
 site/library.json text eol=lf
+
+# Preserve the generated PDF byte structure, including cross-reference records.
+site/media/*.pdf binary
