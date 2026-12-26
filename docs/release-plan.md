@@ -1,5 +1,9 @@
 # Release impact and verification plan
 
+## 0.9.6 · Phone preview framing
+
+[Issue #82](https://github.com/theharithsa/statify/issues/82) updates website framing only. Run the [phone preview checks](preview-checks.md#phone-preview-framing) on the gallery, Saved and the enlarged viewer. After publishing, compare the served stylesheet and repeat the viewer checks. Revert the framing change if the new crop obscures any app controls.
+
 ## 0.9.5 · Reader guide and website controls
 
 [Issue #80](https://github.com/theharithsa/statify/issues/80) covers the homepage, shared footer, reader guides and PDF. Check the [reader flow](preview-checks.md#reader-guide-and-website-controls) in both packages. Keep Android release history in engineering and policy records. The website [usage switch](usage.md) starts on for the two existing preview pages only. No changes to Android, the backend or event names.

@@ -1,5 +1,9 @@
 # Statify website changelog
 
+## 0.9.6 · 26 December 2026
+
+- [Issue #82](https://github.com/theharithsa/statify/issues/82) removes the clipped Android clock and battery strip from the website gallery, enlarged screenshots and Saved previews. The app headers and the original files are unchanged.
+
 ## 0.9.5 · 26 December 2026
 
 - [Issue #80](https://github.com/theharithsa/statify/issues/80) reorganises the [app guide](https://statify.today/docs/product.html) around everyday tasks. Follow ten shortcuts to get started, revisit writing, link a phone or find help. The six-page PDF uses the same language.

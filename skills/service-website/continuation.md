@@ -1,3 +1,7 @@
+## Phone preview framing · 0.9.6 · 26 December 2026
+
+[Issue #82](https://github.com/theharithsa/statify/issues/82) follows [website 0.9.5](https://github.com/theharithsa/statify/commit/5466bf1be4e19a43240499202838715624a1916c). The Android originals remain intact. The gallery, both Saved views and the viewer omit the top system strip. See the [preview checks](../../docs/preview-checks.md#phone-preview-framing) for the affected sizes and regression test.
+
 ## Reader guide and website controls · 0.9.5 · 26 December 2026
 
 [Issue #80](https://github.com/theharithsa/statify/issues/80) follows [website 0.9.4](https://github.com/theharithsa/statify/commit/99708dc98c834492e3d24acb30fdb033525e1775). Reader help follows current Android labels. The homepage uses compact test controls. Keep the footer switch separate from Android and preserve earlier withdrawals. Review the [browser results](../../docs/preview-checks.md#reader-guide-and-website-controls) and verify live bytes and the receiver separately after publishing.

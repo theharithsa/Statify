@@ -21,6 +21,8 @@ Keep both Saved images aligned, update the link on selection, and wait for the i
 
 ## Android gallery and tour
 
+For the framed gallery, Saved views and enlarged viewer, use the same bottom-aligned crop in `site/journey.css`. These 1080 × 2400 captures include a 60-pixel system strip. Keep the app header clear of the corners. Exclude the frame border from the image aspect ratio. When captures change, repeat the [phone preview checks](../../docs/preview-checks.md#phone-preview-framing) before adjusting the crop.
+
 Use [Android 0.13.0 (25)](https://github.com/theharithsa/statify-mobile-android/tree/2e91f5146535a121772792932f1cb6f9ea2ea127) as the current visual reference. Follow the [capture notes](../../docs/preview-checks.md). Capture full-size Android screens with the offline runner and sample content. Review the status bar and every screen for personal data, pairing codes and private notes. Use lossless WebP, explicit dimensions and descriptive alt text. Keep ordinary image links usable without JavaScript.
 
 When the app changes, check the gallery, Today, Saved, share canvas, README and guide together. Match the two sample readings to the reviewed library. Keep the PDF and video paths stable, refresh the poster and written tour, and update the version on both download links. Test keyboard focus, Escape, touch scrolling, dark mode, reduced motion and narrow landscape in both packages.

@@ -358,12 +358,20 @@
   border-radius:12px;
   touch-action:auto;
 }
+/* Show the app below the top 60px of each 1080 × 2400 Android capture. */
+.screen-strip img,.saved-screen img,.shot-focus img {
+  aspect-ratio:1080 / 2340;
+  object-fit:cover;
+  object-position:center bottom;
+}
 .screen-strip img,.saved-screen img {
+  --rim:clamp(3px,.35vw,6px);
   display:block;
-  width:100%;
+  box-sizing:content-box;
+  width:calc(100% - 2 * var(--rim));
   height:auto;
   border-radius:8% / 3.6%;
-  border:clamp(3px,.35vw,6px) solid #1d1b1a;
+  border:var(--rim) solid #1d1b1a;
   outline:1px solid #8b837e73;
   outline-offset:-1px;
   box-shadow:0 13px 18px -15px #130f155c;
@@ -400,7 +408,7 @@
 #viewer[open] { display:flex; flex-direction:column; align-items:center; justify-content:center }
 #viewer::backdrop { background:rgb(13 12 12 / .94); backdrop-filter:blur(12px) }
 #viewer .dismiss { position:absolute; top:18px; right:18px; background:#171717 }
-.shot-focus { position:relative; min-height:0; height:min(100%,calc((100vw - 28px) * 20 / 9)) }
+.shot-focus { position:relative; min-height:0; height:min(100%,calc((100vw - 28px) * 2340 / 1080)) }
 .shot-focus img {
   display:block;
   height:100%;
