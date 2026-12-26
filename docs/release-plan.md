@@ -1,5 +1,11 @@
 # Release impact and verification plan
 
+## 0.9.4 · Preview transitions
+
+[Issue #78](https://github.com/theharithsa/statify/issues/78) adjusts the interactive homepage. Keep the existing screenshots, downloads, public sample copy, opt-in measurement scope and Android app unchanged. Verify the [browser checks](testing.md#preview-motion) and [visual checks](preview-checks.md#preview-transitions) before release. Confirm the public revision and rerun the controls on statify.today after Firebase publishes.
+
+If a browser shows a blank preview, a mismatched link or unreadable labels, revert the website change together and check both editions, Saved, sharing and reduced motion again.
+
 ## 0.9.3 · Android screenshots
 
 [Issue #76](https://github.com/theharithsa/statify/issues/76) refreshes the public preview and guide using [Android 0.13.0 (25)](https://github.com/theharithsa/statify-mobile-android/tree/2e91f5146535a121772792932f1cb6f9ea2ea127). Review [both website packages](preview-checks.md), keep the existing media paths, check the revision on Firebase Hosting and compare the deployed images and downloads with the checked files. This website release leaves Android, the reading library, analytics and all API routes unchanged.

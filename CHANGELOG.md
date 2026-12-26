@@ -1,5 +1,10 @@
 # Statify website changelog
 
+## 0.9.4 · 26 December 2026
+
+- [Issue #78](https://github.com/theharithsa/statify/issues/78) gives the [Timeline and Calendar switch](https://statify.today/#history) the same motion as Morning and Evening. A slow image download keeps the previous screen in place.
+- The two editions hold their height when a thought wraps. The gallery, share formats, day marker, reflections and questions now ease between states. Pause motion and reduced motion apply to the new transitions.
+
 ## 0.9.3 · 26 December 2026
 
 - [Issue #76](https://github.com/theharithsa/statify/issues/76) adds [nine Android screenshots](https://statify.today/#screens) with a keyboard-accessible viewer. The interactive samples now show the golden butterfly, the explanation behind each thought, Saved and the current share artwork.

@@ -149,16 +149,16 @@
 
   themes.hidden = false;
   choices.forEach((button, i) => {
-    button.onclick = event => {
+    button.onclick = () => {
       if (selected === i) return;
       choices[selected].setAttribute('aria-pressed', 'false');
       button.setAttribute('aria-pressed', 'true');
       selected = i;
       sentence?.cancel();
       line.textContent = readings[i];
-      if (moving() && event.detail && line.animate) {
+      if (moving() && line.animate) {
         sentence = line.animate([{opacity:.3, transform:'translateY(8px)'}, {opacity:1, transform:'none'}],
-          {duration:650, easing:'cubic-bezier(.16,1,.3,1)'});
+          {duration:620, easing:'cubic-bezier(.23,1,.32,1)'});
       }
       schedule();
     };

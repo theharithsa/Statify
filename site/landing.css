@@ -46,8 +46,8 @@ canvas[data-orbit]{width:100%;height:clamp(245px,36svh,400px);display:block;colo
 .times{margin-top:8px}
 .times [role=group]{margin-right:-9px}
 .times [role=group] button{min-width:44px;min-height:44px}
-.times [role=group] button::before{content:"";border-radius:5px;background:var(--muted);height:5px;width:12px}
-.times button[aria-pressed=true]::before{background:var(--ink);width:26px}
+.times [role=group] button::before{content:"";border-radius:5px;background:var(--muted);height:5px;width:26px;transform:scaleX(.46)}
+.times button[aria-pressed=true]::before{background:var(--ink);transform:scaleX(1)}
 .earlier{gap:6px;align-self:center;min-height:64px;padding-block:18px 22px;margin-top:auto;font-weight:700}
 .earlier svg{transform:rotate(90deg)}
 .left{transform:rotate(180deg)}
@@ -71,10 +71,10 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
 #editor{width:min(430px,96vw);padding:12px 20px 24px;text-align:center}
 #editor h2{font-size:20px}
 #editor canvas{height:min(47svh,350px,76vw);width:auto;display:block;margin:14px auto;outline:1px solid var(--line)}
-#editor .sizes,.exports{display:flex;gap:6px;justify-content:center}
+.exports{display:flex;gap:6px;justify-content:center}
 #editor button,.exports a{font-size:15px;font-weight:700}
-.sizes button,.exports a,.exports button{flex:1;border-radius:40px;background:var(--history)}
-.sizes button[aria-pressed=true],.exports a{background:var(--ink);color:var(--paper)}
+.exports a,.exports button{flex:1;border-radius:40px;background:var(--history)}
+.exports a{background:var(--ink);color:var(--paper)}
 .exports a{padding:12px 0}
 .exports a:not([href]){pointer-events:none;opacity:.5}
 #editor p{font-size:14px;margin:12px auto;color:var(--soft)}
@@ -102,15 +102,15 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
 @media(prefers-reduced-motion:no-preference){
   html:not([data-motion=off]){scroll-behavior:smooth}
   html:not([data-motion=off]) :is(button,a){transition:opacity .16s ease,transform .16s ease}
-  html:not([data-motion=off]) button:active{transform:scale(.94)}
-  html:not([data-motion=off]) dialog[open]{animation:appear .18s ease-out}
+  html:not([data-motion=off]) button:active{transform:scale(.97)}
+  html:not([data-motion=off]) dialog[open]{animation:appear var(--slide) var(--settle)}
 }
 @keyframes appear{from{opacity:0;transform:translateY(9px)}}
 
 @media(scripting:none){canvas[data-orbit]{display:none}.period{margin-top:25px}}
 
 /* The flight and the two times share a single horizon. */
-:root{--turn:420ms;--settle:cubic-bezier(.23,1,.32,1);--wide:1160px}
+:root{--turn:420ms;--slide:380ms;--settle:cubic-bezier(.23,1,.32,1);--wide:1160px}
 .home>.wrap{max-width:calc(var(--wide) + 2 * var(--gap))}
 .home .header{height:clamp(76px,10svh,102px)}
 .home .brand{font-size:26px;gap:8px}
@@ -139,13 +139,51 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
 .aside h2,.read-more h2{font-size:clamp(42px,4.4vw,66px);line-height:1.1;letter-spacing:-.051em;margin:17px 0 0}
 .kicker{color:var(--soft);font-size:15px;font-weight:700}
 .aside p:not(.kicker),.read-more p{max-width:385px;margin:26px 0 0;font-size:clamp(17px,1.4vw,21px);color:var(--soft);letter-spacing:-.028em;line-height:1.58}
-#switcher{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;gap:0;background:var(--paper);border-radius:50px;padding:5px;margin:32px 0 0;isolation:isolate}
-#switcher::before{content:"";position:absolute;z-index:-1;inset:5px 50% 5px 5px;background:var(--ink);border-radius:40px}
-#switcher:has([data-time="1"][aria-pressed=true])::before{transform:translateX(100%)}
-#switcher button{gap:8px;font-size:15px;font-weight:700;padding-inline:20px;border-radius:50px}
-#switcher svg{width:20px;height:20px}
-#switcher button[aria-pressed=true]{color:var(--paper)}
-#switcher button:hover{opacity:1}
+/* One moving selection for edition, Saved view and share format. */
+.segments {
+  --slots:2;
+  --pad:5px;
+  display:grid;
+  grid-template-columns:repeat(var(--slots),minmax(0,1fr));
+  position:relative;
+  isolation:isolate;
+  background:var(--paper);
+  padding:var(--pad);
+  border-radius:50px;
+}
+.segments::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:var(--pad) auto var(--pad) var(--pad);
+  width:calc((100% - 2 * var(--pad)) / var(--slots));
+  background:var(--ink);
+  border-radius:inherit;
+}
+.segments:has(> button:nth-child(2)[aria-pressed=true])::before { transform:translateX(100%) }
+.segments:has(> button:nth-child(3)[aria-pressed=true])::before { transform:translateX(200%) }
+.segments button { font-size:15px; font-weight:700; border-radius:inherit; color:var(--ink) }
+.segments button[aria-pressed=true] { color:var(--paper) }
+.segments button:enabled:hover { opacity:1 }
+.segments button:focus-visible { outline-offset:2px }
+/* Invert just the label over the moving edge so it stays legible mid-slide. */
+@supports (mix-blend-mode:difference) and selector(:has(*)) {
+  @media (forced-colors:none) {
+    .segments button,.segments button[aria-pressed=true] { color:white; mix-blend-mode:difference }
+  }
+}
+@supports not selector(:has(*)) {
+  .segments::before { display:none }
+  .segments button[aria-pressed=true] { background:var(--ink) }
+}
+@media (forced-colors:active) {
+  .segments::before { display:none }
+  .segments button[aria-pressed=true] { border:2px solid Highlight; color:Highlight }
+}
+#switcher { display:inline-grid; margin:32px 0 0 }
+#switcher button { gap:8px; padding-inline:20px }
+#switcher svg { width:20px; height:20px }
+#editor .sizes { --slots:3; --pad:4px; background:var(--history) }
 .spread .edition,.previous{width:100%;max-width:412px;padding:28px 27px 10px;margin:auto;border-radius:38px;min-height:auto;background:var(--paper);box-shadow:0 24px 60px -22px #0002,0 2px 12px -3px #00000009;outline:1px solid color-mix(in srgb,var(--ink) 5%,transparent)}
 .phone-head{color:var(--ink);font-size:22px;display:flex;align-items:center;gap:5px;letter-spacing:-.05em;font-weight:700;margin-bottom:15px}
 .spread :is(.period,.context,.pager,.times,.earlier,.back){font-size:14px}
@@ -162,10 +200,13 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
 #history .archive-share{margin-top:4px}
 #history .previous .thought{font-size:clamp(22px,2vw,30px);max-width:18em}
 .saved-screen{width:min(100%,318px);margin:auto}
-.saved-screen a{display:block;border-radius:12.5% / 5.625%}
-.saved-screen [role=group]{display:flex;width:max-content;border:1px solid var(--line);border-radius:32px;padding:3px;margin:0 auto 24px}
-.saved-screen button{padding-inline:18px;border-radius:30px;font-size:14px;font-weight:700}
-.saved-screen button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+.saved-screen a { display:grid; border-radius:8% / 3.6% }
+.saved-screen a:hover { opacity:1 }
+.saved-screen .segments { width:max-content; border:1px solid var(--line); margin:0 auto 24px }
+.saved-screen button { padding-inline:18px; font-size:14px }
+.saved-screen img { grid-area:1/1 }
+.saved-screen img[aria-hidden=true] { visibility:hidden }
+.saved-screen img + img[aria-hidden=true] { opacity:0 }
 #history canvas{height:88px;margin:8px 0;width:100%}
 #archive{font-size:18px}
 .learn{display:inline-flex;align-items:center;padding:16px 0;gap:7px;margin-top:16px;font-weight:700}
@@ -387,7 +428,15 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
   display:inline-block; content:""; width:14px; height:2px; border-radius:1px; background:var(--gold); vertical-align:middle; margin-right:7px;
 }
 #today .thought { font-size:clamp(27px,2.55vw,35px); text-wrap:balance }
-#today .thought button { text-align:left; text-wrap:balance; font:inherit; letter-spacing:inherit; min-width:0 }
+/* Size the line box to both editions at the actual font size, including browser zoom. */
+#today .thought[data-alternate] { display:grid; grid-template-columns:minmax(0,1fr) }
+#today .thought[data-alternate]::before {
+  grid-area:1/1;
+  content:attr(data-alternate);
+  word-spacing:normal;
+  visibility:hidden;
+}
+#today .thought button { grid-area:1/1; display:block; text-align:left; text-wrap:balance; font:inherit; letter-spacing:inherit; min-width:0 }
 .edition-actions { color:var(--ink); font-size:15px; font-weight:700; margin-top:6px; gap:6px; flex-wrap:wrap }
 #stay { color:var(--accent); text-align:left }
 .edition-actions #stay::after { width:25px; margin:0 0 0 10px; background:currentColor }
@@ -402,6 +451,11 @@ dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
 .next-sky g { stroke:var(--gold) }
 .next-sky circle:first-child { fill:var(--gold) }
 #today[data-time="1"] .next-sky g { transform:translateX(264px) }
+@supports (offset-path:path("M0 0L1 1")) {
+  /* This section of the horizon runs from x=73 to x=337 in the SVG viewBox. */
+  .next-sky g { offset-path:path("M0 0 Q132 -22.4 264 0"); offset-rotate:0deg; offset-anchor:0 0 }
+  #today[data-time="1"] .next-sky g { transform:none; offset-distance:100% }
+}
 #today .times { margin:0 0 3px -10px }
 #today .next { font-size:13px }
 #today .pause-options { display:grid; grid-template-columns:1fr 1fr; gap:0; margin:1px -9px 8px }

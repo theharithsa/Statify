@@ -92,16 +92,51 @@
 .answers details { border-bottom:1px solid var(--line) }
 .answers summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:clamp(17px,1.45vw,20px); font-weight:700; line-height:1.35; padding:22px 0 }
 .answers summary::-webkit-details-marker { display:none }
-.answers summary::after { content:"+"; font-size:25px; font-weight:500; line-height:1 }
-.answers details[open] summary::after { content:"−" }
+.answers summary::after {
+  content:"";
+  flex:none;
+  width:14px;
+  height:14px;
+  margin-inline:3px;
+  background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center/2px 100% no-repeat;
+}
+.answers details[open] summary::after { background-size:100% 2px,2px 0 }
+@media (forced-colors:active) {
+  .answers summary::after { content:"+" }
+  .answers details[open] summary::after { content:"−" }
+}
 .answers p { font-size:17px; margin:0 0 24px; max-width:32em }
 .home .read-more nav { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; column-gap:clamp(36px,6vw,90px) }
 .home .read-more nav a:nth-last-child(2) { border-bottom:1px solid var(--line) }
 
+/* Removing transitions mid-gesture must cancel movement, even on pseudo-elements. */
+.segments::before,.times button::before,.saved-screen img,.next-sky g,.feedback svg *,
+.answers summary::after { transition:none }
+
 /* CSS loops are only enabled while the surface is visible. */
 @media (prefers-reduced-motion:no-preference) {
   html:not([data-motion=off]) .daymark { transition:transform 2.4s var(--pace) }
-  html:not([data-motion=off]) #switcher::before { transition:transform .38s var(--settle) }
+  html:not([data-motion=off]) :is(.segments,.times button)::before {
+    transition:transform var(--slide) var(--settle);
+  }
+  html:not([data-motion=off]) .next-sky g {
+    transition:offset-distance var(--slide) var(--settle), transform var(--slide) var(--settle);
+  }
+  /* Fade the upper screen over an opaque base. Reversing starts at the current opacity. */
+  html:not([data-motion=off]) .saved-screen img + img {
+    transition:opacity var(--slide) var(--settle), visibility var(--slide);
+  }
+  html:not([data-motion=off]) .saved-screen img:first-child[aria-hidden=true] {
+    transition:visibility var(--slide);
+  }
+  html:not([data-motion=off]) #themes button {
+    transition:color .18s ease, background-color .18s ease, border-color .18s ease, transform .16s ease;
+  }
+  html:not([data-motion=off]) .feedback svg :is(path,circle) {
+    transition:fill .18s ease, stroke .18s ease;
+  }
+  html:not([data-motion=off]) .answers summary::after { transition:background-size var(--slide) var(--settle) }
   html:not([data-motion=off]) .sunbeam { transition:opacity .65s ease-out }
 
   html:not([data-motion=off]) .loose-type span { animation:float-away var(--span) linear var(--start) infinite paused }
@@ -355,7 +390,7 @@
 #viewer[open] { display:flex; flex-direction:column; align-items:center; justify-content:center }
 #viewer::backdrop { background:rgb(13 12 12 / .94); backdrop-filter:blur(12px) }
 #viewer .dismiss { position:absolute; top:18px; right:18px; background:#171717 }
-.shot-focus { min-height:0; height:min(100%,calc((100vw - 28px) * 20 / 9)) }
+.shot-focus { position:relative; min-height:0; height:min(100%,calc((100vw - 28px) * 20 / 9)) }
 .shot-focus img {
   display:block;
   height:100%;
@@ -363,6 +398,13 @@
   max-width:100%;
   border-radius:5% / 2.25%;
   outline:1px solid #ffffff36;
+}
+.shot-focus img[aria-hidden=true] { position:absolute; inset:0; z-index:1; visibility:hidden }
+@keyframes dissolve { from { opacity:1; visibility:visible } to { opacity:0; visibility:visible } }
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion=off]) .shot-focus img[aria-hidden=true] {
+    animation:dissolve var(--slide) var(--settle);
+  }
 }
 .shot-controls { flex:none; width:min(100%,420px); justify-content:space-between; padding-top:14px }
 .shot-controls span { display:block; font-size:13px; opacity:.75; margin-top:2px }
@@ -374,4 +416,36 @@
 @media(max-height:430px) and (orientation:landscape) {
   #viewer[open] { flex-direction:row; gap:20px }
   .shot-controls { flex-direction:column; width:min(32vw,200px); align-items:start }
+}
+
+/* Let the browser size each answer. Older browsers keep native disclosure behaviour. */
+@supports (interpolate-size:allow-keywords) and (transition-behavior:allow-discrete) {
+  :is(.answers details, .beta-feedback)::details-content { transition:none }
+  #reading { transition:none }
+  @media (prefers-reduced-motion:no-preference) {
+    html:not([data-motion=off]) :is(.answers details, .beta-feedback)::details-content {
+      interpolate-size:allow-keywords;
+      overflow:clip;
+      height:0;
+      opacity:0;
+      transition:height var(--slide) var(--settle), opacity var(--slide) var(--settle),
+        content-visibility var(--slide) allow-discrete;
+    }
+    html:not([data-motion=off]) :is(.answers details, .beta-feedback)[open]::details-content {
+      height:auto;
+      opacity:1;
+    }
+    html:not([data-motion=off]) #reading {
+      interpolate-size:allow-keywords;
+      overflow:clip;
+      display:flow-root;
+      min-height:0;
+      transition:height var(--slide) var(--settle), opacity var(--slide) var(--settle),
+        display var(--slide) allow-discrete;
+    }
+    html:not([data-motion=off]) #reading[hidden] { height:0; opacity:0 }
+    @starting-style {
+      html:not([data-motion=off]) #reading:not([hidden]) { height:0; opacity:0 }
+    }
+  }
 }

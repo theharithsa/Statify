@@ -240,7 +240,7 @@
   }
   function reveal(section, direction, event) {
     stopTransitions();
-    if (!canMove() || !event?.detail || !section.animate || document.hidden) return;
+    if (!canMove() || !event || !section.animate || document.hidden) return;
     const box = section.getBoundingClientRect();
     if (box.bottom <= 0 || box.top >= innerHeight) return;
     const nodes = section.querySelectorAll('canvas, .thought');
@@ -382,16 +382,40 @@
   right.onclick = () => pageScreens(1);
   boundaries();
 
-  function inspectShot(index) {
+  // Decode offscreen first. A later tap or a closed viewer supersedes the request.
+  const frame = get('.shot-focus');
+  function clearPrevious(event) {
+    if (event.animationName === 'dissolve') event.target.remove();
+  }
+  frame.addEventListener('animationend', clearPrevious);
+  frame.addEventListener('animationcancel', clearPrevious);
+  let pendingShot;
+  async function inspectShot(index) {
     selected = (index + shots.length) % shots.length;
     const source = shots[selected];
     const image = source.querySelector('img').cloneNode();
     image.loading = 'eager';
-    get('.shot-focus').replaceChildren(image);
+    pendingShot = image;
+    if (viewer.open) {
+      try { await image.decode(); }
+      catch { /* Use the image's text alternative if the source is unavailable. */ }
+      if (pendingShot !== image || !viewer.open) return;
+    }
+    const previous = frame.lastElementChild;
+    if (viewer.open && previous && previous.src !== image.src && canMove()) {
+      previous.setAttribute('aria-hidden','true');
+      frame.replaceChildren(previous, image);
+    } else frame.replaceChildren(image);
     get('#shot-name').textContent = source.querySelector('span').textContent;
     get('#shot-name + span').textContent = (selected + 1) + ' / ' + shots.length;
     if (!viewer.open) viewer.showModal();
   }
+  viewer.onclose = () => {
+    if (!viewer.open) {
+      pendingShot = undefined;
+      frame.replaceChildren();
+    }
+  };
   shots.forEach((a,i) => {
     a.setAttribute('aria-haspopup','dialog');
     a.onclick = event => {
@@ -413,13 +437,34 @@
 
   const savedShot = get('.saved-screen a');
   const savedViews = document.querySelectorAll('[data-saved]');
+  const calendar = shots.find(a => a.dataset.shot === 'calendar').querySelector('img').cloneNode();
+  calendar.setAttribute('aria-hidden','true');
+  savedShot.append(calendar);
+  const screens = {timeline:savedShot.firstElementChild, calendar};
+  let shown = screens.timeline;
+  function selectSaved(next) {
+    savedViews.forEach(option => option.setAttribute('aria-pressed', screens[option.dataset.saved] === next));
+    savedShot.href = next.src;
+    savedShot.setAttribute('aria-label', next.alt);
+  }
   get('.saved-screen [role=group]').hidden = false;
   for (const button of savedViews) {
-    button.onclick = () => {
-      const source = shots.find(a => a.dataset.shot === button.dataset.saved);
-      savedShot.href = source.href;
-      savedShot.replaceChildren(source.querySelector('img').cloneNode());
-      savedViews.forEach(option => option.setAttribute('aria-pressed', option === button));
+    button.onclick = async () => {
+      const next = screens[button.dataset.saved];
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      // Update the link at once. Leave the current pixels in place until the new image is ready.
+      selectSaved(next);
+      if (next === shown) return;
+      next.loading = 'eager';
+      try { if (next.decode) await next.decode(); }
+      catch {
+        if (savedShot.href === next.src) selectSaved(shown);
+        return;
+      }
+      if (savedShot.href !== next.src) return;
+      shown.setAttribute('aria-hidden','true');
+      next.removeAttribute('aria-hidden');
+      shown = next;
     };
   }
   savedShot.setAttribute('aria-haspopup','dialog');
@@ -437,6 +482,7 @@
   quote.setAttribute('aria-controls',reading.id);
   get('#today .thought').replaceChildren(quote);
   function expandReading(show) {
+    reading.inert = !show;
     reading.hidden = !show;
     stay.textContent = show ? 'Close reflection' : 'Stay with this thought';
     for (const button of [stay,quote]) button.setAttribute('aria-expanded', String(show));
@@ -472,6 +518,7 @@
     window.statifyFlight?.setEvening(index === 1);
     switcher.querySelectorAll('button').forEach((button, n) =>
       button.setAttribute('aria-pressed', n === index));
+    quote.parentElement.dataset.alternate = samples[1 - current].thought;
     quote.textContent = samples[current].thought;
     get('#daily-sample span').textContent = index ? 'One wise line' : 'One good thing';
     get('#daily-sample small').textContent = index ? 'Buddhist tradition' : 'Today’s story';
@@ -730,15 +777,23 @@
     ctx.restore();
   }
 
-  async function renderImage() {
+  async function renderImage(animate = false) {
     resetDownload();
     const version = generation;
-    const height = card.height;
+    const height = Number(formats.find(button => button.getAttribute('aria-pressed') === 'true').dataset.height);
     get('#editor p').textContent = 'Preparing image…';
     try {
       await imageAssets();
       if (version !== generation) return;
+      // Resize only once the new artwork can be painted in the same frame.
+      if (card.height !== height) card.height = height;
       drawPrint(card, thought, slot, inverted);
+      if (animate && canMove() && !document.hidden && card.animate) {
+        const effect = card.animate([{opacity:.55, transform:'translateY(4px)'}, {opacity:1, transform:'none'}],
+          {duration:380, easing:settle.easing});
+        motionGroup.add(effect);
+        effect.onfinish = () => motionGroup.delete(effect);
+      }
       const blob = await new Promise(resolve => card.toBlob(resolve, 'image/png'));
       if (version !== generation) return;
       saveLink.href = URL.createObjectURL(blob);
@@ -749,10 +804,11 @@
       if (version === generation) get('#editor p').textContent = 'Couldn’t prepare the image. Please try again.';
     }
   }
-  function setFormat(button) {
+  function setFormat(button, animate = true) {
+    if (animate && button.getAttribute('aria-pressed') === 'true') return;
+    stopTransitions();
     formats.forEach(item => item.setAttribute('aria-pressed', item === button));
-    card.height = Number(button.dataset.height);
-    renderImage();
+    renderImage(animate);
   }
   function openShare(section, format, negative) {
     slot = periods[section === today ? current : archive[past].period].orbit;
@@ -760,7 +816,7 @@
     card.setAttribute('aria-label', thought + ' — Statify');
     inverted = negative;
     editor.showModal();
-    setFormat(format);
+    setFormat(format, false);
   }
   for (const section of [today, history]) {
     section.querySelector('.share').onclick = () =>
@@ -805,7 +861,8 @@
   formats.forEach(button => { button.onclick = () => setFormat(button); });
   get('#invert').onclick = () => {
     inverted = !inverted;
-    renderImage();
+    stopTransitions();
+    renderImage(true);
   };
   share.onclick = async () => {
     try { await navigator.share({files:[file]}); }

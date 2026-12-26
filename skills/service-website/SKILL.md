@@ -7,6 +7,12 @@ description: Maintain the Statify preview, guides and approved Android design as
 
 The repository owner `theharithsa` maintains the public site at statify.today. Read the [catalog](../catalog.json), [continuation](continuation.md) and [service contract](../../.agents/skills/app-launchpad/references/services.md). The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own release process.
 
+## Consistent preview transitions
+
+Use the shared `.segments` component for mutually exclusive edition, Saved and share format buttons. Keep the same 380 ms slide and easing. Use native buttons and one pressed option. Keep the edition ID specific to the edition control so changing Saved never becomes an analytics event.
+
+Keep both Saved images aligned, update the link on selection, and wait for the incoming image to decode. Reject stale results after a reversal and preserve the working screen on failure. Reserve space for both public thoughts with identical typography. Never measure private writing with this technique. Keep native disclosure behaviour when animated sizing is unavailable. Run the [motion checks](../../docs/testing.md#preview-motion) when editing these controls.
+
 ## Android gallery and tour
 
 Use [Android 0.13.0 (25)](https://github.com/theharithsa/statify-mobile-android/tree/2e91f5146535a121772792932f1cb6f9ea2ea127) as the current visual reference. Follow the [capture notes](../../docs/preview-checks.md). Capture full-size Android screens with the offline runner and sample content. Review the status bar and every screen for personal data, pairing codes and private notes. Use lossless WebP, explicit dimensions and descriptive alt text. Keep ordinary image links usable without JavaScript.
