@@ -69,6 +69,12 @@ For [issue #58](https://github.com/theharithsa/statify/issues/58), build both [w
 
 Read the four widget controls, the delayed tap and withdrawal behaviour, day counting, writing privacy and the Android settings recovery path. Check that the website stays signed out and requests no location, writing, keys or app data. At 320 px disable scripts. At 390 px use the dark scheme. At desktop width check the layout and navigation. Enlarge policy text to 200% and verify no horizontal scroll. Check Android and the live site separately.
 
+## Android build 25 linking
+
+For [Issue #74](https://github.com/theharithsa/statify/issues/74), open the [Android guide](../site/guides/product.html#link-device) in both generated packages. Use the keyboard to follow Link a phone → How Statify protects the transfer → How to link a phone. Follow the support link. Verify that the new phone shows the QR code, a linked phone scans it and the same Google sign-in follows approval. Read the [retention details](../site/guides/privacy.html#devices), check Recovery key in the backup guide and confirm the older code flow is labelled builds 23 and 24. Keep links to settings, technical notes and the Play test working.
+
+Local Chromium 160 passed both packages at 320 px with scripts disabled, 390 px in dark mode and 1280 px. Enlarging article text to 32 px and policy text to 200% kept content within the viewport. The checks saw no external or service requests. This covers the website only. Verify the actual two-phone flow and expiry separately.
+
 ## Android build 23 guides
 
 For [Issue #70](https://github.com/theharithsa/statify/issues/70), build the [Hosting and legacy packages](firebase-hosting.md#check-a-change). Check the launch screen and **Join the Android test** by keyboard and touch at 320 px without scripts, 390 px in dark mode and 1280 px in light mode. Check the whole invitation at 200% text. Confirm that the group precedes Play opt-in, both badges lead to the correct app listing and all steps work without scripts. Preserve the badge aspect ratio and clear space. Confirm the 100-account limit, the same-account instruction, age guidance and a private feedback path. Do not submit a real membership or feedback while testing.

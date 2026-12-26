@@ -20,9 +20,11 @@ Use the same Google account throughout. The closed test has room for 100 unique 
 
 ## Android beta
 
-The [Android guide](site/guides/product.html#home) covers 0.12.0 (23), 0.11.0 (22) and earlier versions. Features depend on the build installed from your track. Check your version in Settings. The guide covers [home screen widgets](site/guides/product.html#widgets), [city matching](site/guides/product.html#city), [saved reflections and writing](site/guides/product.html#saved) and [encrypted backup](site/guides/privacy.html#writing-backup).
+The [Android guide](site/guides/product.html#home) covers 0.13.0 (25), 0.12.1 (24), 0.12.0 (23), 0.11.0 (22) and earlier versions. Features depend on the build installed from your track. Check your version in Settings. The guide covers [home screen widgets](site/guides/product.html#widgets), [city matching](site/guides/product.html#city), [saved reflections and writing](site/guides/product.html#saved) and [encrypted backup](site/guides/privacy.html#writing-backup).
 
-Build 23 shows [version 6 of the agreement](site/guides/privacy.html#policy-notes). **Sync my saves** starts checked. Clear it before agreeing to keep new saves local. Earlier opt-outs stay in effect. The [Saved & sync guide](site/guides/product.html#saved-sync) explains bookmark visibility, how to link up to four phones and which local copies remain after removal. Kept writing is encrypted on the phone before upload. Save your recovery key offline. Cloud history and usage analytics still start off.
+In Android build 25, [link another phone](site/guides/product.html#link-device) before signing in there. The new phone shows the code. A linked phone scans and approves it. The [privacy guide](site/guides/privacy.html#devices) covers the temporary encrypted transfer and what happens if a phone is lost.
+
+Builds 23–25 use [version 6 of the agreement](site/guides/privacy.html#policy-notes). **Sync my saves** starts checked. Clear it before agreeing to keep new saves local. Earlier opt-outs stay in effect. The [Saved & sync guide](site/guides/product.html#saved-sync) explains bookmark visibility, how to link up to four phones and which local copies remain after removal. Kept writing is encrypted on the phone before upload. Save your recovery key offline. Cloud history and usage analytics still start off.
 
 Build 22 uses [policy version 5](site/guides/privacy.html#policy-notes). [Sync saved readings](site/guides/product.html#saved-sync) starts off on each phone. A reader can sync existing and future public bookmarks, including wisdom, with the same signed-in account. This can reveal interests or beliefs. Deleting the cloud list leaves phone bookmarks intact. Writing, Cloud history and usage analytics have separate controls.
 

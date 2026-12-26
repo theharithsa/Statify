@@ -1,3 +1,7 @@
+## Linking a phone · 0.9.2 · 26 December 2026
+
+[Issue #74](https://github.com/theharithsa/statify/issues/74) follows [website 0.9.1](https://github.com/theharithsa/statify/commit/c1e6f0126e85e15c2f65f5e78e948df1e3d0d56e). Compare both phone roles, current labels and the recovery steps with the target Android build. Use the [linking walkthrough](../../docs/preview-checks.md#android-build-25-linking). Keep the three-minute QR expiry separate from cleanup timing and label legacy instructions by build. Check the live guides after publication.
+
 ## Preview controls · 0.9.1 · 26 December 2026
 
 [Issue #72](https://github.com/theharithsa/statify/issues/72) follows [website 0.9.0](https://github.com/theharithsa/statify/commit/0d56051b02e8a8bdbaa7bbe66350b09b5118343b). Cover the public edition controls, sample history and four Studio effects with the [existing labels](../../docs/usage.md#preview-controls-and-startup). Verify the consent switch, private exclusions and Android testing links. Retain the same policy and public library.

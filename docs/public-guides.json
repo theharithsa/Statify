@@ -46,7 +46,7 @@
       ]
     },
     "settings": {
-      "intro": "Open Settings from Today. Check the Android version at the bottom. These steps cover build 23, build 22 and earlier tests, including Android 0.5.0 (11).",
+      "intro": "Open Settings from Today. Check the Android version at the bottom. These steps cover build 25, build 24, build 23, build 22 and earlier tests, including Android 0.5.0 (11).",
       "sections": [
         [
           "City",
@@ -61,12 +61,16 @@
           "Look under About Statify at the bottom of Settings in build 23. In build 22, tap this button in Settings while connected. Return to Today and tap the thought to read its reflection. The explanation can change while the first line stays the same. Offline, the last checked copy is still available."
         ],
         [
-          "Saved & sync in build 23",
-          "Sync my saves is checked by default in the agreement. Clear it before agreeing to keep new saves on this phone. Earlier choices to stop sync stay in effect. In Saved & sync, change Sync saved readings and Writing & backup separately. Choose Manage devices to see up to four linked phones. Verify your Google account to Remove device or Link this phone. Removing a phone stops sync and leaves its local data intact."
+          "Link device in build 25",
+          "On the new phone, tap Link device before signing in. On a linked phone, open Saved & sync → Manage devices → Link device, scan the new phone’s code and approve. Verify your Google account when asked. On the new phone, tap Continue with Google and choose the same account within three minutes. Manage devices shows your primary phone and up to three others. Remove a lost phone here to stop future sync."
+        ],
+        [
+          "Saved & sync from build 23",
+          "Sync my saves is checked by default in the agreement. Clear it before agreeing to keep new saves on this phone. Earlier choices to stop sync stay in effect. In Saved & sync, change Sync saved readings and Writing & backup separately. Choose Manage devices to see up to four linked phones. In builds 23 and 24, verify your Google account to Remove device or Link this phone. Removing a phone stops sync and leaves its local data intact."
         ],
         [
           "Writing & backup",
-          "From build 19, use Restore to Saved or Delete now within 24 hours of letting writing go on this phone. In build 23, open Saved & sync, then Writing & backup. When syncing, the first phone creates your recovery key as you keep your first note and connect. Choose Link another phone to see the key. Keep a copy offline before signing out. To use another phone, choose Link another phone and Scan a code, or use Restore with a key. In builds 19–22, encrypted backup starts off. In builds 20–22, connect to refresh the app if setup is missing. Choose Generate recovery key, keep the key offline, enter it again and tap Turn on backup. On another phone, sign in with the same account and choose Restore with a key. Restoring turns on backup for kept notes on that phone. You can rotate the key or delete the cloud copy here. Reconnect and tap Retry backup for pending changes."
+          "From build 19, use Restore to Saved or Delete now within 24 hours of letting writing go on this phone. From build 23, open Saved & sync, then Writing & backup. When syncing, the first phone creates your recovery key as you keep your first note and connect. Keep a copy offline before signing out. In build 25, choose Recovery key to view it or Link device to transfer it. In builds 23 and 24, choose Link another phone to see the key and Scan a code on the receiving phone, or use Restore with a key. In builds 19–22, encrypted backup starts off. In builds 20–22, connect to refresh the app if setup is missing. Choose Generate recovery key, keep the key offline, enter it again and tap Turn on backup. On another phone, sign in with the same account and choose Restore with a key. Restoring turns on backup for kept notes on that phone. You can rotate the key or delete the cloud copy here. Reconnect and tap Retry backup for pending changes."
         ],
         [
           "Personalisation",
@@ -86,7 +90,7 @@
         ],
         [
           "Sync saved readings",
-          "In build 23, open Saved & sync to change your bookmark setting. Under Privacy & history in build 22, this starts off on each phone. Choose Turn on to sync existing and future bookmarks with the same signed-in account. Saved references can reveal interests or beliefs. Your writing stays separate. Open Saved while connected or tap Retry syncing readings if shown. To stop and delete the cloud list for the account, tap the setting again and confirm Delete. Your phone keeps its bookmarks. If needed, reconnect and tap Retry deleting synced readings."
+          "From build 23, open Saved & sync to change your bookmark setting. Under Privacy & history in build 22, this starts off on each phone. Choose Turn on to sync existing and future bookmarks with the same signed-in account. Saved references can reveal interests or beliefs. Your writing stays separate. Open Saved while connected or tap Retry syncing readings if shown. To stop and delete the cloud list for the account, tap the setting again and confirm Delete. Your phone keeps its bookmarks. If needed, reconnect and tap Retry deleting synced readings."
         ],
         [
           "Cloud history",
@@ -179,7 +183,7 @@
       ]
     },
     "privacy": {
-      "intro": "Policy notes · Version 6 · 26 December 2026. Statify is operated by theharithsa. These notes cover Android 0.12.0 (23), Android 0.11.0 (22), Android 0.10.2 (21), earlier versions and the public website. Check your build in Settings.",
+      "intro": "Policy notes · Version 6 · 26 December 2026. Statify is operated by theharithsa. These notes cover Android 0.13.0 (25), Android 0.12.1 (24), Android 0.12.0 (23), Android 0.11.0 (22), Android 0.10.2 (21), earlier versions and the public website. Check your build in Settings.",
       "sections": [
         [
           "Google sign-in",
@@ -266,7 +270,7 @@
       ]
     },
     "terms": {
-      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. Android tests, including 0.12.0 (23) and 0.11.0 (22), are for people aged 18 and over. Statify does not provide medical or religious advice.",
+      "intro": "Statify offers a quiet moment and a space to write privately. The public website is a preview. Android tests, including 0.13.0 (25), 0.12.1 (24), 0.12.0 (23) and 0.11.0 (22), are for people aged 18 and over. Statify does not provide medical or religious advice.",
       "sections": [
         [
           "Using the preview",
@@ -274,7 +278,7 @@
         ],
         [
           "Saved readings on Android",
-          "In Android build 23, Sync my saves is checked by default before you agree. It covers existing and new bookmarks and end-to-end encrypted kept writing across up to four phones. Clear the box to keep new saves on this phone. Previous opt-outs stay in effect. In build 22 you can choose to sync saved readings on each phone. The list can reveal personal interests, including beliefs. You can use the app without syncing and delete the cloud list without deleting your account. Private writing has a separate backup setting. See Policy notes and privacy for the details."
+          "From Android build 23, Sync my saves is checked by default before you agree. It covers existing and new bookmarks and end-to-end encrypted kept writing across up to four phones. In build 25, approve a new phone on a linked phone before signing in with the same Google account. Clear the box to keep new saves on this phone. Previous opt-outs stay in effect. In build 22 you can choose to sync saved readings on each phone. The list can reveal personal interests, including beliefs. You can use the app without syncing and delete the cloud list without deleting your account. Private writing has a separate backup setting. See Policy notes and privacy for the details."
         ],
         [
           "Sharing and reuse",

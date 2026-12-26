@@ -1,3 +1,7 @@
+## Linking a phone · 0.9.2 · 26 December 2026
+
+[Issue #74](https://github.com/theharithsa/statify/issues/74) follows [website 0.9.1](https://github.com/theharithsa/statify/commit/c1e6f0126e85e15c2f65f5e78e948df1e3d0d56e). Keep both packages covered by the [build 25 guide tests](../../tests/test_public_docs.py). Check the local links, legacy labels and failure guidance. Use the [release plan](../../docs/release-plan.md#092--link-a-phone) before publishing. Device and service tests run separately.
+
 ## Preview controls · 0.9.1 · 26 December 2026
 
 [Issue #72](https://github.com/theharithsa/statify/issues/72) follows [website 0.9.0](https://github.com/theharithsa/statify/commit/0d56051b02e8a8bdbaa7bbe66350b09b5118343b). Keep the frame isolated and the provider stubbed. The [browser suite](../../qa/usage.cjs) delays the receiver, revokes consent with a pending tap and checks the page view, first 11 actions and overflow. Check both site packages, local links and the unchanged receiver before [publication](../../docs/release-plan.md#091--preview-controls).

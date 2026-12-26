@@ -7,6 +7,10 @@ description: Maintain the Statify preview, guides and approved Android design as
 
 The repository owner `theharithsa` maintains the public site at statify.today. Read the [catalog](../catalog.json), [continuation](continuation.md) and [service contract](../../.agents/skills/app-launchpad/references/services.md). The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own release process.
 
+## Linking a phone
+
+Use the [build 25 guide](../../site/guides/product.html#link-device) and [privacy notes](../../site/guides/privacy.html#devices) together. The new phone shows a three-minute QR code before Google sign-in. A linked phone scans it and approves the new phone. Keep the recovery-key QR instructions labelled builds 23 and 24. Explain the four-phone limit, retention and device loss without collecting keys or codes on the website. Check the [reader walkthrough](../../docs/preview-checks.md#android-build-25-linking) in both packages.
+
 ## Optional preview counts
 
 Use the [approved controls](../../docs/usage.md#preview-controls-and-startup). Both sample selectors and the history arrows report a generic preview action. Group all four Studio effects under motion. Keep category selections, writing, reactions, saved content, sharing, feedback, help and policy links outside the list. Verify keyboard and pointer input, a fresh opt-in and withdrawal during startup. Never queue event objects, URLs, values or element text.
