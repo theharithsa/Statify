@@ -1,5 +1,11 @@
 # Private pause preview checks
 
+## Phone preview framing
+
+[Issue #82](https://github.com/theharithsa/statify/issues/82) covers the top of the phone frame. In Chromium the original clock touched the rounded edge. Checked all nine gallery screens and opened every enlarged view at 320 × 640, 390 × 844, 844 × 390 and 1366 × 860. The revised frame starts below the system strip, with the app toolbar and bottom navigation visible.
+
+Run [the browser test](../qa/preview-motion.cjs) against both generated packages. It measures the crop using each image’s source dimensions and rendered content box, including both Saved views. Recheck the top edge and the first row of app controls when replacing screenshots.
+
 ## Reader guide and website controls
 
 [Issue #80](https://github.com/theharithsa/statify/issues/80) was checked in Chromium with the Hosting emulator, production addresses routed to loopback and the external analytics script stubbed. Use 320, 390, 768, 900, 1024 and 1366 pixel widths with light and dark colour preferences.

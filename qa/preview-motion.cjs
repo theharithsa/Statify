@@ -7,6 +7,28 @@ const saved = '.saved-screen [role=group]';
 const calendar = '[data-saved=calendar]';
 const timeline = '[data-saved=timeline]';
 
+async function checkPhoneFrames(page) {
+  const sizes = await page.locator('.screen-strip img, .saved-screen img, .shot-focus img')
+    .evaluateAll(images => Promise.all(images.map(async img => {
+      img.loading = 'eager';
+      await img.decode();
+      const style = getComputedStyle(img);
+      const width = parseFloat(style.width);
+      const height = parseFloat(style.height);
+      return {
+        name:img.src.split('/').pop(), fit:style.objectFit, position:style.objectPosition,
+        top:img.naturalHeight - img.naturalWidth * height / width
+      };
+    })));
+  assert.equal(sizes.length, 12); // Nine gallery images, two Saved views and one enlarged image.
+  for (const shot of sizes) {
+    assert.equal(shot.fit, 'cover', shot.name);
+    assert.equal(shot.position, '50% 100%', shot.name);
+    // Hide the status strip without cutting into the first row of app controls.
+    assert(Math.abs(shot.top - 60) < 2, JSON.stringify(shot));
+  }
+}
+
 async function check(page, width) {
   await page.setViewportSize({width, height:850});
   await page.goto(url.href);
@@ -55,6 +77,7 @@ async function check(page, width) {
   assert.match(await link.getAttribute('href'), /timeline/);
   await link.press('Enter');
   assert.equal(await page.locator('#shot-name').innerText(), 'Timeline');
+  await checkPhoneFrames(page);
   await page.keyboard.press('Escape');
   assert(await link.evaluate(el => el === document.activeElement));
 }
