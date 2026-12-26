@@ -28,3 +28,23 @@ not required. Symlink tests skip only when the platform denies or lacks symlink
 creation; path, collision and lock tests still run. Missing review commits produce
 a warning when Git history is available; fetch history or review and refresh the
 continuation. Source archives can validate without Git history.
+
+## Preview motion
+
+The [browser check](../qa/preview-motion.cjs) uses Node, playwright-core and Chromium outside the public bundle. Serve both built packages on loopback, for example with the following commands from the repository root. Use an empty scratch directory for the builds.
+
+```sh
+preview=$(mktemp -d)
+python3 scripts/build_public_docs.py --output "$preview/hosting" --hosting --publish-for theharithsa/statify
+python3 scripts/build_public_docs.py --output "$preview/statify" --publish-for theharithsa/statify
+python3 -m http.server 49274 --bind 127.0.0.1 --directory "$preview"
+```
+
+In another shell, make playwright-core available to Node. Set CHROMIUM to the browser executable if using a local installation. Run both checks, then stop the local server.
+
+```sh
+node qa/preview-motion.cjs http://127.0.0.1:49274/hosting/
+node qa/preview-motion.cjs http://127.0.0.1:49274/statify/
+```
+
+The script tests a delayed download locally. See [preview transitions](preview-checks.md#preview-transitions) for the additional visual checks.

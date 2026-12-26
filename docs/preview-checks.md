@@ -2,6 +2,16 @@
 
 Tested the root-mounted local Firebase package for issue #16 using synthetic text in headless Chromium. These observations refer to the review build. They do not establish live service availability.
 
+## Preview transitions
+
+[Issue #78](https://github.com/theharithsa/statify/issues/78) was checked in isolated Chromium against the root and subdirectory builds. The original Saved selector changed in a single frame. Both selectors now move for 380 ms with the same easing. The [repeatable browser check](../qa/preview-motion.cjs) seeks an intermediate frame and checks the resting selection.
+
+- At 390 and 1366 px, follow both directions and reverse mid-slide. Exercise the 320 px paused state and 844 px landscape with reduced motion. Press Enter and Space, open the selected screenshot and close it with Escape. Check that the link, screen, focus and accessible name agree. Interrupt a running slide using each motion setting.
+- Hold the Calendar response, switch back and release it. The Timeline stays visible and the late response leaves it selected. A failed response restores the working link and selection. A separate sweep across 179 widths per package found no change in thought height between the two editions.
+- Check opening and closing frames on the reflection, FAQ and feedback disclosure. Sample the day marker along its curve. Check the viewer after fast arrow keys and the three share formats after inversion. The 24 PNG comparisons at 390 and 1280 px matched their preview canvases.
+
+These checks used sample content and browser viewports. They cover the website only.
+
 ## Android build 25 screenshots
 
 [Issue #76](https://github.com/theharithsa/statify/issues/76) uses [Android 0.13.0 (25)](https://github.com/theharithsa/statify-mobile-android/tree/2e91f5146535a121772792932f1cb6f9ea2ea127) with the app’s offline test runner on an Android 17 emulator at 1080 × 2400, 420 dpi and default font scale. Production Java and resources were unchanged. The clock, city, 47 days, saved readings and editions are examples. The morning and evening reflections use `emotions-002` and `emotions-028`. One good thing and the wise line use the app’s sample cards. No real accounts, private writing or pairing codes appear.

@@ -1,3 +1,7 @@
+## Preview transitions · 0.9.4 · 26 December 2026
+
+[Issue #78](https://github.com/theharithsa/statify/issues/78) follows [website 0.9.3](https://github.com/theharithsa/statify/commit/773f404f76088ef4bbb18ad4707941e9e72897af). Timeline and Calendar share the edition slider and crossfade the two existing Android screens. [Local results](../../docs/preview-checks.md#preview-transitions) cover intermediate positions, keyboard, interruptions, delayed images and export fidelity. Check the Firebase revision and exercise the public controls after release. No changes to Android, telemetry or data contracts.
+
 ## Android screenshots · 0.9.3 · 26 December 2026
 
 [Issue #76](https://github.com/theharithsa/statify/issues/76) follows [website 0.9.2](https://github.com/theharithsa/statify/commit/921f114dd86741936ecc89c43f0d3cef39f97fbf). The gallery and guided tour show nine offline Android screens. Keep the interactive samples and downloads aligned with the [capture notes](../../docs/preview-checks.md). Run the repository checks before merging. Confirm the published revision and compare media with the checked files after Hosting completes.

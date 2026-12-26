@@ -100,7 +100,7 @@
       <li>
         <a href="media/android-25-timeline.webp" data-shot="timeline">
           <img src="media/android-25-timeline.webp" alt="Saved thoughts, stories and wisdom arranged by day on the timeline." loading="lazy" decoding="async" width="1080" height="2400">
-          <span>Saved</span>
+          <span>Timeline</span>
         </a>
       </li>
       <li>
@@ -166,7 +166,7 @@
       <p class="kicker">Today</p>
       <h2>Two pauses.<br>One day.</h2>
       <p>At 6 am in your city, a thought arrives for the day ahead. At 6 pm, a new one takes its place. Each stays until the next edition.</p>
-      <div id="switcher" role="group" aria-label="Choose a sample" hidden>
+      <div id="switcher" class="segments" role="group" aria-label="Choose a sample" hidden>
         <button data-time="0" aria-pressed="true"><svg aria-hidden="true"><use href="#sunrise"/></svg>Morning</button>
         <button data-time="1" aria-pressed="false"><svg aria-hidden="true"><use href="#dusk"/></svg>Evening</button>
       </div>
@@ -292,7 +292,7 @@
     </div>
     </div>
     <div class="saved-screen">
-      <div role="group" hidden aria-label="Saved view">
+      <div class="segments" role="group" hidden aria-label="Saved view">
         <button aria-pressed="true" data-saved="timeline">Timeline</button>
         <button aria-pressed="false" data-saved="calendar">Calendar</button>
       </div>
@@ -404,7 +404,7 @@
     <h2 id="share-title">Share thought</h2><button id="invert">Invert</button>
   </div>
   <canvas width="1080" height="1920" role="img" aria-label="Thought preview"></canvas>
-  <div class="sizes" role="group" aria-label="Image format">
+  <div class="sizes segments" role="group" aria-label="Image format">
     <button aria-pressed="true" data-height="1920">Story</button>
     <button aria-pressed="false" data-height="1350">Portrait</button>
     <button aria-pressed="false" data-height="1080">Square</button>
