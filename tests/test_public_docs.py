@@ -86,10 +86,45 @@ class PublicDocsTests(unittest.TestCase):
             self.assertNotRegex((home + script).lower(), r'\b(midnight|midday|noon|six hours)\b')
             self.assertFalse(any(output.rglob('thoughts.json')))
             guide = (output / 'docs/product.html').read_text(encoding='utf-8')
-            for phrase in ('0.5.0 (11)', 'I’m here', '6 am and 6 pm', 'Saved thoughts',
-                           'Write privately', 'Keep it', 'Let it go', 'tel:14416', 'https://findahelpline.com/', 'Statify on Android', 'build 25', 'Read the tour'):
+            for phrase in ('Your first edition', 'shared count', '6 am and 6 pm', 'Saved → Thoughts',
+                           'Write a private note', 'Keep it', 'Let it go', 'tel:14416', 'https://findahelpline.com/', 'Statify on Android', 'Read the tour'):
                 self.assertIn(phrase, guide)
             self.assertNotIn('Original design preview', guide)
+
+    def test_signed_out_help_uses_app_tasks_and_shared_licensed_footer(self):
+        license_text = (ROOT / 'LICENSE').read_text(encoding='utf-8')
+        self.assertIn('MIT License', license_text)
+        copyright_line = next(line for line in license_text.splitlines() if line.startswith('Copyright (c) '))
+        credit = copyright_line.replace('Copyright (c) ', '© ')
+        with tempfile.TemporaryDirectory() as scratch:
+            for hosting in (True, False):
+                out = Path(scratch) / str(hosting)
+                build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
+                for path in out.rglob('*.html'):
+                    if path.name == 'measure.html':
+                        continue
+                    page = path.read_text(encoding='utf-8')
+                    self.assertEqual(page.count('<footer'), 1, path)
+                    footer = page.split('<footer', 1)[1]
+                    self.assertEqual(footer.count(credit), 1, path)
+                    self.assertIn('href="https://github.com/theharithsa/statify/blob/main/LICENSE"', footer)
+                    self.assertIn('privacy.html#website-analytics', footer)
+                    self.assertEqual(footer.count('id="usage"'), 1, path)
+                    self.assertIn('href="#main"', footer)
+                for name in ('product', 'settings', 'learning'):
+                    page = (out / 'docs' / f'{name}.html').read_text(encoding='utf-8')
+                    article = page.split('<article>', 1)[1].split('</article>', 1)[0]
+                    self.assertNotRegex(re.sub('<[^>]+>', '', article), r'(?i)\b(builds?|\d+\.\d+\.\d+)\b')
+                    nav = page.split('aria-label="Documentation">', 1)[1].split('</nav>', 1)[0]
+                    self.assertEqual(nav.count('aria-current="page"'), 1)
+                    self.assertNotIn('technical.html', nav)
+                    self.assertNotIn('pipeline.html', nav)
+                guide = (out / 'docs/product.html').read_text(encoding='utf-8')
+                nav = guide.split('aria-label="In this guide">', 1)[1].split('</nav>', 1)[0]
+                for target in ('testing', 'home', 'keep', 'saved', 'link-device', 'backup',
+                               'widgets', 'city', 'talk', 'walkthrough'):
+                    self.assertIn(f'href="#{target}"', nav)
+                    self.assertEqual(guide.count(f'id="{target}"'), 1)
 
     def test_android_gallery_and_tour_ship_in_both_packages(self):
         shots = {'morning', 'reflection', 'evening', 'share-dark', 'story',
@@ -114,26 +149,26 @@ class PublicDocsTests(unittest.TestCase):
                 guide = (output / 'docs/product.html').read_text(encoding='utf-8')
                 for filename, url, magic in (
                     ('Statify-poster.jpg', 'Statify-poster.jpg', b'\xff\xd8'),
-                    ('Statify.pdf', 'Statify.pdf?v=25', b'%PDF-'),
+                    ('Statify.pdf', 'Statify.pdf?v=guide', b'%PDF-'),
                     ('Statify.mp4', 'Statify.mp4?v=25', b'ftyp'),
                 ):
                     self.assertIn(f'"../media/{url}"', guide)
                     with (output / 'media' / filename).open('rb') as media:
                         self.assertIn(magic, media.read(12), filename)
 
-    def test_build_eleven_guides_match_the_reader_and_keep_the_preview_local(self):
+    def test_public_guides_match_the_reader_and_keep_the_preview_local(self):
         with tempfile.TemporaryDirectory() as scratch:
             for hosting in (True, False):
                 output = Path(scratch) / str(hosting)
                 build(ROOT, output, hosting=hosting, publish_for='theharithsa/statify')
                 for name, phrases in {
-                    'product': ['100 unique Statify accounts', 'Skip for now', 'Earlier builds have no recovery window',
+                    'product': ['100 unique Statify accounts', 'Skip for now', '24 hours to restore it',
                                 'Report this thought', 'privacy.html#presence'],
                     'learning': ['Use these categories', 'every third edition', 'no longer learns'],
                     'technical': ['pausePresence', 'without joining', 'no news'],
-                    'settings': ['0.5.0 (11)', 'Remove past learned preferences', 'Sync categories'],
+                    'settings': ['Personalisation', 'Remove past learned preferences', 'Sync categories'],
                     'privacy': ['48 hours after the first person', 'Sync categories', 'Android backup',
-                                'Website analytics starts off', 'earlier versions'],
+                                'Website analytics starts on', 'earlier versions'],
                 }.items():
                     page = (output / 'docs' / f'{name}.html').read_text(encoding='utf-8')
                     for phrase in phrases:
@@ -168,8 +203,8 @@ class PublicDocsTests(unittest.TestCase):
                 self.assertIn('separate from the shared edition total and the optional January usage count', policy)
                 self.assertIn('We don’t record your screen', policy)
                 guide = (out / 'docs/product.html').read_text(encoding='utf-8')
-                for phrase in ('0.7.0 (14)', 'Stay with this thought', 'One good thing',
-                               'One wise line', 'full page', 'Some thoughts stand alone', 'all 160 active thoughts', 'butterfly'):
+                for phrase in ('once per edition', 'Stay with this thought', 'One good thing',
+                               'One wise line', 'full page', 'Some thoughts stand alone', 'Read the source', 'butterfly'):
                     self.assertIn(phrase, guide)
 
     def test_android_invitation_and_feedback_in_both_packages(self):
@@ -214,7 +249,7 @@ class PublicDocsTests(unittest.TestCase):
                 offsets = [guide.index(step) for step in steps]
                 self.assertEqual(offsets, sorted(offsets))
                 self.assertNotIn('Scan a code', guide)
-                for term in ('primary phone', 'link three more', 'build 24 stay linked', 'three minutes',
+                for term in ('primary phone', 'link three more', 'Keep both phones together', 'three minutes',
                              'Signing out alone keeps a phone linked', 'privacy.html#devices',
                              'privacy.html#support', 'A recovery key alone can’t link a phone'):
                     self.assertIn(term, guide)
@@ -226,7 +261,7 @@ class PublicDocsTests(unittest.TestCase):
                 self.assertNotIn('contains your recovery key', current)
                 self.assertIn('contains your recovery key', older)
                 self.assertIn('pending transfers and link request fingerprints', pages['privacy'])
-                self.assertIn('Link device in build 25', pages['settings'])
+                self.assertIn('choose Link device on its sign-in screen', pages['settings'])
                 self.assertIn('Continue with Google', pages['settings'])
                 self.assertIn('temporary private key in memory', pages['technical'])
                 self.assertIn('0.13.0 (25)', pages['terms'])
@@ -242,29 +277,29 @@ class PublicDocsTests(unittest.TestCase):
                                 'Earlier choices to stop sync stay in effect', 'random installation identifier',
                                 'id="devices"', 'Manage devices', 'cannot erase data already saved',
                                 'recovery key automatically', 'QR code', 'linked device records',
-                                'Website analytics starts off', 'clicks on the closed test steps'),
-                    'product': ('Android 0.12.0 (23)', 'Sync my saves', 'Saved &amp; sync',
-                                'Manage devices', 'Link another phone', 'Scan a code', 'Restore with a key',
+                                'Website analytics starts on', 'clicks on the closed test steps'),
+                    'product': ('Agree and continue', 'Sync my saves', 'Saved &amp; sync',
+                                'Manage devices', 'Link a phone', 'Scan the code', 'Restore with a key',
                                 'Save image', '9:16', 'About Statify'),
                     'technical': ('a random installation ID', 'up to four phones per account'),
-                    'settings': ('Sync my saves', 'Earlier choices', 'About Statify', 'Scan a code'),
+                    'settings': ('Sync my saves', 'Earlier choices', 'About Statify', 'scan the code'),
                     'terms': ('0.12.0 (23)', 'checked by default', 'end-to-end encrypted', 'opt-outs'),
                 }.items():
                     page = (out / f'docs/{name}.html').read_text(encoding='utf-8')
                     for term in terms:
                         self.assertIn(term, page, f'{name} needs {term}')
 
-    def test_build_22_reading_saved_and_city_guides_in_both_packages(self):
+    def test_reading_saved_and_city_guides_in_both_packages(self):
         with tempfile.TemporaryDirectory() as scratch:
             for hosting in (True, False):
                 out = Path(scratch) / str(hosting)
                 build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
                 for page, terms in {
-                    'product': ('Android 0.11.0 (22)', 'href="#library"', 'id="library"',
-                                'Settings → Check for updates', 'Readings are up to date.',
+                    'product': ('Check for updated readings', 'href="#library"', 'id="library"',
+                                'Settings → About Statify → Check for updates', 'readings are up to date',
                                 'Read the source', 'Profile → Saved → Thoughts', 'Read reflection',
-                                'Read writing', 'withdrawn explanation', 'fresh position'),
-                    'settings': ('build 22', 'Check for updates',
+                                'Read writing', 'reflection has been withdrawn', 'time zone'),
+                    'settings': ('Your city', 'Check for updates',
                                  'first line stays the same', 'region and time zone'),
                     'technical': ('product.html#library', 'after the edition expires',
                                   'thought ID and words must both match', 'conflicting signals',
@@ -274,7 +309,7 @@ class PublicDocsTests(unittest.TestCase):
                     for term in terms:
                         self.assertIn(term, html, f'{page} needs {term}')
 
-    def test_build_22_sync_requires_a_choice_and_distinguishes_cloud_deletion(self):
+    def test_sync_explains_existing_choices_and_distinguishes_cloud_deletion(self):
         with tempfile.TemporaryDirectory() as scratch:
             for hosting in (True, False):
                 out = Path(scratch) / str(hosting)
@@ -282,10 +317,10 @@ class PublicDocsTests(unittest.TestCase):
                 for page, should_show in {
                     'index': ('docs/product.html#saved-sync', 'bookmarks can sync across four linked phones'),
                     'docs/product': ('id="saved-sync"', 'privacy.html#saved-sync',
-                                     'Settings → Privacy &amp; history → Sync saved readings',
-                                     'Turn on', 'Cancel', 'Retry syncing readings',
+                                     'Settings → Saved &amp; sync', 'Sync saved readings',
+                                     'Turn on', 'confirm with', 'Retry syncing readings',
                                      'Retry deleting synced readings', 'leaves bookmarks on your phones'),
-                    'docs/settings': ('Sync saved readings', 'off on each phone',
+                    'docs/settings': ('Sync saved readings', 'Earlier choices to stop syncing',
                                       'Retry deleting synced readings', 'Retry syncing readings'),
                     'docs/privacy': ('product.html#saved-sync', 'Build 22 requires version 5',
                                      'synced readings, cloud history, encrypted writing backup'),
@@ -321,12 +356,11 @@ class PublicDocsTests(unittest.TestCase):
                     'index': ('your phone encrypts kept writing before upload',
                               'Only phones with your key can read it', 'docs/product.html#backup',
                               'docs/privacy.html#writing-backup', 'Sync my saves'),
-                    'docs/product': ('Android 0.10.1 (20) closed test', 'Android 0.10.0 (19) internal test',
-                                     'Restore to Saved', 'Delete now', '24 hours without a cloud backup',
+                    'docs/product': ('Recover a note', 'on the same phone',
+                                     'Restore to Saved', 'Delete now', '24 hours to recover the note',
                                      'only copy', 'Already have a recovery key?', 'Delete copy'),
-                    'docs/settings': ('builds 20–22', 'encrypted backup starts off',
-                                      'Generate recovery key', 'Turn on backup', 'Restore with a key',
-                                      'Retry backup'),
+                    'docs/settings': ('Writing &amp; backup', '24 hours', 'Recovery key offline',
+                                      'rotate the key', 'keep both copies'),
                     'docs/privacy': ('Version 5 · 26 December 2026', 'builds 20–22',
                                      'Android 0.10.2 (21)', 'The 24-hour recovery window',
                                      'Accepting the agreement alone leaves backup off', 'Turn on backup',
@@ -341,25 +375,24 @@ class PublicDocsTests(unittest.TestCase):
                                   'restore-verified-v4', 'signed-in restore is verified'):
                         self.assertNotIn(stale, html)
                 guide = (out / 'docs/product.html').read_text(encoding='utf-8')
-                steps = guide.split('<h2 id="backup">', 1)[1].split('<h2 id="one-good-thing">', 1)[0]
-                for step in ('Backup starts off', 'builds 20–22', 'Check for updates',
-                             'Generate recovery key', 'keep it offline', 'Enter the key again',
-                             'Turn on backup', 'Encrypted backup updated.', 'Restore with a key',
-                             'Restore &amp; back up', 'turns on backup', 'If a note differs',
+                steps = guide.split('<h2 id="backup">', 1)[1].split('<h2 id="widgets">', 1)[0]
+                for step in ('Sync my saves', 'creates a recovery key automatically',
+                             'Turn on writing sync', 'keep it offline', 'link your new phone',
+                             'Restore with a key', 'Restore &amp; back up', 'If a note differs',
                              'Rotate recovery key', 'Keep both keys', 'Retry backup',
                              'Delete cloud backup', 'Notes on this phone stay in Saved'):
                     self.assertIn(step, steps, f'Backup guide needs {step}')
                 self.assertNotIn('<input', steps)
 
-    def test_build_19_backup_widget_and_location_boundaries_in_both_packages(self):
+    def test_backup_widget_and_location_boundaries_in_both_packages(self):
         with tempfile.TemporaryDirectory() as scratch:
             for hosting in (True, False):
                 out = Path(scratch) / str(hosting)
                 build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
                 for page, terms in {
                     'index': ('docs/privacy.html#writing-backup', 'docs/product.html#widgets'),
-                    'docs/product': ('Android 0.10.0 (19)', 'Check location', 'id="backup"',
-                                     'Settings → Writing &amp; backup', 'id="widgets"', 'Days here',
+                    'docs/product': ('Use approximate location', 'Check location', 'id="backup"',
+                                     'Settings → Saved &amp; sync → Writing &amp; backup', 'id="widgets"', 'Days here',
                                      'And you?', 'All in one', 'exact thought', 'withdrawn', '24 hours'),
                     'docs/privacy': ('Version 5 · 26 December 2026', 'Builds 19, 20 and 21 require version 4',
                                      'id="writing-backup"', 'Backup starts off', 'end-to-end encrypted',
@@ -378,14 +411,14 @@ class PublicDocsTests(unittest.TestCase):
                                   'upcoming Android build 14', 'Written and checked by AI'):
                         self.assertNotIn(stale, html)
 
-    def test_build_17_city_writing_and_photo_in_both_signed_out_guides(self):
+    def test_city_writing_and_photo_in_both_signed_out_guides(self):
         with tempfile.TemporaryDirectory() as scratch:
             for hosting in (True, False):
                 out = Path(scratch) / str(hosting)
                 build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
                 for slug, terms in {
-                    'product': ('Android 0.8.1 (17)', 'Use approximate location', 'Keep this city manually',
-                                'privacy.html#city-and-photo', 'status bar', 'Animate artwork',
+                    'product': ('Settings → Your city', 'Use approximate location', 'Keep this city manually',
+                                'privacy.html#city-and-photo', 'region and time zone', 'Animate artwork',
                                 'Profile → Saved → Writing', 'Read writing', 'Edit writing',
                                 '2 am on Friday', 'Older notes', 'Timeline', 'Calendar'),
                     'privacy': ('Version 5 · 26 December 2026', 'id="city-and-photo"', 'product.html#city',
@@ -548,7 +581,7 @@ class PublicDocsTests(unittest.TestCase):
                 self.assertIn(f'href="{mount}docs/product.html"', error)
                 self.assertIn(f'href="{signin}"', error)
                 for page in ('index.html', 'docs/privacy.html', 'docs/terms.html', 'docs/security.html', 'errors/501.html'):
-                    self.assertIn('aria-label="Policies"', (out / page).read_text(encoding='utf-8'))
+                    self.assertIn('aria-label="Policies and support"', (out / page).read_text(encoding='utf-8'))
             with self.assertRaisesRegex(ValueError, 'review the product'):
                 build(root, parent / 'other', publish_for='someone/other')
 

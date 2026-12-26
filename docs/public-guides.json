@@ -11,19 +11,53 @@
   },
   "guides": {
     "product": {
-      "intro": "One thought each morning and evening. A quiet minute to read, write or simply be here.",
+      "intro": "Find your first thought, revisit something you saved or get set up on a new phone.",
       "sections": [
         [
-          "Share a thought",
-          "Tap Share thought to preview the card. Choose Share to pick an app, or Save image to keep a copy. Use Story for a vertical 9:16 image when the format choices appear. Only the thought, artwork and butterfly go on the card. Your writing and location stay out."
+          "Tell us what you think",
+          "What felt easy? Where did you get stuck? Open Settings → Contact Statify to tell us. A short message is enough."
+        ]
+      ],
+      "topics": [
+        [
+          "testing",
+          "Get started"
         ],
         [
-          "If something looks wrong",
-          "Check your city in Settings and reopen the app when connected. To flag a concern, choose Report this thought within 24 hours of the edition’s creation. You can also reach us through Contact Statify."
+          "home",
+          "Read and share"
         ],
         [
-          "A question for testers",
-          "Did you feel a little lighter afterwards? You can share feedback through Contact Statify in Settings. Leave out your private writing, recovery keys and QR codes."
+          "keep",
+          "Write a note"
+        ],
+        [
+          "saved",
+          "Saved items"
+        ],
+        [
+          "link-device",
+          "Link a phone"
+        ],
+        [
+          "backup",
+          "Recover a note"
+        ],
+        [
+          "widgets",
+          "Add a widget"
+        ],
+        [
+          "city",
+          "Change city"
+        ],
+        [
+          "talk",
+          "Get help"
+        ],
+        [
+          "walkthrough",
+          "Watch the tour"
         ]
       ]
     },
@@ -32,7 +66,7 @@
       "sections": [
         [
           "What the public site does",
-          "Firebase Hosting serves the sample editions at statify.today. The preview does not ask for your location or sign-in. It stores no account records and never submits your text or feedback. The original walkthrough shows an earlier prototype."
+          "Firebase Hosting serves the sample editions at statify.today. The preview does not ask for your location or sign-in. It stores no account records and never submits your text or feedback. The walkthrough uses sample content captured from the Android app."
         ]
       ]
     },
@@ -40,77 +74,73 @@
       "intro": "Choose the kinds of thoughts you’d like to see. You can change your mind or skip this entirely.",
       "sections": [
         [
-          "Shared training",
-          "Statify does not train a shared model on your activity. The website preview keeps your choices in the page until you reload it."
+          "Your choices on the website",
+          "Trying a category on the website only changes the sample you see. Your choices clear when you leave or reload the page."
         ]
       ]
     },
     "settings": {
-      "intro": "Open Settings from Today. Check the Android version at the bottom. These steps cover build 25, build 24, build 23, build 22 and earlier tests, including Android 0.5.0 (11).",
+      "intro": "Tap the sliders at the top of Today. Here’s where to find each setting.",
       "sections": [
         [
-          "City",
-          "Open Your city. Tap Use approximate location and allow Android access while you use the app. Tap the nearest city if it looks right, check its time zone and finish setup. From build 21, Wi-Fi and mobile networks can help find a recent position. If the suggestions differ, check the region and time zone. Automatic mode checks again when you open Statify and switches only on a clear match. If Profile shows Check location, open Your city for help with Android permissions or location settings. Choose Keep this city manually to stop automatic checks. You can also type a city name, tap Search and select a result without granting permission."
-        ],
-        [
-          "Home screen widgets",
-          "From build 19, choose Today’s thought, Days here, And you? or All in one. Confirm the pin or add the widget from your Android home screen. Opening the app counts a visit. Seeing a widget never does."
-        ],
-        [
-          "Check for updates",
-          "Look under About Statify at the bottom of Settings in build 23. In build 22, tap this button in Settings while connected. Return to Today and tap the thought to read its reflection. The explanation can change while the first line stays the same. Offline, the last checked copy is still available."
-        ],
-        [
-          "Link device in build 25",
-          "On the new phone, tap Link device before signing in. On a linked phone, open Saved & sync → Manage devices → Link device, scan the new phone’s code and approve. Verify your Google account when asked. On the new phone, tap Continue with Google and choose the same account within three minutes. Manage devices shows your primary phone and up to three others. Remove a lost phone here to stop future sync."
-        ],
-        [
-          "Saved & sync from build 23",
-          "Sync my saves is checked by default in the agreement. Clear it before agreeing to keep new saves on this phone. Earlier choices to stop sync stay in effect. In Saved & sync, change Sync saved readings and Writing & backup separately. Choose Manage devices to see up to four linked phones. In builds 23 and 24, verify your Google account to Remove device or Link this phone. Removing a phone stops sync and leaves its local data intact."
-        ],
-        [
-          "Writing & backup",
-          "From build 19, use Restore to Saved or Delete now within 24 hours of letting writing go on this phone. From build 23, open Saved & sync, then Writing & backup. When syncing, the first phone creates your recovery key as you keep your first note and connect. Keep a copy offline before signing out. In build 25, choose Recovery key to view it or Link device to transfer it. In builds 23 and 24, choose Link another phone to see the key and Scan a code on the receiving phone, or use Restore with a key. In builds 19–22, encrypted backup starts off. In builds 20–22, connect to refresh the app if setup is missing. Choose Generate recovery key, keep the key offline, enter it again and tap Turn on backup. On another phone, sign in with the same account and choose Restore with a key. Restoring turns on backup for kept notes on that phone. You can rotate the key or delete the cloud copy here. Reconnect and tap Retry backup for pending changes."
+          "Your city",
+          "Choose Use approximate location or search for a city by name. Check the region and time zone. Your clock decides when each edition arrives. Choose Keep this city manually to stop automatic checks."
         ],
         [
           "Personalisation",
-          "Turn on Sync categories, pick a category or two and tap Use these categories. Choose a Thought style if you like, then tap Save preferences. To remove these choices, turn sync off and save. Earlier news interests do not select categories for you."
+          "Turn on Sync categories, pick a topic or two and tap Use these categories. Choose a Thought style if you like, then tap Save preferences. To remove your choices, turn off Sync categories and save."
+        ],
+        [
+          "Daily card",
+          "Daily card starts on. Turn it off to hide the morning story and evening wisdom. Your two daily thoughts stay available."
         ],
         [
           "Notifications",
-          "Open Notifications, turn on Edition reminders, allow Android notifications and tap Save reminders. The morning and evening windows begin at 6 am and 6 pm in your city. A thought may appear on your lock screen. You can read both editions with notifications off."
-        ],
-        [
-          "Remember editions",
-          "Under Privacy & history, this switch starts on. Turning it off clears the recent editions kept on your phone. Clear history clears this archive without switching it off. Neither control removes bookmarks, private writing or cloud history."
-        ],
-        [
-          "Bookmarks and private writing",
-          "Tap your photo or initial on Today and open Saved. Choose Thoughts, Good things or Wisdom to find a bookmark. Tap a thought marked Read reflection to open its explanation. Choose Writing → Read writing to open your own words. You can switch between Timeline and Calendar. Privacy & history → Delete device saves removes bookmarks and writing on this phone. Cloud copies can bring bookmarks back."
-        ],
-        [
-          "Sync saved readings",
-          "From build 23, open Saved & sync to change your bookmark setting. Under Privacy & history in build 22, this starts off on each phone. Choose Turn on to sync existing and future bookmarks with the same signed-in account. Saved references can reveal interests or beliefs. Your writing stays separate. Open Saved while connected or tap Retry syncing readings if shown. To stop and delete the cloud list for the account, tap the setting again and confirm Delete. Your phone keeps its bookmarks. If needed, reconnect and tap Retry deleting synced readings."
-        ],
-        [
-          "Cloud history",
-          "Under Privacy & history, this separate option starts off. Turn it on to keep a record of editions and pauses in your account. Clear cloud history deletes the synced records and leaves future syncing on. Turn Cloud history off to delete those records and stop syncing. These controls leave synced readings and writing backup alone. If removal is pending, reconnect and tap Retry removing cloud history."
+          "Open Notifications and turn on Edition reminders. Allow notifications in Android, then tap Save reminders. You can get up to two a day, at 6 am and 6 pm in your city. A thought may appear on your lock screen."
         ],
         [
           "Appearance",
           "Choose Match device, Light or Dark. Turn Animate artwork off if you prefer a still page. Statify also respects Android’s animation setting. The web preview has separate controls for colour and motion."
         ],
         [
-          "Account",
-          "Sign out from Profile to stop reminders and erase this phone’s recent editions, bookmarks and private writing. Without a backup, you lose your only copy of your writing. If you already use backup, check its status before signing out. Synced readings, Cloud history and an existing writing backup stay on your account. To remove the account, use Delete account in Profile or Privacy & history. The Privacy page explains how to request removal without the app."
+          "Home screen widgets",
+          "Choose a widget and confirm you’d like to add it. You can show your day count, a thought, a shortcut to writing or all three together. Your writing never appears on the widget."
         ],
         [
-          "Earlier preferences",
-          "Under Privacy & history, choose Remove past learned preferences if shown. This clears scores and requests deletion of earlier activity. Your chosen categories, private writing and cloud history stay in place."
+          "Saved & sync",
+          "Sync my saves is checked when you first set up Statify. Earlier choices to stop syncing stay in effect. You can change the settings for bookmarks and private writing separately."
         ],
         [
-          "Daily card and analytics in builds 13 and later",
-          "Daily card starts on. The card stays closed until you tap it. Turning it off hides morning news and evening wisdom and stops the separate morning story request. The shared reading library can still update. Analytics starts off. Declining analytics leaves the rest of Statify unchanged. Read Policy notes at the end of Settings or before signing in. From build 14, opening the app online after agreement and sign-in joins the shared edition count even with analytics off."
+          "Sync saved readings",
+          "In Saved & sync, use Sync saved readings to bring bookmarks to your linked phones. If a change is waiting, reconnect and choose Retry syncing readings or Retry deleting synced readings. Deleting the cloud list keeps the copies on your phones."
+        ],
+        [
+          "Writing & backup",
+          "In Saved & sync, open Writing & backup. You can recover a note for 24 hours after letting it go on this phone. To read a note, open Profile → Saved → Writing and choose Read writing. For encrypted backups, keep a copy of your Recovery key offline. If you rotate the key, keep both copies until the change is confirmed."
+        ],
+        [
+          "Manage devices",
+          "Open Saved & sync → Manage devices. To add a phone, choose Link device on its sign-in screen. Use a linked phone to scan the code and approve the link. Tap Continue with Google on the new phone and choose the same account. You can use up to four phones."
+        ],
+        [
+          "Privacy & history",
+          "Remember editions keeps recent readings on this phone. Turn it off or tap Clear history to remove the list. Your bookmarks and writing stay in Saved. If you see Remove past learned preferences, you can use it to clear earlier activity without deleting your chosen categories."
+        ],
+        [
+          "Cloud history",
+          "Under Privacy & history, this separate option starts off. Turn it on to keep a record of editions and pauses in your account. Clear cloud history deletes the synced records and leaves future syncing on. Turn Cloud history off to delete those records and stop syncing. These controls leave synced readings and writing backup alone. If removal is pending, reconnect and tap Retry removing cloud history."
+        ],
+        [
+          "Analytics",
+          "Analytics starts off in the Android app. Choose whether to share usage counts and change your mind here at any time. The website has a separate switch at the bottom of the page."
+        ],
+        [
+          "About Statify",
+          "Choose Check for updates to refresh readings. If the first line stays the same, tap it to check for a revised explanation. Choose Policy notes to read about your data, or Contact Statify to ask for help."
+        ],
+        [
+          "Sign out or clear this phone",
+          "Sign out from Profile or use Delete device saves to remove local copies. Check that your notes have synced and your recovery key is safe before you continue. You can lose writing that exists only on this phone."
         ]
       ]
     },
@@ -235,7 +265,7 @@
         ],
         [
           "Optional website analytics",
-          "Website analytics starts off. Use the Analytics switch in the footer to allow counts of visits and preview controls on the home page and Motion Studio. The home page can count clicks on the closed test steps, Google Group, Play invitation and store links. Those counts tell us nothing about who joined or installed. We do not measure feedback, writing, sharing or which readings you chose. The choice stays in this browser until you change it or clear site storage. It is separate from Android analytics. Guides and support pages are never measured. The analytics service may receive network and session information. It cannot read your writing or selections. Turn the switch off to stop new recording. Earlier events may already have been sent."
+          "Website analytics starts on for the homepage and Motion Studio, unless you previously opted out, your browser sends a Global Privacy Control or Do Not Track signal, or browser storage is unavailable. Use the Usage analytics switch at the bottom of any page to turn it off. This stops new events in open tabs. Events already sent can’t be recalled. The choice is stored in this browser. Clearing site data resets the default. This setting is separate from Android analytics.\n\nWe count visits and use of preview controls. On the homepage we also count clicks on the closed test steps, Google Group, Play invitation and store links. A click doesn’t tell us who joined or installed the app. The analytics service may receive network and session information. We don’t send private writing, reactions, saved items, sharing, topic choices or feedback. Guides and support pages are never measured."
         ],
         [
           "Hosting and sharing",

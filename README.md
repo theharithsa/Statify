@@ -14,7 +14,7 @@ Statify offers a thought each morning and evening. The Android beta includes pri
 
 Library 6 pairs all 160 active thoughts with a passage from a named source. It preserves the first 49 book readings and adds the other 111 without changing any thought or its ID. In build 22, [Check for updates](site/guides/product.html#library) refreshes the readings without changing today’s edition. A saved thought can reopen its latest matching explanation.
 
-Android builds 13 and later check the [shared library](site/library.json) for corrections and withdrawals. The [hosting guide](docs/firebase-hosting.md#reading-library) explains release checks and recovery. In Android build 19, the hidden-item check also delivers reviewed explanations from Firestore. Updating these readings does not require uploading an app bundle. [Optional website analytics](docs/usage.md) starts off. With permission, the preview can count public controls and Android test links while keeping writing, reactions, category choices and private feedback out of those counts.
+Android builds 13 and later check the [shared library](site/library.json) for corrections and withdrawals. The [hosting guide](docs/firebase-hosting.md#reading-library) explains release checks and recovery. In Android build 19, the hidden-item check also delivers reviewed explanations from Firestore. Updating these readings does not require uploading an app bundle. [Website analytics](docs/usage.md) starts on for the homepage and Motion Studio. Use the footer switch to turn it off. We honour earlier opt-outs and browser privacy signals. Guides, support, writing, reactions, category choices and feedback stay out of those counts. The Android setting is separate.
 
 ## Join the Android closed test
 

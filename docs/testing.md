@@ -1,5 +1,9 @@
 # Foundation checks
 
+## Reader guide and website controls
+
+Build both [public packages](firebase-hosting.md). The [public guide tests](../tests/test_public_docs.py) compare the footer with the repository license and keep release labels outside the reader instructions. Follow [the visual checks](preview-checks.md#reader-guide-and-website-controls). Run [the isolated usage suite](usage.md#verification) against the demo Hosting emulator to test first visits, past choices, withdrawal at quota and browser privacy signals. Keep the external measurement script stubbed during these tests.
+
 Use the [supported Python version](../pyproject.toml) and a POSIX shell (Git Bash or WSL on Windows). The foundation scripts use the standard library. CI checks the minimum and latest stable Python on Windows and Linux, and runs pinned Ruff and actionlint.
 Git is needed for revision diagnostics and their tests. The required `foundation`
 check aggregates Linux and Windows jobs; both must pass. Each job runs with

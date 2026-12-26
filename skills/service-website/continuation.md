@@ -1,3 +1,7 @@
+## Reader guide and website controls · 0.9.5 · 26 December 2026
+
+[Issue #80](https://github.com/theharithsa/statify/issues/80) follows [website 0.9.4](https://github.com/theharithsa/statify/commit/99708dc98c834492e3d24acb30fdb033525e1775). Reader help follows current Android labels. The homepage uses compact test controls. Keep the footer switch separate from Android and preserve earlier withdrawals. Review the [browser results](../../docs/preview-checks.md#reader-guide-and-website-controls) and verify live bytes and the receiver separately after publishing.
+
 ## Preview transitions · 0.9.4 · 26 December 2026
 
 [Issue #78](https://github.com/theharithsa/statify/issues/78) follows [website 0.9.3](https://github.com/theharithsa/statify/commit/773f404f76088ef4bbb18ad4707941e9e72897af). Timeline and Calendar share the edition slider and crossfade the two existing Android screens. [Local results](../../docs/preview-checks.md#preview-transitions) cover intermediate positions, keyboard, interruptions, delayed images and export fidelity. Check the Firebase revision and exercise the public controls after release. No changes to Android, telemetry or data contracts.

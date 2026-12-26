@@ -255,12 +255,22 @@
 @keyframes openPrints{from{transform:translate(0,-42%) rotate(0) scale(.91)}}
 
 /* Show the test path before the store link. The official badge includes its own clear space. */
-.beta-pair,.beta-return { display:flex; flex-wrap:wrap; gap:0 22px; align-items:center }
-.beta-pair { margin-top:clamp(22px,3.5svh,42px) }
-.home .beta-pair .enter { margin:0; gap:12px; font-size:15px; padding:15px 22px }
-.see-preview { min-height:46px; display:inline-flex; align-items:center; text-decoration:underline; text-underline-offset:5px; font-size:15px; font-weight:700 }
-.beta-return { gap:0 4px; margin-top:13px; font-size:14px; font-weight:700 }
-.play-badge { display:block; width:161px; max-width:100%; border-radius:10px }
+.beta-pair,.beta-return { display:flex; flex-wrap:wrap; gap:0 18px; align-items:center }
+.beta-pair { margin-top:clamp(20px,3.3svh,34px) }
+.home .beta-pair .enter {
+  margin:0;
+  gap:9px;
+  min-height:44px;
+  font-size:14px;
+  padding:8px 17px;
+  border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);
+  color:var(--ink);
+  background:transparent;
+}
+.home .beta-pair .enter svg { width:16px; height:16px }
+.see-preview { min-height:44px; display:inline-flex; align-items:center; text-decoration:underline; text-underline-offset:5px; font-size:14px; font-weight:700 }
+.beta-return { gap:0 4px; margin-top:8px; font-size:13px; font-weight:500 }
+.play-badge { display:block; width:120px; max-width:100%; min-height:44px; border-radius:8px }
 .play-badge img { display:block; width:100%; height:auto }
 .home .play-badge:hover { opacity:1 }
 #closed-test { background:var(--paper); color:var(--ink); position:relative; isolation:isolate }
@@ -282,16 +292,16 @@
 @media (max-width:760px) {
   .beta-pair,.beta-return { justify-content:center; column-gap:14px }
   .beta-pair { margin-top:17px }
-  .home .beta-pair .enter { padding:13px 17px; font-size:14px; gap:7px }
-  .see-preview { font-size:14px }
+  .home .beta-pair .enter { padding-inline:14px; gap:7px }
+  .home .beta-pair .enter,.see-preview { font-size:13px }
   .beta-return { gap:0 3px; margin-top:4px; font-size:13px }
   .home .sky { width:min(100%,46svh,435px) }
   #closed-test .aside h2 { font-size:clamp(35px,10.4vw,54px) }
 }
 @media(max-width:360px) {
-  .beta-pair { flex-direction:column }
+  .beta-pair { column-gap:12px }
   .beta-return { margin-top:0; font-size:12px }
-  .beta-return .play-badge { width:137px }
+  .beta-return .play-badge { width:114px }
 }
 .play-credit { color:var(--soft); font-size:12px; margin-top:12px; max-width:34em }
 

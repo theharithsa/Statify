@@ -1,5 +1,11 @@
 # Release impact and verification plan
 
+## 0.9.5 · Reader guide and website controls
+
+[Issue #80](https://github.com/theharithsa/statify/issues/80) covers the homepage, shared footer, reader guides and PDF. Check the [reader flow](preview-checks.md#reader-guide-and-website-controls) in both packages. Keep Android release history in engineering and policy records. The website [usage switch](usage.md) starts on for the two existing preview pages only. No changes to Android, the backend or event names.
+
+Verify the revision, served PDF and policy together on Firebase. If a previous opt-out starts measurement or an excluded action reaches the frame, remove the loader or revert this website change with its notice. Preserve stored choices and re-run the browser checks before publishing a correction.
+
 ## 0.9.4 · Preview transitions
 
 [Issue #78](https://github.com/theharithsa/statify/issues/78) adjusts the interactive homepage. Keep the existing screenshots, downloads, public sample copy, opt-in measurement scope and Android app unchanged. Verify the [browser checks](testing.md#preview-motion) and [visual checks](preview-checks.md#preview-transitions) before release. Confirm the public revision and rerun the controls on statify.today after Firebase publishes.

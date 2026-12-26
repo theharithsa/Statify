@@ -7,6 +7,12 @@ description: Maintain the Statify preview, guides and approved Android design as
 
 The repository owner `theharithsa` maintains the public site at statify.today. Read the [catalog](../catalog.json), [continuation](continuation.md) and [service contract](../../.agents/skills/app-launchpad/references/services.md). The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own release process.
 
+## Reader guide and website controls
+
+Write help using the labels on the current Android phone. Keep version history in policy and technical records. Preserve incoming anchors and the ten shortcuts in the [guide data](../../docs/public-guides.json). Keep device linking before sign-in, recovery separate from backup and a direct path to support. Inspect the PDF and test its targets when changing the tour. Refresh its cache key when bytes change.
+
+Use the shared footer from the site builder for all visible pages. Keep the copyright consistent with [LICENSE](../../LICENSE). Test [compact hero actions](../../docs/preview-checks.md#reader-guide-and-website-controls) at phone and desktop sizes without shrinking their tap targets. Analytics starts on only for eligible website previews. Preserve withdrawals. The Android switch is independent.
+
 ## Consistent preview transitions
 
 Use the shared `.segments` component for mutually exclusive edition, Saved and share format buttons. Keep the same 380 ms slide and easing. Use native buttons and one pressed option. Keep the edition ID specific to the edition control so changing Saved never becomes an analytics event.
@@ -25,7 +31,7 @@ Use the [build 25 guide](../../site/guides/product.html#link-device) and [privac
 
 ## Optional preview counts
 
-Use the [approved controls](../../docs/usage.md#preview-controls-and-startup). Both sample selectors and the history arrows report a generic preview action. Group all four Studio effects under motion. Keep category selections, writing, reactions, saved content, sharing, feedback, help and policy links outside the list. Verify keyboard and pointer input, a fresh opt-in and withdrawal during startup. Never queue event objects, URLs, values or element text.
+Use the [approved controls](../../docs/usage.md#preview-controls-and-startup). Both sample selectors and the history arrows report a generic preview action. Group all four Studio effects under motion. Keep category selections, writing, reactions, saved content, sharing, feedback, help and policy links outside the list. Verify keyboard and pointer input, first visits, earlier opt-outs and withdrawal during startup. Never queue event objects, URLs, values or element text.
 
 ## Public policy notes
 
@@ -85,7 +91,7 @@ Check Android field limits and reflection structure before a correction. A refle
 
 Use [the reading release procedure](../../docs/firebase-hosting.md#reading-library) when changing the [shared library](../../site/library.json). Keep prior IDs and retired lines. Every change advances the top-level version and both Library batch receipts. Distinguish a withdrawal in the shared catalog from the independent morning feed switch.
 
-Follow [the website analytics boundary](../../docs/usage.md). Only the canonical home and studio can load a measurement frame after explicit opt-in. Keep guides and support unmeasured. Test the isolated frame and withdrawal with [the local browser suite](../../qa/usage.cjs). No third-party script can run in the editor. Never expose free text, action targets, identifiers or URLs in messages.
+Follow [the website analytics boundary](../../docs/usage.md). Only the canonical home and studio can load a measurement frame while enabled in an eligible browser. Keep guides and support unmeasured. Test the isolated frame and withdrawal with [the local browser suite](../../qa/usage.cjs). No third-party script can run in the editor. Never expose free text, action targets, identifiers or URLs in messages.
 
 ## One good thing
 
@@ -104,7 +110,7 @@ Keep the [daily file](../../site/good-things.json) independent of the website pr
 - Edit `site/index.html`, `site/landing.css` and `site/statify.js` together when changing the preview. Use one thought at 6 am and 6 pm. Use reviewed copy for each edition and archive sample. Keep the website sample outside the shared count. Show its preview notice without a join button or simulated total. Keep and discard writing separately for each window, confirm erasing earlier text and clear drafts on dialog exit. A page exit clears saved examples and writing, including during back/forward navigation. Preserve the static morning sample when JavaScript is unavailable.
 - Keep the C3 butterfly and Plus Jakarta Sans with the [font license](../../site/media/OFL-PlusJakartaSans.txt). Review every new file before placing it in the public media directory.
 - Keep `site/orbit.js` in charge of animation timing and the History ribbon. In `site/statify.js`, match the 47-day butterfly in Today and the 24 lines in the Android share image. Respect reduced motion and the motion switch. Stop offscreen drawing.
-- Use only sample data. Keep reading choices and feedback in page memory. Keep the session settings limited to theme, motion, one arrival marker and a pending analytics withdrawal flag. Keep the headline visible in the HTML. Once per tab, start with partially traced wings and reveal the headline in parallel, with 130 ms between words. Preserve the full trace followed by the headline for Studio replay. On interruption, show the finished art and words. Keep all sign-in, geolocation, account and model calls out of the website. Load analytics only in the isolated frame after consent. Label the Android version and separate the original video from the current guide. Ship only the reviewed public library on Firebase Hosting. Exclude all drafts.
+- Use only sample data. Keep reading choices and feedback in page memory. Keep the session settings limited to theme, motion, one arrival marker and a pending analytics withdrawal flag. Keep the headline visible in the HTML. Once per tab, start with partially traced wings and reveal the headline in parallel, with 130 ms between words. Preserve the full trace followed by the headline for Studio replay. On interruption, show the finished art and words. Keep all sign-in, geolocation, account and model calls out of the website. Load analytics only in the isolated frame while enabled. Keep reader instructions free of release labels. Ship only the reviewed public library on Firebase Hosting. Exclude all drafts.
 
 ## Change the guides
 
