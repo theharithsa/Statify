@@ -1,5 +1,11 @@
 # Release impact and verification plan
 
+## 0.9.2 · Link a phone
+
+[Issue #74](https://github.com/theharithsa/statify/issues/74) updates the [Android guide](../site/guides/product.html#link-device), [device privacy notes](../site/guides/privacy.html#devices), settings, terms and technical guide for Android 0.13.0 (25). Keep version 6, the 100-account limit, public library, site design and optional measurement unchanged. These instructions apply to readers who have build 25 installed. Check actual track availability separately.
+
+Run the [linking walkthrough](preview-checks.md#android-build-25-linking) against both generated packages. Confirm the served guides match the checked revision after publication. Verify sign-in, approval, restore, refusal, expiry and removal separately on Android and the service. If labels or steps change, correct the affected guides together in a reviewed patch. Keep the relay disclosure visible while the service is active.
+
 ## 0.9.1 · Preview controls
 
 [Issue #72](https://github.com/theharithsa/statify/issues/72) updates the [local controller](../site/usage.js) and [isolated browser checks](../qa/usage.cjs). Run the [verification steps](usage.md#verification) with a delayed frame and a fresh opt-in. Check both packages and confirm the served controller matches the reviewed revision. If counts or consent checks fail, restore the 0.9.0 controller through a reviewed patch. Preserve the consent key, receiver, public guides, library, Hosting routes and Android testing links. The existing policy covers optional preview counts and the same exclusions. No Android or backend change is required.

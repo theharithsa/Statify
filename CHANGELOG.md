@@ -1,5 +1,10 @@
 # Statify website changelog
 
+## 0.9.2 · 26 December 2026
+
+- [Issue #74](https://github.com/theharithsa/statify/issues/74) adds the [build 25 walkthrough](site/guides/product.html#link-device). It shows which phone displays the code, which one scans it and when to sign in. The previous recovery steps remain available for builds 23 and 24.
+- The [privacy guide](site/guides/privacy.html#devices) explains the encrypted transfer, three-minute expiry, replay protection and device removal under agreement 6.
+
 ## 0.9.1 · 26 December 2026
 
 - [Issue #72](https://github.com/theharithsa/statify/issues/72) covers the lower edition controls, sample history navigation and four Motion Studio effects with existing [optional analytics](docs/usage.md) labels. No effect setting, sample choice or writing is sent.

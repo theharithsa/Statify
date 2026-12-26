@@ -167,6 +167,38 @@ class PublicDocsTests(unittest.TestCase):
                                  (ROOT / 'site/media/google-play-badge.png').read_bytes())
                 self.assertNotIn('src="https://play.google.com/', home)
 
+    def test_build_25_links_before_sign_in_and_discloses_relay_retention(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            for hosting in (True, False):
+                out = Path(scratch) / str(hosting)
+                build(ROOT, out, hosting=hosting, publish_for='theharithsa/statify')
+                pages = {name: (out / f'docs/{name}.html').read_text(encoding='utf-8')
+                         for name in ('product', 'settings', 'privacy', 'technical', 'terms')}
+                guide = pages['product'].split('id="link-device"', 1)[1].split('<h2', 1)[0]
+                steps = ('On the new phone', 'Link device', 'On a linked phone',
+                         'Settings → Saved &amp; sync → Manage devices → Link device',
+                         'Scan the code on your new phone', 'Approve the link', 'Continue with Google',
+                         'the same Google account')
+                offsets = [guide.index(step) for step in steps]
+                self.assertEqual(offsets, sorted(offsets))
+                self.assertNotIn('Scan a code', guide)
+                for term in ('primary phone', 'link three more', 'build 24 stay linked', 'three minutes',
+                             'Signing out alone keeps a phone linked', 'privacy.html#devices',
+                             'privacy.html#support', 'A recovery key alone can’t link a phone'):
+                    self.assertIn(term, guide)
+                devices = pages['privacy'].split('id="devices"', 1)[1].split('</section>', 1)[0]
+                current, older = devices.split('Builds 23 and 24.', 1)
+                for term in ('temporary public key', 'single-use code', 'three minutes', 'product.html#link-device',
+                             'one encrypted transfer', 'when it’s claimed', '24 hours', '15 minutes'):
+                    self.assertIn(term, current)
+                self.assertNotIn('contains your recovery key', current)
+                self.assertIn('contains your recovery key', older)
+                self.assertIn('pending transfers and link request fingerprints', pages['privacy'])
+                self.assertIn('Link device in build 25', pages['settings'])
+                self.assertIn('Continue with Google', pages['settings'])
+                self.assertIn('temporary private key in memory', pages['technical'])
+                self.assertIn('0.13.0 (25)', pages['terms'])
+
     def test_build_23_discloses_default_sync_and_key_handling(self):
         with tempfile.TemporaryDirectory() as scratch:
             for hosting in (True, False):
