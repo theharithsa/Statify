@@ -7,6 +7,12 @@ description: Maintain Statify repository checks, service registration, public si
 
 The repository owner `theharithsa` maintains the Python standard-library scripts and GitHub Actions workflows. Read the [catalog](../catalog.json), [continuation](continuation.md) and [service contract](../../.agents/skills/app-launchpad/references/services.md). For preview content and visual acceptance, use the [website skill](../service-website/SKILL.md).
 
+## Reader guides and shared footer
+
+Keep reader navigation separate from engineering and policy navigation in [the builder](../../scripts/build_public_docs.py). Use one footer on all visible routes, including errors and Motion Studio. Derive the GitHub destination from the configured repository. Test the credit against LICENSE, each shortcut against its target and the compact controls in [both packages](../../docs/testing.md#reader-guide-and-website-controls).
+
+Preserve the historical off value and the full-storage withdrawal marker. Exercise a new browser on the homepage and Studio, verify the default is distinct from explicit agreement, then test withdrawal and reload. Keep the external receiver stubbed during QA.
+
 ## Publishing preview media
 
 The landing navigation in `scripts/build_public_docs.py` links The app to `#screens`. Preserve the interactive `#preview` anchor as well. Use `tests/test_public_docs.py` to check both output layouts for direct screenshot links, alt text, image dimensions, file signatures and versioned guide links. Keep PDFs binary in `.gitattributes` to preserve byte offsets. Check live bytes after publishing.
@@ -21,11 +27,11 @@ Review [the deployment guide](../../docs/firebase-hosting.md), `firebase.json`, 
 
 ### Delayed measurement frame
 
-Exercise the [browser suite](../../qa/usage.cjs) with the real controller and receiver, a local Hosting emulator and a stub analytics provider. Delay the frame script to verify that the first 11 permitted taps follow the page view, additional early taps disappear and later taps still count. Withdraw consent with a pending action and check that the next session starts clean. Keep the same [action names and privacy boundary](../../docs/usage.md).
+Exercise the [browser suite](../../qa/usage.cjs) with the real controller and receiver, a local Hosting emulator and a stub analytics provider. Delay the frame script to verify that the first 11 permitted taps follow the page view, additional early taps disappear and later taps still count. Turn analytics off with a pending action and check that the next session starts clean. Keep the same [action names and privacy boundary](../../docs/usage.md).
 
 ### Public Android test
 
-Run [package checks](../../tests/test_public_docs.py) on both layouts. Keep Google enrolment, Play invitations and feedback as links activated only by the reader. Serve the approved badge locally. The [website measurement tests](../../qa/usage.cjs) must use an isolated demo origin and stub receiver. Wait for the receiver in the frame before checking its actions. Restrict test link labels to the home page and require a trusted action after consent. Never collect URLs, app installation outcomes, member details, support clicks or private content. Review [rollback](../../docs/release-plan.md#090--android-closed-test) separately from app delivery.
+Run [package checks](../../tests/test_public_docs.py) on both layouts. Keep Google enrolment, Play invitations and feedback as links activated only by the reader. Serve the approved badge locally. The [website measurement tests](../../qa/usage.cjs) must use an isolated demo origin and stub receiver. Wait for the receiver in the frame before checking its actions. Restrict test link labels to the home page and require a trusted action while measurement is enabled. Never collect URLs, app installation outcomes, member details, support clicks or private content. Review [rollback](../../docs/release-plan.md#090--android-closed-test) separately from app delivery.
 
 ### Writing backup availability
 

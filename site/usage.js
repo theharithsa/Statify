@@ -17,7 +17,8 @@
   // The isolated receiver buffers 12 actions while its script loads. Reserve
   // the first for the page view. Hold only fixed labels for the current frame.
   const early = [];
-  // No preference, including a storage reset or an older default-on value, means off.
+  // Only a trusted activation writes an explicit "on". Preserve older withdrawals,
+  // including the missing key + marker used when storage was full.
   let pending = false, channel;
   try { pending = sessionStorage.getItem(key) === 'off'; } catch {}
   function rememberWithdrawal() {
@@ -28,6 +29,8 @@
     try {
       try { localStorage.setItem(key, 'off'); }
       catch {
+        // The shorter marker also works when there is no space to add a new key.
+        if (localStorage.getItem(configured) === 'auto') localStorage.setItem(configured, '1');
         if (localStorage.getItem(configured) !== '1') return false;
         localStorage.removeItem(key);
       }
@@ -43,10 +46,16 @@
       try { sessionStorage.removeItem(key); } catch {}
     }
     try {
-      if (localStorage.getItem(key) !== 'on') return 'off';
-      // A readable but read-only store must not start measurement.
-      localStorage.setItem(configured, '1');
-      return localStorage.getItem(configured) === '1' ? 'on' : 'blocked';
+      const choice = localStorage.getItem(key);
+      const marker = localStorage.getItem(configured);
+      if (choice !== null && choice !== 'on') return 'off';
+      if (choice === null && ((marker !== null && marker !== 'auto') ||
+          localStorage.getItem('statify.usage') === 'off')) return 'off';
+      // Keep the default distinct from a visitor's choice. Check writability
+      // before creating a frame so withdrawal is always available.
+      const expected = choice === 'on' ? '1' : 'auto';
+      localStorage.setItem(configured, expected);
+      return localStorage.getItem(configured) === expected ? 'on' : 'blocked';
     } catch { return 'blocked'; }
   }
   function stop() {
@@ -69,10 +78,10 @@
     control.hidden = notice.hidden = false;
     control.disabled = !['on', 'off'].includes(state);
     control.setAttribute('aria-checked', String(enabled));
-    control.textContent = 'Analytics ' + (enabled ? 'on' : 'off');
+    control.textContent = 'Usage analytics';
     notice.textContent = {
-      on: page ? 'Counts visits, preview controls and test links.' : 'On for previews only. This page is never measured.',
-      off: 'Allow counts of visits, preview controls and test links. Writing stays private.',
+      on: page ? 'On for visits and preview controls. Your writing stays private.' : 'On for previews only. This page is never measured.',
+      off: 'Off for this browser. You can still use every feature.',
       private: 'Your browser privacy setting keeps analytics off.',
       blocked: 'Analytics needs writable browser storage.',
       pending: 'Off in this tab. Your browser could not save the change.'
@@ -83,6 +92,7 @@
     frame.hidden = true;
     frame.title = 'Site measurement';
     frame.referrerPolicy = 'no-referrer';
+    if ('credentialless' in frame) frame.credentialless = true;
     frame.sandbox = 'allow-scripts allow-same-origin';
     frame.src = host + '/measure.html';
     document.body.append(frame);
@@ -137,7 +147,7 @@
     else if (match('#beta-enrol')) send('opt_in_link');
     else if (match('.play-badge')) send('store_link');
   });
-  addEventListener('storage', e => { if (!e.key || e.key === key || e.key === configured) update(); });
+  addEventListener('storage', e => { if (!e.key || e.key === key || e.key === configured || e.key === 'statify.usage') update(); });
   addEventListener('pagehide', stop);
   addEventListener('pageshow', () => update());
   addEventListener('online', () => { if (pending) update(); });

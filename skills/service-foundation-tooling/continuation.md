@@ -1,3 +1,7 @@
+## Reader guide and website controls · 0.9.5 · 26 December 2026
+
+[Issue #80](https://github.com/theharithsa/statify/issues/80) follows [website 0.9.4](https://github.com/theharithsa/statify/commit/99708dc98c834492e3d24acb30fdb033525e1775). The builder shares one footer across visible routes. Both packages check reader links, the MIT credit and the absence of release labels in task instructions. Test defaults and withdrawals against isolated Hosting. Review the [browser results](../../docs/preview-checks.md#reader-guide-and-website-controls) and verify live bytes and the receiver separately after publishing.
+
 ## Android screenshots · 0.9.3 · 26 December 2026
 
 [Issue #76](https://github.com/theharithsa/statify/issues/76) follows [website 0.9.2](https://github.com/theharithsa/statify/commit/921f114dd86741936ecc89c43f0d3cef39f97fbf). The app link now targets the gallery. Public site tests check that both layouts include matching images, PDF, MP4 and poster. The PDF has a binary attribute. Run the repository checks before merging. Confirm the published revision and compare media with the checked files after Hosting completes.

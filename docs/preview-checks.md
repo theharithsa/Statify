@@ -1,5 +1,14 @@
 # Private pause preview checks
 
+## Reader guide and website controls
+
+[Issue #80](https://github.com/theharithsa/statify/issues/80) was checked in Chromium with the Hosting emulator, production addresses routed to loopback and the external analytics script stubbed. Use 320, 390, 768, 900, 1024 and 1366 pixel widths with light and dark colour preferences.
+
+- The hero actions shared a row. The invitation was 44 pixels high. The Play link kept at least 44 pixels of tap height with a 114 or 120 pixel wide badge. The larger installation badge remained in the instructions.
+- The homepage, App guide, Settings, Thought categories and Motion Studio fit without horizontal scrolling or overlapping controls. All ten shortcuts and Back to top worked from the keyboard. Check the two-column index on phones and the aligned heading and sidebar on desktop.
+- Reviewed all six rendered PDF pages and verified their twelve link annotations. Check that the guide uses app labels and that recovery, deletion and reporting still have direct instructions.
+- The [isolated checks](usage.md#verification) covered both first visits, prior refusals, quota and browser privacy signals. Guide and error routes created no frame. Test writing stayed out of the receiver. Verify live receipt separately from this browser test.
+
 Tested the root-mounted local Firebase package for issue #16 using synthetic text in headless Chromium. These observations refer to the review build. They do not establish live service availability.
 
 ## Preview transitions

@@ -47,16 +47,66 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hostin
     p.on('console', m => { if (m.text().includes('Content Security Policy')) errors.push(m.text()); });
     p.setDefaultTimeout(7000);
     const frame = page => page.frames().find(f => f.url().startsWith(alias + '/'));
+    const waitForAction = async page => {
+      // Element attachment can precede iframe navigation to the isolated origin.
+      await page.frameLocator('iframe').locator('head script[src*=js-cdn]').waitFor({state:'attached'});
+      await frame(page).waitForFunction(() => window.actions?.length, null, {polling:50});
+    };
+    const fillStorage = () => {
+      let low = 0, high = 16 * 1024 * 1024;
+      while (high - low > 1) {
+        const size = Math.floor((high + low) / 2);
+        try { localStorage.setItem('qa-fill','x'.repeat(size)); low = size; }
+        catch (e) { if (e.name !== 'QuotaExceededError') throw e; high = size; }
+      }
+      return low;
+    };
     await p.goto(root + '/?source=' + marker + '#private');
     const toggle = p.getByRole('switch', {name:'Usage analytics'});
-    assert.equal(await toggle.getAttribute('aria-checked'),'false');
+    const choiceKey = 'statify.usage.opt-in.v1';
+    await waitForAction(p);
+    assert.equal(await toggle.getAttribute('aria-checked'),'true');
+    assert.deepEqual(await frame(p).evaluate(() => actions), ['statify.home.page_view']);
+    assert.deepEqual(await p.evaluate(k => [localStorage.getItem(k),
+      localStorage.getItem(k + '.configured')], choiceKey), [null, 'auto']);
+    // No synthetic activation can change a preference in either direction.
+    await p.evaluate(() => document.getElementById('usage').click());
+    assert.equal(await toggle.getAttribute('aria-checked'),'true');
+    await toggle.click();
     assert(!frame(p));
+    assert.equal(await p.evaluate(k => localStorage.getItem(k),choiceKey), 'off');
+    // A fresh Studio visit also defaults on. At quota there is no space to
+    // add an off key. The compact marker must keep measurement off on reload.
+    await p.evaluate(() => localStorage.clear());
+    await p.goto(root + '/motion-studio');
+    await waitForAction(p);
+    assert.deepEqual(await frame(p).evaluate(() => actions), ['statify.studio.page_view']);
+    assert((await p.evaluate(fillStorage)) > 0);
+    await toggle.click();
+    await p.reload();
+    assert(!frame(p));
+    assert.equal(await toggle.getAttribute('aria-checked'),'false');
+    await p.evaluate(() => localStorage.removeItem('qa-fill'));
+    await p.goto(root + '/');
+    assert(!frame(p));
+    calls.length = 0;
     await p.evaluate(() => {
       localStorage.setItem('statify.usage','on');
       document.getElementById('usage').click();
     });
     await p.reload();
+    assert.equal(await toggle.getAttribute('aria-checked'),'false');
     assert.equal(calls.length,0);
+    // Older choices including a storage-full withdrawal survive the new default.
+    for (const [key,val] of [['statify.usage','off'],[choiceKey + '.configured','1'],[choiceKey,'off']]) {
+      await p.evaluate(([key,val]) => {
+        localStorage.clear();
+        localStorage.setItem(key,val);
+      },[key,val]);
+      await p.reload();
+      assert(!frame(p));
+      assert.equal(await toggle.getAttribute('aria-checked'),'false');
+    }
     // Exercise real keyboard and pointer activations without contacting Google.
     await p.evaluate(() => {
       document.addEventListener('click', e => {
@@ -68,11 +118,6 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hostin
     assert(!frame(p));
     await toggle.click();
     await p.waitForSelector('iframe',{state:'attached'});
-    const waitForAction = async page => {
-      // Element attachment can precede iframe navigation to the isolated origin.
-      await page.frameLocator('iframe').locator('head script[src*=js-cdn]').waitFor({state:'attached'});
-      await frame(page).waitForFunction(() => window.actions?.length, null, {polling:50});
-    };
     await waitForAction(p);
     const child = frame(p);
     assert.equal(await child.evaluate(() => {try {return !!parent.document;} catch {return false;}}),false);
@@ -159,6 +204,7 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hostin
       await p.waitForSelector('iframe',{state:'attached'});
       await p.click('.beta-feedback a');
       await p.locator('#themes button').last().press('Enter');
+      await p.click('#stay');
       await p.click('#today .feedback [aria-label=Helpful]');
       await p.click('#bookmark');
       await p.evaluate(() => document.querySelector('#beta-enrol').click());
@@ -233,15 +279,7 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hostin
     const second = await context.newPage();
     await second.goto(root + '/');
     await waitForAction(second);
-    const quota = await p.evaluate(() => {
-      let low = 0, high = 16 * 1024 * 1024;
-      while (high - low > 1) {
-        const size = Math.floor((high + low) / 2);
-        try { localStorage.setItem('qa-fill','x'.repeat(size)); low = size; }
-        catch (e) { if (e.name !== 'QuotaExceededError') throw e; high = size; }
-      }
-      return low;
-    });
+    const quota = await p.evaluate(fillStorage);
     assert(quota > 0 && quota < 16 * 1024 * 1024 - 1);
     const beforeOff = calls.length;
     await context.setOffline(true);
@@ -287,7 +325,10 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Use a local Hostin
     await second.reload();
     assert(!frame(second));
     assert.equal(calls.length,beforeRecovery);
+    await p.close();
+    await second.close();
+    await context.unrouteAll({behavior:'wait'});
     assert.deepEqual(errors,[]);
-    console.log('Early queue limit, consent reset, preview controls, Studio effects, isolation, canary, keyboard, offline withdrawal, cross-tab, reload, re-enable, GPC, DNT, unsupported hosts, blocked writes, full quota and recovery passed.');
+    console.log('Default on, legacy choices, early queue limit, preference reset, preview controls, Studio effects, isolation, canary, keyboard, offline withdrawal, cross-tab, reload, re-enable, GPC, DNT, unsupported hosts, blocked writes, full quota and recovery passed.');
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

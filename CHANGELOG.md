@@ -1,5 +1,11 @@
 # Statify website changelog
 
+## 0.9.5 · 26 December 2026
+
+- [Issue #80](https://github.com/theharithsa/statify/issues/80) reorganises the [app guide](https://statify.today/docs/product.html) around everyday tasks. Follow ten shortcuts to get started, revisit writing, link a phone or find help. The six-page PDF uses the same language.
+- The homepage invitation and Play badge take up less space. The shared footer groups help and policies and links to GitHub and the [MIT license](LICENSE).
+- [Website usage analytics](docs/usage.md) starts on for the homepage and Motion Studio. The footer switch preserves earlier opt-outs. Browser privacy signals still take priority. The Android setting is unchanged.
+
 ## 0.9.4 · 26 December 2026
 
 - [Issue #78](https://github.com/theharithsa/statify/issues/78) gives the [Timeline and Calendar switch](https://statify.today/#history) the same motion as Morning and Evening. A slow image download keeps the previous screen in place.

@@ -136,8 +136,13 @@ class GoodThingsTests(unittest.TestCase):
             for slug in ('product', 'privacy'):
                 html = (root / f'live/docs/{slug}.html').read_text(encoding='utf-8')
                 self.assertIn('id="one-good-thing"', html)
-                self.assertIn('Android 0.5.0', html)
-                self.assertIn('AI', html)
+                if slug == 'product':
+                    self.assertIn('One good thing', html)
+                    self.assertIn('a story and its source', html)
+                    self.assertIn('href="privacy.html#one-good-thing"', html)
+                else:
+                    self.assertIn('Android 0.5.0', html)
+                    self.assertIn('AI', html)
 
     def test_hosting_and_live_response_headers(self):
         path = '/' + batch.FILE

@@ -111,13 +111,55 @@ def primary_action(site, hosting):
     return f'<a class="cta" href="{escape(url)}">{escape(label)}</a>'
 
 
+def site_footer(site, prefix, hosting):
+    docs = prefix + 'docs/'
+    studio = prefix + ('motion-studio' if hosting else 'motion-studio/index.html')
+    github = 'https://github.com/' + escape(site['repository'])
+    return f"""<footer class="footer">
+<div class="footer-inner">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="{prefix}index.html"><img width="32" height="32" src="{prefix}media/Statify-white.svg" alt="">Statify</a>
+      <p>One thought each morning and evening.</p>
+    </div>
+    <nav aria-label="Explore Statify links">
+      <a href="{docs}product.html">App guide</a>
+      <a href="{docs}settings.html">Settings</a>
+      <a href="{studio}">Motion Studio</a>
+      <a href="{prefix}index.html#closed-test">Android test</a>
+    </nav>
+    <nav aria-label="Policies and support">
+      <a href="{docs}privacy.html#support">Contact Statify</a>
+      <a href="{docs}privacy.html">Privacy</a>
+      <a href="{docs}terms.html">Terms</a>
+      <a href="{docs}security.html">Security</a>
+    </nav>
+    <div class="usage-choice">
+      <button id="usage" role="switch" aria-label="Usage analytics" aria-describedby="usage-note" aria-checked="false" type="button" hidden>Usage analytics</button>
+      <p id="usage-note" role="status" hidden></p>
+      <a href="{docs}privacy.html#website-analytics">What we count</a>
+    </div>
+  </div>
+  <div class="footer-base">
+    <small>© 2026 Vishruth Harithsa</small>
+    <nav aria-label="Project">
+      <a href="{github}">GitHub</a>
+      <a href="{github}/blob/main/LICENSE">MIT License</a>
+      <a href="{docs}technical.html">Developer docs</a>
+      {primary_action(site, hosting)}
+    </nav>
+    <a href="#main" class="to-top" aria-label="Back to top">↑</a>
+  </div>
+</div>
+</footer>"""
+
+
 def shell(config, title, content, prefix, hosting, revision, error=False, slug=None):
     site = config['publicSite']
     name = escape(config['project'])
     logo = f'<img src="{prefix}media/Statify-black.svg" alt="" width="34" height="34">'
     stamp = f'<meta name="source-revision" content="{revision}">' if revision else ''
     docs = f'{prefix}docs/'
-    footer = ' '.join(f'<a href="{docs}{key}.html">{GUIDES[key]}</a>' for key in ('privacy', 'terms', 'security'))
     robot = '<meta name="robots" content="noindex">' if error else ''
     canonical = 'https://statify.today/' + (f'docs/{slug}.html' if slug else '')
     home = not error and not slug
@@ -127,6 +169,8 @@ def shell(config, title, content, prefix, hosting, revision, error=False, slug=N
         robot += '<meta name="statify-forward" content="enabled">'
     animation = (f'<script src="{prefix}flight.js" defer></script>'
                  f'<script src="{prefix}letter-release.js" defer></script>') if home else ''
+    guide_link = (f'<a class="docs" href="{prefix}index.html#preview">Try Statify</a>' if slug == 'product'
+                  else f'<a class="docs" href="{docs}product.html">App guide</a>')
     tour = ''
     if home:
         studio = './motion-studio' if hosting else './motion-studio/index.html'
@@ -148,26 +192,35 @@ def shell(config, title, content, prefix, hosting, revision, error=False, slug=N
 <script src="{prefix}orbit.js" defer></script></head>
 <body class="{page}"><a class="skip-link" href="#main">Skip to content</a>
 <header class="wrap header"><a class="brand" href="{prefix}index.html">{logo}{name}</a>{tour}
-<nav aria-label="Main"><a class="docs" href="{docs}product.html">App guide</a>
+<nav aria-label="Main">{guide_link}
 <button id="motion" hidden title="Pause motion" aria-label="Pause motion">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="m7 4 12 8-12 8Z"/></svg></button>
 <button id="theme" hidden title="Dark mode" aria-label="Dark mode">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.1A9 9 0 1 1 10.9 3 7.4 7.4 0 0 0 21 13.1Z"/>
 <g><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg></button></nav></header>
 <main id="main" tabindex="-1">{content}</main>
-<footer class="wrap footer"><nav aria-label="Policies">{footer}<span class="usage-choice"><button id="usage" role="switch" aria-label="Usage analytics" aria-describedby="usage-note" aria-checked="false" type="button" hidden>Analytics off</button><span id="usage-note" role="status" hidden></span></span></nav>{primary_action(site, hosting)}</footer></body></html>"""
+{site_footer(site, prefix, hosting)}</body></html>"""
 
 
 def render(slug, data, config, hosting, revision, fragment):
     title = GUIDES[slug]
+    reader_pages = ('product', 'settings', 'learning')
+    developer_pages = ('technical', 'sdlc', 'pipeline')
+    if slug in reader_pages:
+        tabs = reader_pages
+    elif slug in developer_pages:
+        tabs = developer_pages
+    else:
+        tabs = ('privacy', 'terms', 'security')
     menu = ' '.join(
-        f'<a href="{key}.html"' + (' aria-current="page"' if key == slug else '') + f'>{label}</a>'
-        for key, label in GUIDES.items() if key not in ('privacy', 'terms', 'security')
+        f'<a href="{key}.html"' + (' aria-current="page"' if key == slug else '') + f'>{GUIDES[key]}</a>'
+        for key in tabs
     )
-    sections = ''.join(
-        f'<section><h2>{escape(heading)}</h2><p>{escape(body)}</p></section>'
-        for heading, body in data['sections']
-    )
+    sections = ''
+    for heading, body in data['sections']:
+        anchor = ' id="website-analytics"' if slug == 'privacy' and heading == 'Optional website analytics' else ''
+        paragraphs = ''.join(f'<p>{escape(part)}</p>' for part in body.split('\n\n'))
+        sections += f'<section{anchor}><h2>{escape(heading)}</h2>{paragraphs}</section>'
     if slug == 'pipeline':
         sections += '<section><h2>Delivery flow</h2><ol class="pipeline">' + ''.join(
             f'<li><strong>{escape(stage)}</strong><span>{escape(result)}</span></li>'
@@ -180,9 +233,18 @@ def render(slug, data, config, hosting, revision, fragment):
         sections += '<ul>' + ''.join(
             f'<li><a href="{escape(https_url(url))}">{escape(label)}</a></li>' for label, url in links
         ) + '</ul>'
-    content = (f'<div class="wrap guide"><nav aria-label="Documentation">{menu}</nav>'
-               f'<article><h1>{title}</h1><p class="lead">{escape(data["intro"])}</p>'
-               f'{fragment}{sections}</article></div>')
+    article = fragment + sections
+    kind = ''
+    page_title = title
+    if slug == 'product':
+        topics = ''.join(f'<a href="#{escape(anchor)}">{escape(label)}</a>' for anchor, label in data['topics'])
+        index = f'<nav class="guide-index" aria-label="In this guide">{topics}</nav>'
+        article = f'<div class="guide-layout">{index}<div class="guide-copy">{article}</div></div>'
+        kind = ' handbook'
+        page_title = 'Using Statify'
+    content = (f'<div class="wrap guide{kind}"><nav aria-label="Documentation">{menu}</nav>'
+               f'<article><h1>{page_title}</h1><p class="lead">{escape(data["intro"])}</p>'
+               f'{article}</article></div>')
     return shell(config, title, content, '../', hosting, revision, slug=slug)
 
 
@@ -238,7 +300,9 @@ def build(root, output, hosting=False, publish_for=None):
         stamp = f'<meta name="source-revision" content="{revision}">' if revision else ''
         if not hosting and os.getenv('STATIFY_FORWARD_PAGES') == 'true':
             stamp += '<meta name="statify-forward" content="enabled">'
-        studio = studio.replace('<!-- revision -->', stamp).replace('{{root}}', './' if hosting else '../')
+        prefix = './' if hosting else '../'
+        studio = studio.replace('<!-- revision -->', stamp).replace('{{root}}', prefix)
+        studio = studio.replace('{{footer}}', site_footer(site, prefix, hosting))
         write('motion-studio.html' if hosting else 'motion-studio/index.html', studio)
         home = (root / 'site/index.html').read_text(encoding='utf-8')
         home = home.replace('{{studio}}', './motion-studio' if hosting else './motion-studio/index.html')
